@@ -30,14 +30,14 @@ rm -f /var/lib/docker/volumes/portside-core_drillvol/_data/keep.txt && say "wipe
 
 say "== 3. RESTORE into throwaway containers =="
 MID=$(docker run -d -e MARIADB_ROOT_PASSWORD=restorepw mariadb:11)
-sleep 8
-zcat "$MYSQLSQL" | docker exec -i "$MID" sh -c 'mariadb -uroot -prestorepw' >/dev/null 2>&1
+sleep 15
+zcat "$MYSQLSQL" | docker exec -i "$MID" sh -c 'mariadb -uroot -prestorepw' 2>&1 | grep -iE 'error' | head -2 || true
 MROW=$(docker exec "$MID" sh -c 'mariadb -uroot -prestorepw -N -e "SELECT v FROM drill_db.t1 WHERE id=1" 2>/dev/null')
 [ "$MROW" = "drill-row-must-survive" ] && say "PASS: mariadb drill_db.t1 recovered from archive: $MROW" || say "FAIL: mariadb row not recovered (got: ${MROW:-empty})"
 
 PID2=$(docker run -d -e POSTGRES_PASSWORD=restorepw postgres:16-alpine)
-sleep 8
-zcat "$PGSQL" | docker exec -i "$PID2" sh -c 'psql -U postgres' >/dev/null 2>&1
+sleep 12
+zcat "$PGSQL" | docker exec -i "$PID2" sh -c 'psql -U postgres' 2>&1 | grep -iE 'error' | head -2 || true
 PROW=$(docker exec "$PID2" sh -c 'psql -U postgres -t -A -c "SELECT v FROM public.drill_t1 WHERE id=1" 2>/dev/null')
 [ "$PROW" = "drill-row-must-survive" ] && say "PASS: postgres drill_t1 recovered from archive: $PROW" || say "FAIL: pg row not recovered (got: ${PROW:-empty})"
 
