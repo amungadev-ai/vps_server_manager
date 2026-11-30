@@ -40,7 +40,8 @@ if ! command -v docker >/dev/null 2>&1; then
   systemctl enable --now docker
 elif ! docker compose version >/dev/null 2>&1; then
   say "installing docker compose plugin"
-  apt-get update -qq && apt-get install -y -qq docker-compose-v2 >/dev/null
+  apt-get update -qq && apt-get install -y -qq docker-compose-v2 docker-buildx >/dev/null 2>&1 || \
+    apt-get install -y -qq docker-compose-v2 docker-buildx-plugin >/dev/null
 fi
 
 # 4. Layout + secrets (never committed; 0600 on disk).
@@ -52,11 +53,15 @@ if [ ! -s "$ROOT/secrets/mariadb_root" ]; then
 fi
 chmod 600 "$ROOT/secrets/mariadb_root"
 
-# 5. Compose + proxy config + control image build (UI build is pre-built in the bundle).
+# 5. Compose + proxy config + staged build context (runtime layout is standalone).
 cp "$HERE/docker-compose.core.yml" "$ROOT/docker-compose.yml"
 cp "$HERE/Caddyfile" "$ROOT/Caddyfile"
 printf 'SERVER_IP=%s\nBRAND_NAME=%s\n' "$SERVER_IP" "$BRAND_NAME" > "$ROOT/.env"
 chmod 600 "$ROOT/.env"
+rm -rf "$ROOT/build-context"
+mkdir -p "$ROOT/build-context/ui"
+cp -r "$HERE/../control" "$ROOT/build-context/control"
+cp -r "$HERE/../ui/build" "$ROOT/build-context/ui/build"
 
 say "building control image (includes frozen UI build)"
 cd "$ROOT" && docker compose build control

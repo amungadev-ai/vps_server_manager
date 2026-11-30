@@ -3,7 +3,7 @@ name: portside-core
 services:
   control:
     build:
-      context: ..
+      context: ./build-context
       dockerfile: control/Dockerfile
     image: portside/control:0.1.0
     restart: unless-stopped
