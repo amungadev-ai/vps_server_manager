@@ -53,10 +53,10 @@ say "manifest written: $M"
 
 # engine-consistent database dumps (plan 5.5)
 if docker ps --format '{{.Names}}' | grep -q 'portside-core-mariadb-1'; then
-  docker exec portside-core-mariadb-1 sh -c 'mariadb-dump -uroot "$MARIADB_ROOT_PASSWORD" --all-databases --single-transaction 2>/dev/null || mariadb-dump -uroot "$MARIADB_ROOT_PASSWORD" --all-databases' | gzip > "$DEST/mariadb-all-$STAMP.sql.gz" && say "mariadb dump ok"
+  docker exec portside-core-mariadb-1 sh -c 'mariadb-dump -uroot -p"$(cat /run/secrets/mariadb_root 2>/dev/null)" --all-databases --single-transaction 2>/dev/null' | gzip > "$DEST/mariadb-all-$STAMP.sql.gz" && say "mariadb dump ok"
 fi
 if docker ps --format '{{.Names}}' | grep -q 'portside-core-postgres-1'; then
-  docker exec portside-core-postgres-1 sh -c 'pg_dumpall -U "$POSTGRES_USER"' 2>/dev/null | gzip > "$DEST/postgres-all-$STAMP.sql.gz" && say "postgres dump ok"
+  docker exec portside-core-postgres-1 sh -c 'pg_dumpall -U "$(printenv POSTGRES_USER 2>/dev/null || echo postgres)"' 2>/dev/null | gzip > "$DEST/postgres-all-$STAMP.sql.gz" && say "postgres dump ok"
 fi
 sha256sum "$DEST"/mariadb-all-"$STAMP".sql.gz "$DEST"/postgres-all-"$STAMP".sql.gz 2>/dev/null >> "$M" || true
 say "backup run complete with engine dumps + manifest"
