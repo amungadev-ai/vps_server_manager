@@ -31,8 +31,8 @@ function dbExec(engine, sql) {
   if (!container) return { ok: false, err: `${service} container not running` };
   if (engine === 'mysql') {
     const root = existsSync(MARIADB_ROOT_FILE) ? readFileSync(MARIADB_ROOT_FILE, 'utf8').trim() : '';
-    return sh('docker', ['exec', '-i', container, 'sh', '-c', 'MARIADB_ROOT_PWD="$P" mariadb -uroot -p"$MARIADB_ROOT_PWD"'],
-      { env: { ...process.env, P: root }, input: sql });
+    // docker exec does not forward host env: pass the root secret via -e explicitly
+    return sh('docker', ['exec', '-i', '-e', `P=${root}`, container, 'sh', '-c', 'mariadb -uroot -p"$P"'], { input: sql });
   }
   return sh('docker', ['exec', '-i', container, 'sh', '-c', 'psql -U postgres -v ON_ERROR_STOP=1'], { input: sql });
 }
