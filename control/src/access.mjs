@@ -56,7 +56,7 @@ export function accessRoutes(env, executor) {
         const id = Number(ctx.params[0]);
         const key = ctx.db.prepare('SELECT * FROM ssh_keys WHERE id = ? AND state = ?').get(id, 'active');
         if (!key) fail(404, 'not_found', 'Active key not found.');
-        const r = await executor('ssh.key', { op: 'revoke', username: key.username, fingerprint: key.fingerprint });
+        const r = await executor('ssh.key', { op: 'revoke', username: key.username, fingerprint: key.fingerprint, pubkey: key.pubkey });
         if (r && r.ok === false) fail(502, 'agent_failed', r.err || 'revocation failed on the host');
         ctx.db.prepare("UPDATE ssh_keys SET state='revoked', revoked_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(id);
         audit(ctx.db, 'owner', 'ssh.key_revoked', `ssh-key/${id}`, { username: key.username, fingerprint: key.fingerprint }, ctx.requestId);

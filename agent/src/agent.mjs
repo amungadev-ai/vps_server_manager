@@ -134,11 +134,12 @@ async function execute(job) {
           'set -e',
           'id ' + p.username + ' >/dev/null 2>&1 || useradd -m -s /bin/bash ' + p.username,
           'mkdir -p ~' + p.username + '/.ssh',
+          'chmod 700 ~' + p.username,
           'chmod 700 ~' + p.username + '/.ssh',
           'touch ~' + p.username + '/.ssh/authorized_keys',
           p.op === 'install'
-            ? 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null > ~' + p.username + '/.ssh/authorized_keys.new.tmp || true; printf "%s\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + p.username + '/.ssh/authorized_keys.new.tmp'
-            : 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null > ~' + p.username + '/.ssh/authorized_keys.new.tmp || true',
+            ? '(grep -vF ' + JSON.stringify(p.pubkey) + (p.fingerprint ? ' ' : '') + ' ' + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true) | grep -vF ' + JSON.stringify(p.pubkey) + ' > ~' + p.username + '/.ssh/authorized_keys.new.tmp; ' + JSON.stringify(p.pubkey) + ' >> ~' + p.username + '/.ssh/authorized_keys.new.tmp'
+            : '(grep -vF ' + JSON.stringify(p.pubkey) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true) > ~' + p.username + '/.ssh/authorized_keys.new.tmp',
           'chmod 600 ~' + p.username + '/.ssh/authorized_keys.new.tmp',
           'mv ~' + p.username + '/.ssh/authorized_keys.new.tmp ~' + p.username + '/.ssh/authorized_keys',
           'chmod 644 ~' + p.username + '/.ssh/authorized_keys.public 2>/dev/null || true',
