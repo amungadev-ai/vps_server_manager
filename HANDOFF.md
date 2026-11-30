@@ -44,8 +44,8 @@ skeleton), `installer/` (preflight + core-profile installer + compose),
       profile: proxy + control plane + one database engine)
 - [x] Agent enrollment DESIGN.md + capability-survey skeleton (no fake enrollment)
 - [x] UI production build (adapter-static) served by control image
-- [ ] **First live installation on 95.211.164.33** — core profile (this session)
-- [ ] Repo pushed to github.com/amungadev-ai/vps_server_manager (this session)
+- [x] **First live installation on 95.211.164.33** — core profile LIVE 2026-11-30: caddy proxy + control plane + MariaDB containers healthy; UI served; setup URL in /opt/portside/SETUP-URL.txt (0600)
+- [x] Repo pushed to github.com/amungadev-ai/vps_server_manager (main, 4 commits; CI jobs defined)
 
 ## Legacy-stack retirement record (2026-11-30)
 

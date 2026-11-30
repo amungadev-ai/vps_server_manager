@@ -4,7 +4,9 @@
 #   - dashboard.billucsolutions.co.ke  (canonical dashboard origin)
 #   - server.billucsolutions.co.ke     (equivalent alias, owner decision)
 #   - *.apps.billucsolutions.co.ke     (automatic application URLs, Phase 2)
-*:80 {
+# NOTE (verified on Caddy 2.11): the site address must be the bare `:80` —
+# `*:80` does not match request hosts and yields Caddy's empty-200 fallback.
+:80 {
 	encode zstd gzip
 	reverse_proxy control:8080
 }
