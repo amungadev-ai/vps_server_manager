@@ -74,7 +74,9 @@ if [ -f /etc/bind/zones/server.billucsolutions.co.ke.db ]; then
 fi
 
 # provision the base zone through the PowerDNS API (same path as production)
-API=http://127.0.0.1:8081/api/v1
+GW=$(ip -4 addr show docker0 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1)
+GW=${GW:-172.17.0.1}
+API=http://$GW:8081/api/v1
 pget() { curl -sS "$API/zones/$BASE." -H "X-API-Key: $API_KEY"; }
 ppatch() { curl -sS -X PATCH "$API/zones/$BASE." -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$1" >>"$LOG" 2>&1; }
 
