@@ -68,8 +68,10 @@ systemctl stop named 2>/dev/null || true
 systemctl disable named 2>/dev/null || true
 say "BIND stopped and disabled"
 
-systemctl enable --now pdns >/dev/null 2>&1 || systemctl restart pdns
+systemctl enable pdns >/dev/null 2>&1 || true
+systemctl restart pdns
 sleep 2
+systemctl is-active pdns >/dev/null || { journalctl -u pdns -n 10 --no-pager | tail -5; say "FATAL: pdns not active"; exit 1; }
 
 # import the legacy zone if present
 if [ -f /etc/bind/zones/server.billucsolutions.co.ke.db ]; then
