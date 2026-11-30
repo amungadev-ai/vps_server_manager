@@ -12,14 +12,20 @@ bad() { FAIL=$((FAIL+1)); echo "FAIL: $*"; }
 
 j() { python3 -c "import json,sys;d=json.load(sys.stdin);print(eval(sys.argv[1]))" "$1" 2>/dev/null; }
 
-# --- owner session via setup contract ---
-TOKEN=$(docker compose exec -T control node src/cli.mjs claim-mint | tr -d '\r\n')
-H=$(curl -s -i -X POST "$C/api/setup/claim" -H 'Content-Type: application/json' -d "{\"token\":\"$TOKEN\"}")
+# --- owner session: login (owner exists from earlier runs) or first-claim flow ---
+H=$(curl -s -i -X POST "$C/api/auth/login" -H 'Content-Type: application/json' \
+  -d '{"email":"verify@billucsolutions.co.ke","password":"phase3-verify-pass"}')
 COOKIE=$(printf '%s' "$H" | grep -o 'ps_session=[^;]*' | head -1)
 CSRF=$(printf '%s' "$H" | tail -1 | j "d['csrfToken']")
-curl -s -X POST "$C/api/setup/owner" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CSRF" \
-  -d '{"displayName":"Verifier","email":"verify@billucsolutions.co.ke","password":"phase3-verify-pass"}' >/dev/null
-curl -s -X POST "$C/api/setup/finish" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CSRF" >/dev/null
+if [ -z "$COOKIE" ]; then
+  TOKEN=$(docker compose exec -T control node src/cli.mjs claim-mint | tr -d '\r\n')
+  H=$(curl -s -i -X POST "$C/api/setup/claim" -H 'Content-Type: application/json' -d "{\"token\":\"$TOKEN\"}")
+  COOKIE=$(printf '%s' "$H" | grep -o 'ps_session=[^;]*' | head -1)
+  CSRF=$(printf '%s' "$H" | tail -1 | j "d['csrfToken']")
+  curl -s -X POST "$C/api/setup/owner" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CSRF" \
+    -d '{"displayName":"Verifier","email":"verify@billucsolutions.co.ke","password":"phase3-verify-pass"}' >/dev/null
+  curl -s -X POST "$C/api/setup/finish" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CSRF" >/dev/null
+fi
 ST=$(curl -s "$C/api/setup/status" -H "Cookie: $COOKIE" | j "d['state']")
 [ "$ST" = "ready" ] && ok "setup contract -> state ready" || bad "setup state=$ST"
 
