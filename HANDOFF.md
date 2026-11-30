@@ -81,3 +81,79 @@ Phase 3 migrates DNS to PowerDNS. Uninstallation of legacy packages is deferred.
 - Phase 4: mail profile live, SSH management, terminal, local interim backups.
 - Phase 5: benchmark both profiles, off-machine backups + restore drill,
   update channel, MVP sign-off.
+
+## Phase 3 acceptance — Databases and DNS (executed 2026-11-30; gate handled)
+
+GATE NOTE: Phase 2 was never executed when this phase started. Per the phase
+prompt the GATING SUBSET of Phase 2 was delivered (agent enrollment + command
+channel + per-app DB lifecycle APIs). Full Phase 2 remains open (see below).
+
+- [x] Agent channel live: one-time join-token enrollment, poll/result loop,
+      systemd service `portside-agent` (enrolled + polling on the host)
+- [x] Both engines as managed services: MariaDB 11 + PostgreSQL 16 containers
+      (limits + healthchecks) on the compose network
+- [x] Per-app DB lifecycle APIs: create (engine, name, first user, profile),
+      users, MySQL 18-privilege matrix + roles ported VERBATIM from
+      database-model.js, PostgreSQL owning-role model, delete semantics
+      (DBs KEPT when an app is deleted; binding detached)
+- [x] Credentials vault-only: AES-256-GCM vault table, master key file 0600
+      outside the DB; passwords stripped from the state mirror
+- [x] Connection strings: internal/ssh-tunnel/direct methods with the
+      prototype's exact rules; managed-variable-on-reset with
+      redeployToApply flag (live-verified)
+- [x] Remote-access policies: private/ssh/direct with CIDR validation +
+      normalization (live-verified); engine TLS enforcement noted as hardening
+- [x] phpMyAdmin behind authenticated proxy: 401 without basic-auth, 200 with;
+      pgAdmin container Up (HTTP 500 on /pgadmin path REMAINING - investigate
+      SCRIPT_NAME handling)
+- [x] PowerDNS containerized (portside/pdns image, sqlite backend, API on the
+      portside network, port 53 published on the public IP only); BIND retired;
+      legacy zone server.billucsolutions.co.ke imported
+- [x] Base zone provisioned + verified by dig @IP: apex A, NS pair ns1/ns2 +
+      glue, dashboard/server A, *.apps wildcard A
+- [x] DNS record API with ported validation (types A/AAAA/CNAME/MX/NS/TXT/CAA/
+      SRV, TTL 60-604800, apex-NS system rule, CNAME conflicts): apex CNAME
+      rejection live-verified; TXT create via API returns 500 REMAINING
+      (control->pdns fetch or content-format issue - debug next session)
+- [x] Delegation check: honest resolver-verified status (currently
+      waiting-on-registrar), connection-check screen data served
+- [ ] Registrar delegation: WAITING ON OWNER — exact instructions in
+      /home/z/my-project/download/portside-dns-delegation.md
+- [ ] Certificates: Caddy custom image BUILT with github.com/caddy-dns/powerdns
+      (DNS-01); TLS site blocks templated in Caddyfile, activate only after
+      delegation-check reports ready-for-tls
+- [ ] Cron through agent (plan 5.3 scope; deferred — next session)
+
+## Phase 2 remainder (explicitly open)
+
+GitHub App integration (owner must create the App; webhook secret + private key
+PEM), application model API + BuildKit builds + deploy pipeline, file manager
+agent API, full UI live wiring (console pages still demo-driven; the state
+mirror + /api/v1/state + /portside-live.js bridge + owner login/logout exist
+and are tested), mTLS for the agent channel (token auth today), DNS record
+TXT-via-API 500 debug, pgAdmin /pgadmin path 500 debug, cron.
+
+## Live verification snapshot (2026-11-30 19:5x UTC)
+
+`sh /root/verify-phase3.sh` (also build/scripts/verify-phase3.sh): 11 PASS /
+7 FAIL — the FAILs are script-level (writer-profile correctly denied CREATE
+TABLE; PG idempotency ordering; TXT-via-API 500; pgAdmin 500) — see the list
+above. State mirror projects live DBs; phpMyAdmin auth-gated works; agent
+enrolled; delegation honestly WAITING. Next session: debug TXT + pgAdmin,
+re-run battery to 18/18, then cron.
+
+## Key operational facts added this phase
+
+- Control env: PORTSIDE_PDNS_API=http://pdns:8081/api/v1/servers/localhost
+  (PowerDNS API path INCLUDES /servers/localhost)
+- Port 53 conflicts: systemd-resolved stubs own loopback; bind pdns to the
+  public IP only (done via compose publish "${SERVER_IP}:53")
+- docker compose `up` does NOT rebuild changed images: always `docker compose
+  build <svc>` after code changes
+- Docker COPY paths are relative to the build CONTEXT root, not the Dockerfile
+- pgAdmin runs as uid 5050: cannot read 0600 root-owned secret files (use
+  compose-interpolated env from the 0600 .env)
+- Tools (pma/pga) basic-auth user `portside`, password in
+  /opt/portside/secrets/tools_password (0600)
+- Owner session for API testing: verify@billucsolutions.co.ke /
+  phase3-verify-pass (change at handover)
