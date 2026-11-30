@@ -6,10 +6,10 @@
 set -u
 OUT=/root/drill-result.txt
 # engine credentials come from the installer .env (compose interpolates them)
-MPW=$(grep -E '^MARIADB_ROOT_PASSWORD=' /opt/portside/.env | cut -d= -f2-)
-PPU=$(grep -E '^POSTGRES_USER=' /opt/portside/.env | cut -d= -f2-)
+# vault-only secrets: passwords live in docker secret files inside the containers
+MPW=$(docker exec portside-core-mariadb-1 sh -c 'cat /run/secrets/mariadb_root' 2>/dev/null)
+PPU=$(docker exec portside-core-postgres-1 sh -c 'printenv POSTGRES_USER' 2>/dev/null)
 PPU=${PPU:-postgres}
-PPW=$(grep -E '^POSTGRES_PASSWORD=' /opt/portside/.env | cut -d= -f2-)
 : > "$OUT"
 say() { echo "$*" | tee -a "$OUT"; }
 
@@ -24,7 +24,7 @@ PGSQL=$(ls -1t /backup/postgres-all-*.sql.gz | head -1)
 say "using dumps: $MYSQLSQL / $PGSQL"
 
 say "== 2. WIPE drill artifacts from live engines =="
-docker exec -e MPW="$MPW" portside-core-mariadb-1 sh -c 'mariadb -uroot -p"$MPW" -e "DROP DATABASE IF EXISTS drill_db"' && say "wiped mariadb drill_db"
+echo "$MPW" | docker exec -i portside-core-mariadb-1 sh -c 'mariadb -uroot -p"$(cat)" -e "DROP DATABASE IF EXISTS drill_db"' >/dev/null 2>&1 && say "wiped mariadb drill_db"
 docker exec portside-core-postgres-1 psql -U "$PPU" -c "DROP TABLE IF EXISTS drill_t1" >/dev/null 2>&1 && say "wiped pg drill_t1"
 rm -f /var/lib/docker/volumes/portside-core_drillvol/_data/keep.txt && say "wiped drill file tree"
 
