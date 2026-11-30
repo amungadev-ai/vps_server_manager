@@ -134,6 +134,7 @@ async function execute(job) {
           'set -e',
           'id ' + p.username + ' >/dev/null 2>&1 || useradd -m -s /bin/bash ' + p.username,
           'mkdir -p ~' + p.username + '/.ssh',
+          'chown ' + p.username + ':' + p.username + ' ~' + p.username,
           'chmod 700 ~' + p.username,
           'chmod 700 ~' + p.username + '/.ssh',
           'touch ~' + p.username + '/.ssh/authorized_keys',
