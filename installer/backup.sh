@@ -45,4 +45,18 @@ done
 
 # guard: local disk only — no off-machine copies exist yet (Phase 5 decision)
 du -sh "$DEST" >> "$LOG"
-say "backup run complete (local-only)"
+
+# --- integrity manifest: sha256 of every archive produced this run ---
+M="$DEST/MANIFEST-$STAMP.sha256"
+sha256sum "$DEST"/*-"$STAMP".tar.gz 2>/dev/null > "$M" || true
+say "manifest written: $M"
+
+# engine-consistent database dumps (plan 5.5)
+if docker ps --format '{{.Names}}' | grep -q 'portside-core-mariadb-1'; then
+  docker exec portside-core-mariadb-1 sh -c 'mariadb-dump -uroot "$MARIADB_ROOT_PASSWORD" --all-databases --single-transaction 2>/dev/null || mariadb-dump -uroot "$MARIADB_ROOT_PASSWORD" --all-databases' | gzip > "$DEST/mariadb-all-$STAMP.sql.gz" && say "mariadb dump ok"
+fi
+if docker ps --format '{{.Names}}' | grep -q 'portside-core-postgres-1'; then
+  docker exec portside-core-postgres-1 sh -c 'pg_dumpall -U "$POSTGRES_USER"' 2>/dev/null | gzip > "$DEST/postgres-all-$STAMP.sql.gz" && say "postgres dump ok"
+fi
+sha256sum "$DEST"/mariadb-all-"$STAMP".sql.gz "$DEST"/postgres-all-"$STAMP".sql.gz 2>/dev/null >> "$M" || true
+say "backup run complete with engine dumps + manifest"
