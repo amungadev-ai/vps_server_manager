@@ -15,13 +15,13 @@ function startMockPdns() {
     req.on('end', () => {
       res.setHeader('Content-Type', 'application/json');
       const url = new URL(req.url, 'http://x');
-      if (req.method === 'GET' && url.pathname === '/api/v1/zones') {
+      if (req.method === 'GET' && url.pathname === '/api/v1/servers/localhost/zones') {
         res.end(JSON.stringify([{ name: 'billucsolutions.co.ke.', kind: 'Master', dnssec: false, serial: 1 }]));
-      } else if (req.method === 'GET' && url.pathname.startsWith('/api/v1/zones/')) {
-        const zone = decodeURIComponent(url.pathname.split('/')[3]);
+      } else if (req.method === 'GET' && url.pathname.startsWith('/api/v1/servers/localhost/zones/')) {
+        const zone = decodeURIComponent(url.pathname.split('/')[6]);
         res.end(JSON.stringify({ name: zone, rrsets: rrsets[zone] || [] }));
-      } else if (req.method === 'PATCH' && url.pathname.startsWith('/api/v1/zones/')) {
-        const zone = decodeURIComponent(url.pathname.split('/')[3]);
+      } else if (req.method === 'PATCH' && url.pathname.startsWith('/api/v1/servers/localhost/zones/')) {
+        const zone = decodeURIComponent(url.pathname.split('/')[6]);
         const body = JSON.parse(raw || '{}');
         for (const rr of body.rrsets || []) {
           rrsets[zone] = (rrsets[zone] || []).filter((x) => !(x.name === rr.name && x.type === rr.type));

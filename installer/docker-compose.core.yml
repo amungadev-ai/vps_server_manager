@@ -12,7 +12,7 @@ services:
       - PORT=8080
       - PORTSIDE_DB=/data/control.db
       - PORTSIDE_VAULT_KEY=/data/secrets/vault.key
-      - PORTSIDE_PDNS_API=http://host.docker.internal:8081/api/v1
+      - PORTSIDE_PDNS_API=http://host.docker.internal:8081/api/v1/servers/localhost
       - PORTSIDE_PDNS_KEY=${PORTSIDE_PDNS_KEY}
       - SERVER_IP=${SERVER_IP}
       - BRAND_NAME=${BRAND_NAME:-Portside}

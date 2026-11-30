@@ -80,7 +80,7 @@ if [ -f /etc/bind/zones/server.billucsolutions.co.ke.db ]; then
 fi
 
 # provision the base zone through the PowerDNS API (loopback — verified reachable)
-API=http://127.0.0.1:8081/api/v1
+API=http://127.0.0.1:8081/api/v1/servers/localhost
 pget() { curl -sS -m 5 "$API/zones/$BASE." -H "X-API-Key: $API_KEY"; }
 ppatch() { curl -sS -m 5 -X PATCH "$API/zones/$BASE." -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$1" >>"$LOG" 2>&1; }
 
