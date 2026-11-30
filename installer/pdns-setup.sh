@@ -79,12 +79,10 @@ if [ -f /etc/bind/zones/server.billucsolutions.co.ke.db ]; then
     say "legacy zone import skipped (may already exist)"
 fi
 
-# provision the base zone through the PowerDNS API (same path as production)
-GW=$(ip -4 addr show docker0 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1)
-GW=${GW:-172.17.0.1}
-API=http://$GW:8081/api/v1
-pget() { curl -sS "$API/zones/$BASE." -H "X-API-Key: $API_KEY"; }
-ppatch() { curl -sS -X PATCH "$API/zones/$BASE." -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$1" >>"$LOG" 2>&1; }
+# provision the base zone through the PowerDNS API (loopback — verified reachable)
+API=http://127.0.0.1:8081/api/v1
+pget() { curl -sS -m 5 "$API/zones/$BASE." -H "X-API-Key: $API_KEY"; }
+ppatch() { curl -sS -m 5 -X PATCH "$API/zones/$BASE." -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$1" >>"$LOG" 2>&1; }
 
 ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"SOA\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"ns1.$BASE hostmaster.$BASE 2026113001 10800 3600 604800 3600\",\"disabled\":false}]}]}"
 ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"A\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"$IP\",\"disabled\":false}]}]}"
