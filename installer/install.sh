@@ -15,17 +15,8 @@ MONO="$HERE/.."           # monorepo root inside the deployment bundle
 
 say "=== Portside install begin (server ${SERVER_IP}) ==="
 
-# 1. Preflight is blocking.
-sh "$HERE/preflight.sh" "$SERVER_IP" || { say "preflight FAILED — aborting"; exit 1; }
-
-# 2. Docker/compose present? Install if missing (Debian/Ubuntu).
-if ! command -v docker >/dev/null 2>&1; then
-  say "installing docker via apt"
-  apt-get update -qq && apt-get install -y -qq docker.io docker-compose-v2 >/dev/null
-  systemctl enable --now docker
-fi
-
-# 3. Retire the legacy stack so TCP 80/443 and the DB engines are ours.
+# 1. Retire the legacy stack first so TCP 80/443 and the DB engines are ours;
+#    preflight then acts as the real gate for OUR stack.
 #    (Everything below is preserved in /root/pre-portside-backup-*.tar.gz, created 2026-11-30.)
 say "stopping legacy stack"
 for u in vps-manager vps-manager-agent vps-manager-workload vps-app-blog vps-app-wiring-app \
@@ -38,6 +29,19 @@ docker update --restart=no pgadmin4 2>/dev/null || true
 docker stop pgadmin4 2>/dev/null || true
 # Prevent nginx from re-binding :80 if someone starts it later.
 rm -f /etc/nginx/sites-enabled/* 2>/dev/null || true
+
+# 2. Preflight is blocking.
+sh "$HERE/preflight.sh" "$SERVER_IP" || { say "preflight FAILED — aborting"; exit 1; }
+
+# 3. Docker/compose present? Install or complete what is missing (Debian/Ubuntu).
+if ! command -v docker >/dev/null 2>&1; then
+  say "installing docker via apt"
+  apt-get update -qq && apt-get install -y -qq docker.io docker-compose-v2 >/dev/null
+  systemctl enable --now docker
+elif ! docker compose version >/dev/null 2>&1; then
+  say "installing docker compose plugin"
+  apt-get update -qq && apt-get install -y -qq docker-compose-v2 >/dev/null
+fi
 
 # 4. Layout + secrets (never committed; 0600 on disk).
 mkdir -p "$ROOT" "$ROOT/secrets"

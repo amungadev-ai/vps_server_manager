@@ -30,7 +30,7 @@ done
 
 # 5. docker + compose
 if command -v docker >/dev/null 2>&1; then
-  say "PASS: docker $(docker --version | sed 's/docker version //,.*//;s/,.*//')"
+  say "PASS: docker $(docker --version | sed 's/docker version //; s/,.*//')"
 else say "FAIL: docker not installed (installer can install it with apt)"; FAIL=1; fi
 if docker compose version >/dev/null 2>&1; then say "PASS: docker compose plugin present"; else say "FAIL: docker compose plugin missing"; FAIL=1; fi
 
