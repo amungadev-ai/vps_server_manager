@@ -66,6 +66,7 @@ done
 [ $i -lt 30 ] || { say "control plane did not become healthy"; docker compose logs --tail 40 control; exit 1; }
 
 # 5. Agent service
+command -v node >/dev/null 2>&1 || apt-get install -y -qq nodejs >/dev/null
 mkdir -p "$ROOT/agent"
 cp -r "$MONO/agent/src" "$ROOT/agent/src"
 JOIN=$(docker compose exec -T control node src/cli.mjs agent-join-token host-agent)

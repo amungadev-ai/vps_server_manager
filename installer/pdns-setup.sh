@@ -16,9 +16,21 @@ say "pdns packages installed"
 
 DB=/var/lib/powerdns/pdns.sqlite3
 if [ ! -s "$DB" ]; then
+  command -v sqlite3 >/dev/null 2>&1 || apt-get install -y -qq sqlite3 >/dev/null
   mkdir -p /var/lib/powerdns
-  zcat /usr/share/doc/pdns-backend-sqlite3/schema.sqlite3.sql.gz | sqlite3 "$DB"
-  say "sqlite schema created"
+  SCHEMA=""
+  for f in /usr/share/doc/pdns-backend-sqlite3/examples/schema.sqlite3.sql \
+           /usr/share/doc/pdns-backend-sqlite3/schema.sqlite3.sql \
+           /usr/share/doc/pdns-backend-sqlite3/schema.sqlite3.sql.gz \
+           /usr/share/pdns/schema.sqlite3.sql; do
+    [ -f "$f" ] && SCHEMA="$f" && break
+  done
+  case "$SCHEMA" in
+    *.gz) zcat "$SCHEMA" | sqlite3 "$DB";;
+    *.sql) sqlite3 "$DB" < "$SCHEMA";;
+    *) say "FATAL: pdns sqlite schema not found"; exit 1;;
+  esac
+  say "sqlite schema created ($SCHEMA)"
 fi
 
 # API key
