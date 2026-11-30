@@ -17,7 +17,9 @@ CS=$(printf '%s' "$H" | tail -1 | j "d['csrfToken']")
 # mail domain staged with live-provider preflight (tela-host expected)
 ST=$(curl -s -X POST "$C/api/v1/mail/domains" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CS" -d '{"domain":"billucsolutions.co.ke"}')
 HASPROV=$(printf '%s' "$ST" | j "bool(d.get('liveProvider'))")
-echo "$ST" | grep -q '"staged"' && ok "mail domain staged (state=staged)" || bad "stage: $ST"
+if echo "$ST" | grep -q '"staged"'; then ok "mail domain staged (state=staged)";
+elif echo "$ST" | grep -q '"exists"'; then echo "PASS: mail domain already staged (idempotent rerun)";
+else bad "stage: $ST"; fi
 [ "$HASPROV" = "True" ] && ok "preflight detected live provider (tela-host MX) and required confirmation" || echo "NOTE: no live provider seen (delegation state changed?): $ST"
 
 DOMID=$(printf '%s' "$ST" | j "d['id']")
