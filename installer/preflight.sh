@@ -28,11 +28,12 @@ for p in 80 443; do
   if ss -tln | grep -qE "[:.]${p}[[:space:]]"; then say "FAIL: TCP ${p} already in use — stop the conflicting service first"; FAIL=1; else say "PASS: TCP ${p} free"; fi
 done
 
-# 5. docker + compose
+# 5. docker + compose (missing pieces are installed by install.sh — WARN, not FAIL)
 if command -v docker >/dev/null 2>&1; then
   say "PASS: docker $(docker --version | sed 's/docker version //; s/,.*//')"
-else say "FAIL: docker not installed (installer can install it with apt)"; FAIL=1; fi
-if docker compose version >/dev/null 2>&1; then say "PASS: docker compose plugin present"; else say "FAIL: docker compose plugin missing"; FAIL=1; fi
+else say "WARN: docker not installed — installer will install it via apt"; fi
+if docker compose version >/dev/null 2>&1; then say "PASS: docker compose plugin present"
+else say "WARN: docker compose plugin missing — installer will install docker-compose-v2"; fi
 
 # 6. disk + memory vs the two profiles
 FREE_MB=$(( $(df -Pm / | awk 'NR==2{print $4}') ))
