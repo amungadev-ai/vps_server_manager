@@ -138,7 +138,7 @@ async function execute(job) {
           'chmod 700 ~' + p.username + '/.ssh',
           'touch ~' + p.username + '/.ssh/authorized_keys',
           p.op === 'install'
-            ? '(grep -vF ' + JSON.stringify(p.pubkey) + (p.fingerprint ? ' ' : '') + ' ' + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true) | grep -vF ' + JSON.stringify(p.pubkey) + ' > ~' + p.username + '/.ssh/authorized_keys.new.tmp; ' + JSON.stringify(p.pubkey) + ' >> ~' + p.username + '/.ssh/authorized_keys.new.tmp'
+            ? '(grep -vF ' + JSON.stringify(p.pubkey) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true) > ~' + p.username + '/.ssh/authorized_keys.new.tmp; printf "%s\\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + p.username + '/.ssh/authorized_keys.new.tmp'
             : '(grep -vF ' + JSON.stringify(p.pubkey) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true) > ~' + p.username + '/.ssh/authorized_keys.new.tmp',
           'chmod 600 ~' + p.username + '/.ssh/authorized_keys.new.tmp',
           'mv ~' + p.username + '/.ssh/authorized_keys.new.tmp ~' + p.username + '/.ssh/authorized_keys',
