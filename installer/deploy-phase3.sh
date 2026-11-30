@@ -21,8 +21,12 @@ apt-get install -y -qq apache2-utils >/dev/null 2>&1 || true
 gen() { if [ ! -s "$1" ]; then head -c 32 /dev/urandom | base64 | tr -d '=+/' > "$1"; fi; chmod 600 "$1"; }
 gen "$ROOT/secrets/postgres_root"
 gen "$ROOT/secrets/pgadmin_password"
-gen "$ROOT/secrets/pgadmin_email"
-[ -s "$ROOT/secrets/pgadmin_email" ] || echo "portside@billucsolutions.co.ke" > "$ROOT/secrets/pgadmin_email"
+# the pgAdmin login email is not a secret: write it explicitly (gen() would fill it with random bytes)
+if [ ! -s "$ROOT/secrets/pgadmin_email" ] || ! grep -q "@" "$ROOT/secrets/pgadmin_email"; then
+  echo "portside@billucsolutions.co.ke" > "$ROOT/secrets/pgadmin_email"
+fi
+chmod 600 "$ROOT/secrets/pgadmin_email"
+gen "$ROOT/secrets/tools_password"
 gen "$ROOT/secrets/tools_password"
 
 # PowerDNS provisioning on the host (packages + sqlite + zones) — the SAME DB
