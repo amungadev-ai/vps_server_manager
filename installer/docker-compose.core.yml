@@ -1,0 +1,59 @@
+name: portside-core
+
+services:
+  control:
+    build:
+      context: ..
+      dockerfile: control/Dockerfile
+    image: portside/control:0.1.0
+    restart: unless-stopped
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - PORTSIDE_DB=/data/control.db
+      - SERVER_IP=${SERVER_IP}
+      - BRAND_NAME=${BRAND_NAME:-Portside}
+    volumes:
+      - control_data:/data
+    networks: [portside]
+
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [control]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - SERVER_IP=${SERVER_IP}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [portside]
+
+  # Core profile ships ONE database engine (owner decision: architecture floor is one engine).
+  # The second engine and per-app wiring arrive in Phase 3 behind the agent.
+  mariadb:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD_FILE=/run/secrets/mariadb_root
+    secrets: [mariadb_root]
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks: [portside]
+
+secrets:
+  mariadb_root:
+    file: /opt/portside/secrets/mariadb_root
+
+volumes:
+  control_data:
+  caddy_data:
+  caddy_config:
+  mariadb_data:
+
+networks:
+  portside:
+    name: portside

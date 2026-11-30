@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<div class="workspace-settings-grid"><section class="panel"><form class="settings-section" id="server-settings"><h3>Server identity</h3><p>Name this server so you can recognise it throughout the workspace.</p><div class="field"><label for="server-name">Server name</label><input id="server-name" name="serverName" value="{decodeText(p[0])}" maxlength="40" required></div><button class="button primary" type="submit">Save server</button></form><div class="settings-section"><h3>Resource target</h3><View value={p[1]} /><p class="mini-note">Illustrative targets. This prototype is not connected to a VPS and does not verify available capacity.</p></div></section><div><View value={p[2]} /><aside class="panel pad"><h3>Application availability</h3><p class="settings-supporting-copy">Per-application ports, health paths, restart preferences and memory limits live under Application → Settings → Health, network & limits.</p><a class="button" href={routeHref("#applications")}>Open applications <View value={p[3]} /></a></aside></div></div>

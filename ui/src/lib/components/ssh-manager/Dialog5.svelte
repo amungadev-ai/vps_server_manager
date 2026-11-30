@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<div class="pills ssh-mode-switch"><View value={p[0]} /></div><form id="ops-ssh-form" data-ops-form="ssh-key" data-mode="{decodeText(p[1])}"><div class="form-grid"><div class="field"><label for="ssh-key-id">Key ID</label><input id="ssh-key-id" name="keyId" value="{decodeText(p[2])}" placeholder="id_laptop" pattern="[a-zA-Z0-9_-]&#123;1,60&#125;" maxlength="60" required><small>Filename in the user’s .ssh folder.</small></div><div class="field"><label for="ssh-key-user">Linux user</label><input id="ssh-key-user" name="username" value="{decodeText(p[3])}" pattern="[a-z_][a-z0-9_-]&#123;0,31&#125;" required></div></div><div class="field"><label for="ssh-key-comment">Comment</label><input id="ssh-key-comment" name="comment" value="{decodeText(p[4])}" maxlength="120" placeholder="Laptop or purpose of this key"></div><View value={p[5]} /><label class="checkbox-label"><input type="checkbox" name="authorize" {...attrs(p[6])}>Request server authorisation for this user</label><p class="mini-note">Private exports are encrypted and kept in this tab only. Download yours before reloading. The .ssh home view shows the planned files; it does not write to your VPS.</p></form>

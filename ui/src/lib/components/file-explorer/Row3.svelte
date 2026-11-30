@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<tr class="explorer-row {decodeText(p[0])}" data-entry-id="{decodeText(p[1])}" data-file-name="{decodeText(p[2])}"><td class="explorer-check"><input type="checkbox" data-explorer-select="{decodeText(p[3])}" aria-label="Select {decodeText(p[4])}" {...attrs(p[5])}></td><td class="explorer-name-cell"><svelte:element this={decodeText(p[6])} class="explorer-name" {...attrs(p[7])} title="{decodeText(p[8])}"><span class="explorer-item-icon {decodeText(p[9])}"><View value={p[10]} /></span><span><View value={p[11]} /></span></svelte:element><View value={p[13]} /></td><td class="explorer-size"><View value={p[14]} /></td><td class="explorer-type" title="{decodeText(p[15])}"><View value={p[16]} /></td><td class="explorer-modified" title="{decodeText(p[17])}"><View value={p[18]} /></td><View value={p[19]} /><td class="explorer-more"><button class="icon-button" data-action="explorer" data-command="menu" data-id="{decodeText(p[20])}" aria-label="Actions for {decodeText(p[21])}" aria-haspopup="menu" aria-expanded="false"><View value={p[22]} /></button></td></tr>

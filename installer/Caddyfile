@@ -1,0 +1,10 @@
+# Portside proxy — Phase 1 core profile.
+# IP access today (TLS arrives with the dashboard/server hostnames once the
+# billucsolutions.co.ke delegation is verified in Phase 3):
+#   - dashboard.billucsolutions.co.ke  (canonical dashboard origin)
+#   - server.billucsolutions.co.ke     (equivalent alias, owner decision)
+#   - *.apps.billucsolutions.co.ke     (automatic application URLs, Phase 2)
+*:80 {
+	encode zstd gzip
+	reverse_proxy control:8080
+}

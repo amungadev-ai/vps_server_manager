@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<form id="remote-{decodeText(p[0])}" class="db-remote-form" data-service="{decodeText(p[1])}"><p class="small muted" style="margin-bottom:17px">Connection rules for the <View value={p[2]} /> service. Database user privileges still control access to each database.</p><div class="db-network-options"><View value={p[3]} /></div><div class="db-allowed-sources" id="remote-sources-{decodeText(p[4])}" {...attrs(p[5])}><div class="field"><label for="allowed-{decodeText(p[6])}">Allowed client IP addresses</label><textarea id="allowed-{decodeText(p[7])}" name="allowedSources" class="mono" placeholder="203.0.113.25/32&#10;2001:db8::25/128">{decodeText(p[8])}</textarea><small>One IP or CIDR range per line. Example addresses are documentation values.</small></div><div class="db-tls-note"><View value={p[9]} />TLS required. Clients must verify the database server certificate.</div></div><div class="info-strip neutral" style="margin-bottom:17px"><View value={p[10]} />Demo network settings only. Saving does not open ports, change a firewall or configure a real database.</div><button class="button primary" type="submit">Save access settings</button></form>

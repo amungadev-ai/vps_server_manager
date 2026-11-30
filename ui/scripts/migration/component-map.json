@@ -1,0 +1,5306 @@
+[
+  {
+    "source": "app.js",
+    "component": "components/app/Toast.svelte",
+    "function": "toast",
+    "expressions": [
+      "ic(type === 'error' ? 'info' : 'check')",
+      "e(brand.text(message))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Badge.svelte",
+    "function": "badge",
+    "expressions": [
+      "variant",
+      "e(status)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppLogo.svelte",
+    "function": "appLogo",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppLogo2.svelte",
+    "function": "appLogo",
+    "expressions": [
+      "framework === 'Node.js' ? 'node' : framework === 'Next.js' ? 'next' : 'docker'",
+      "framework === 'Node.js' ? ic('node') : framework === 'Next.js' ? __view(V2, []) : ic(framework === 'Static site' ? 'globe' : 'docker')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Head.svelte",
+    "function": "head",
+    "expressions": [
+      "e(title)",
+      "e(title)",
+      "e(description)",
+      "actions",
+      "button"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Btn.svelte",
+    "function": "btn",
+    "expressions": [
+      "kind",
+      "host.databaseIdFrom(extra)",
+      "e(text)",
+      "icon ? ic(icon) : ''",
+      "e(text)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Btn2.svelte",
+    "function": "btn",
+    "expressions": [
+      "kind",
+      "action",
+      "extra",
+      "icon ? ic(icon) : ''",
+      "e(text)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SectionTitle.svelte",
+    "function": "sectionTitle",
+    "expressions": [
+      "e(count)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SectionTitle2.svelte",
+    "function": "sectionTitle",
+    "expressions": [
+      "e(title)",
+      "count !== '' ? __view(V7, [e(count)]) : ''",
+      "action"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Sparkline.svelte",
+    "function": "sparkline",
+    "expressions": [
+      "points",
+      "color",
+      "points",
+      "color"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MetricCards.svelte",
+    "function": "metricCards",
+    "expressions": [
+      "ic('cpu')",
+      "sparkline('#8fa970', 0)",
+      "ic('trend')",
+      "ic('memory')",
+      "sparkline('#a2b47d', 1)",
+      "ic('check')",
+      "ic('drive')",
+      "sparkline('#b7b78b', 2)",
+      "ic('check')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppCard.svelte",
+    "function": "appCard",
+    "expressions": [
+      "e(app.framework)",
+      "e(__concat(__concat(__concat(__concat(__concat(__concat(app.name, ' '), app.domain), ' '), app.repo), ' '), app.serverPath || '').toLowerCase())",
+      "appLogo(app.framework)",
+      "e(app.id)",
+      "e(app.name)",
+      "e(app.name)",
+      "e(app.id)",
+      "e(app.name)",
+      "ic('more')",
+      "e(app.domain)",
+      "e(app.domain)",
+      "app.status === 'Stopped' ? 'stopped' : app.status === 'Failed' ? 'failed' : ''",
+      "e(__concat('Application status: ', app.status))",
+      "e(app.status)",
+      "e(app.framework)",
+      "e(details)",
+      "e(details)",
+      "ic(app.source === 'github' ? 'branch' : app.source === 'folder' ? 'folder' : 'upload')",
+      "e(context)",
+      "e(app.time)",
+      "e(app.time)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/StorageApiAccess.svelte",
+    "function": "storageApiAccess",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/StorageApiAccess2.svelte",
+    "function": "storageApiAccess",
+    "expressions": [
+      "e(key.name)",
+      "e(__join(key.permissions, ' · '))",
+      "key.revoked ? 'Revoked' : 'Active'",
+      "key.revoked ? __view(V12, []) : __template([\"\", \"\", \"\"], [btn('Copy key', 'copy-value', 'copy', 'small', __template([\"data-value=\\\"\", \"\\\"\"], [e(key.token)])), btn('Revoke', 'storage-revoke', '', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(key.id)]))])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/StorageApiAccess3.svelte",
+    "function": "storageApiAccess",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/StorageApiAccess4.svelte",
+    "function": "storageApiAccess",
+    "expressions": [
+      "__join(state.storageKeys.map(key => __view(V13, [e(key.name), e(__join(key.permissions, ' · ')), key.revoked ? 'Revoked' : 'Active', key.revoked ? __view(V12, []) : __template([\"\", \"\", \"\"], [btn('Copy key', 'copy-value', 'copy', 'small', __template([\"data-value=\\\"\", \"\\\"\"], [e(key.token)])), btn('Revoke', 'storage-revoke', '', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(key.id)]))])])), '') || __view(V14, [])",
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/StorageApiAccess5.svelte",
+    "function": "storageApiAccess",
+    "expressions": [
+      "btn('Close', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "e(folder.path)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource2.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "e(wizard.folderError)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource3.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "ic('check')",
+      "e(wizard.framework)",
+      "e(wizard.serverPath)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource4.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "folder.path === wizard.serverPath ? 'selected' : ''",
+      "e(folder.path)",
+      "ic('folder')",
+      "e(folder.name)",
+      "e(folder.path)",
+      "e(folder.project.framework)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource5.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "__join(folders.map(folder => __view(V20, [folder.path === wizard.serverPath ? 'selected' : '', e(folder.path), ic('folder'), e(folder.name), e(folder.path), e(folder.project.framework)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource6.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "ic('folder')",
+      "btn('Open File manager', 'fm-open-picker', 'folder', 'soft')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ServerFolderSource7.svelte",
+    "function": "serverFolderSource",
+    "expressions": [
+      "e(wizard.serverPathDraft ?? wizard.serverPath ?? '')",
+      "fileSystem.ROOT",
+      "__join(folders.map(folder => __view(V17, [e(folder.path)])), '')",
+      "brand.html()",
+      "wizard.folderError ? __view(V18, [e(wizard.folderError)]) : ''",
+      "wizard.serverPath && !wizard.folderError ? __view(V19, [ic('check'), e(wizard.framework), e(wizard.serverPath)]) : ''",
+      "ic('arrowUpRight')",
+      "folders.length ? __view(V21, [__join(folders.map(folder => __view(V20, [folder.path === wizard.serverPath ? 'selected' : '', e(folder.path), ic('folder'), e(folder.name), e(folder.path), e(folder.project.framework)])), '')]) : __view(V22, [ic('folder'), btn('Open File manager', 'fm-open-picker', 'folder', 'soft')])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppControls.svelte",
+    "function": "appControls",
+    "expressions": [
+      "ui.appFilter === v ? 'active' : ''",
+      "e(v)",
+      "ui.appFilter === v",
+      "e(l)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppControls2.svelte",
+    "function": "appControls",
+    "expressions": [
+      "__join([['all', 'All applications'], ['Next.js', 'Next.js'], ['Node.js', 'Node.js'], ...(!compact ? [['Docker', 'Docker']] : [])].map(([v, l]) => __view(V24, [ui.appFilter === v ? 'active' : '', e(v), ui.appFilter === v, e(l)])), '')",
+      "ic('search')",
+      "e(ui.appSearch)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ActivityList.svelte",
+    "function": "activityList",
+    "expressions": [
+      "ic(a.icon)",
+      "e(a.subject)",
+      "e(a.text)",
+      "e(a.detail)",
+      "e(a.time)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ActivityList2.svelte",
+    "function": "activityList",
+    "expressions": [
+      "__join(state.activity.slice(0, limit).map(a => __view(V26, [ic(a.icon), e(a.subject), e(a.text), e(a.detail), e(a.time)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Overview.svelte",
+    "function": "overview",
+    "expressions": [
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Overview2.svelte",
+    "function": "overview",
+    "expressions": [
+      "href",
+      "ic(icon)",
+      "title",
+      "desc",
+      "count",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Overview3.svelte",
+    "function": "overview",
+    "expressions": [
+      "head('Overview', 'Everything you host, all in one place.', btn('New application', 'new-app'))",
+      "ic('server')",
+      "ic('check')",
+      "e(state.serverName)",
+      "ic('arrowRight')",
+      "metricCards()",
+      "sectionTitle('Your applications', state.apps.length, __view(V28, [ic('arrowRight')]))",
+      "appControls(true)",
+      "__join(state.apps.slice(0, 3).map(appCard), '')",
+      "ic('arrowRight')",
+      "activityList()",
+      "__join([['database', 'databases', 'Databases', 'MySQL & PostgreSQL', state.databases.length], ['folder', 'files', 'File manager', 'Projects & protected files', __concat(state.media.length, ' files')], ['globe', 'domains', 'Domains', 'Connected & SSL secured', state.domains.length]].map(([icon, href, title, desc, count]) => __view(V29, [href, ic(icon), title, desc, count, ic('arrowRight')])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Applications.svelte",
+    "function": "applications",
+    "expressions": [
+      "head('Applications', 'Deploy from GitHub, a ZIP or an existing server folder.', btn('New application', 'new-app'))",
+      "ic('rocket')",
+      "btn('New application', 'new-app', 'plus')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Applications2.svelte",
+    "function": "applications",
+    "expressions": [
+      "head('Applications', 'Deploy from GitHub, a ZIP or an existing server folder.', btn('New application', 'new-app'))",
+      "appControls()",
+      "__join(state.apps.map(appCard), '')",
+      "ic('github')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Terminal.svelte",
+    "function": "terminal",
+    "expressions": [
+      "e(label)",
+      "id ? '· simulated' : ''",
+      "id ? __template([\"id=\\\"\", \"\\\" aria-live=\\\"polite\\\"\"], [id]) : ''",
+      "lines"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DefaultLogs.svelte",
+    "function": "defaultLogs",
+    "expressions": [
+      "cls",
+      "time",
+      "line"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DeploymentTable.svelte",
+    "function": "deploymentTable",
+    "expressions": [
+      "appLogo(state.apps.find(a => a.name === d.app)?.framework || 'Next.js')",
+      "e(d.app)",
+      "e(d.hash)",
+      "e(d.commit)",
+      "ic(d.source === 'folder' ? 'folder' : d.source === 'zip' ? 'upload' : 'branch')",
+      "e(d.source === 'github' || !d.source ? d.branch : sourceDisplay(d))",
+      "badge(d.status)",
+      "e(d.duration)",
+      "e(d.time)",
+      "e(d.id)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DeploymentTable2.svelte",
+    "function": "deploymentTable",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DeploymentTable3.svelte",
+    "function": "deploymentTable",
+    "expressions": [
+      "__join(list.map(d => __view(V35, [appLogo(state.apps.find(a => a.name === d.app)?.framework || 'Next.js'), e(d.app), e(d.hash), e(d.commit), ic(d.source === 'folder' ? 'folder' : d.source === 'zip' ? 'upload' : 'branch'), e(d.source === 'github' || !d.source ? d.branch : sourceDisplay(d)), badge(d.status), e(d.duration), e(d.time), e(d.id), ic('arrowRight')])), '') || __view(V36, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/CentralLogRows.svelte",
+    "function": "centralLogRows",
+    "expressions": [
+      "entry.level === 'error' ? 'log-error' : entry.level === 'success' ? 'log-success' : entry.level === 'muted' ? 'log-muted' : ''",
+      "e(entry.time)",
+      "e(entry.level === 'muted' ? 'info' : entry.level)",
+      "e(entry.message)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/CentralLogRows2.svelte",
+    "function": "centralLogRows",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs.svelte",
+    "function": "applicationLogs",
+    "expressions": [
+      "ui.logLevel === level ? 'selected' : ''",
+      "level"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs2.svelte",
+    "function": "applicationLogs",
+    "expressions": [
+      "__join(['info', 'success', 'error'].map(level => __view(V40, [ui.logLevel === level ? 'selected' : '', level])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs3.svelte",
+    "function": "applicationLogs",
+    "expressions": [
+      "e(deployment.id)",
+      "deployment.id === data.deployment?.id ? 'selected' : ''",
+      "e(__concat(__concat(__concat(__concat(deployment.hash, ' · '), deployment.commit), ' · '), deployment.time))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs4.svelte",
+    "function": "applicationLogs",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs5.svelte",
+    "function": "applicationLogs",
+    "expressions": [
+      "e(app.id)",
+      "__join(data.deployments.map(deployment => __view(V42, [e(deployment.id), deployment.id === data.deployment?.id ? 'selected' : '', e(__concat(__concat(__concat(__concat(deployment.hash, ' · '), deployment.commit), ' · '), deployment.time))])), '') || __view(V43, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogs6.svelte",
+    "function": "applicationLogs",
+    "expressions": [
+      "runtime ? 'active' : ''",
+      "e(app.id)",
+      "!runtime ? 'active' : ''",
+      "e(app.id)",
+      "runtime ? __view(V41, [__join(['info', 'success', 'error'].map(level => __view(V40, [ui.logLevel === level ? 'selected' : '', level])), '')]) : __view(V44, [e(app.id), __join(data.deployments.map(deployment => __view(V42, [e(deployment.id), deployment.id === data.deployment?.id ? 'selected' : '', e(__concat(__concat(__concat(__concat(deployment.hash, ' · '), deployment.commit), ' · '), deployment.time))])), '') || __view(V43, [])])",
+      "e(ui.logSearch)",
+      "e(app.id)",
+      "btn('Copy view', 'copy-log-view', 'copy', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "btn('Download', 'download-log-view', 'download', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "runtime ? __concat('Runtime · UTC · ', stopped ? 'Stopped' : 'Running') : __concat('Deployment · Elapsed time · ', e(data.deployment?.status || 'No deployment selected'))",
+      "data.entries.length",
+      "runtime ? __template([\"\", \"\", \"\"], [btn('Clear view', 'clear-app-logs', '', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)])), btn('Simulate request', 'sample-request', 'play', 'ghost', __template([\"data-id=\\\"\", \"\\\" \", \"\"], [e(app.id), stopped ? 'disabled' : '']))]) : ''",
+      "terminal(centralLogRows(data.entries), 'central-log-output', runtime ? 'Runtime output' : 'Deployment output')",
+      "runtime ? 'Runtime logs show output while your application runs.' : 'Deployment logs show source preparation, image builds and release steps for the selected deployment.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationSettings.svelte",
+    "function": "applicationSettings",
+    "expressions": [
+      "e(app.id)",
+      "e(app.repo)",
+      "e(app.branch)",
+      "app.autoDeploy !== false ? 'checked' : ''",
+      "state.github ? 'Demo GitHub is connected.' : 'GitHub is disconnected. Restore it in Workspace settings → Integrations.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationSettings2.svelte",
+    "function": "applicationSettings",
+    "expressions": [
+      "e(app.archive?.fileName || 'project.zip')",
+      "e(app.archive?.fileName || 'project.zip')",
+      "btn('Upload update', 'upload-update', 'upload', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationSettings3.svelte",
+    "function": "applicationSettings",
+    "expressions": [
+      "e(app.serverPath)",
+      "e(app.serverPath)",
+      "ic('copy')",
+      "btn('Open File manager', 'fm-open', 'folder', '', __template([\"data-path=\\\"\", \"\\\"\"], [e(app.serverPath)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationSettings4.svelte",
+    "function": "applicationSettings",
+    "expressions": [
+      "e(app.id)",
+      "e(app.name)",
+      "e(app.id)",
+      "e(app.id)",
+      "e(app.defaultDomain)",
+      "e(app.defaultDomain)",
+      "e(source)",
+      "e(source)",
+      "app.source === 'github' ? __view(V46, [e(app.id), e(app.repo), e(app.branch), app.autoDeploy !== false ? 'checked' : '', state.github ? 'Demo GitHub is connected.' : 'GitHub is disconnected. Restore it in Workspace settings → Integrations.']) : app.source === 'zip' ? __view(V47, [e(app.archive?.fileName || 'project.zip'), e(app.archive?.fileName || 'project.zip'), btn('Upload update', 'upload-update', 'upload', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))]) : __view(V48, [e(app.serverPath), e(app.serverPath), ic('copy'), btn('Open File manager', 'fm-open', 'folder', '', __template([\"data-path=\\\"\", \"\\\"\"], [e(app.serverPath)]))])",
+      "btn('Delete application', 'app-delete', 'trash', 'danger', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "e(runtimeLabel(app))",
+      "policy.port",
+      "e(policy.healthPath)",
+      "policy.memoryMB",
+      "policy.restartOnFailure ? 'On' : 'Off'",
+      "ic('terminal')",
+      "e(app.id)",
+      "runtimeFields(app, 'runtime')",
+      "ic('activity')",
+      "e(app.id)",
+      "policy.port",
+      "policy.memoryMB",
+      "e(policy.healthPath)",
+      "policy.restartOnFailure ? 'checked' : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConfirmDeleteApplication.svelte",
+    "function": "confirmDeleteApplication",
+    "expressions": [
+      "e(app.id)",
+      "e(app.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConfirmDeleteApplication2.svelte",
+    "function": "confirmDeleteApplication",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationPreview.svelte",
+    "function": "applicationPreview",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationPreview2.svelte",
+    "function": "applicationPreview",
+    "expressions": [
+      "ic(app.framework === 'Node.js' ? 'terminal' : 'globe')",
+      "app.framework === 'Node.js' ? 'An API may have no visual homepage.' : 'Your application snapshot appears here.'",
+      "btn('Try a sample website', 'preview-sample', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationPreview3.svelte",
+    "function": "applicationPreview",
+    "expressions": [
+      "e(app.id)",
+      "ic('external')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationPreview4.svelte",
+    "function": "applicationPreview",
+    "expressions": [
+      "e(kind)",
+      "e(kind)",
+      "preview ? __view(V52, []) : __view(V53, [ic(app.framework === 'Node.js' ? 'terminal' : 'globe'), app.framework === 'Node.js' ? 'An API may have no visual homepage.' : 'Your application snapshot appears here.', btn('Try a sample website', 'preview-sample', '', 'ghost')])",
+      "preview ? __view(V54, [e(app.id), ic('external')]) : ''",
+      "btn('Upload screenshot', 'preview-upload', 'upload', 'ghost')",
+      "app.preview ? btn('Remove', 'preview-remove', 'close', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)])) : ''",
+      "e(app.id)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/PreviewMarkup.svelte",
+    "function": "previewMarkup",
+    "expressions": [
+      "url"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LoadApplicationPreview.svelte",
+    "function": "loadApplicationPreview",
+    "expressions": [
+      "ic('image')",
+      "e(error.message)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ViewApplicationPreview.svelte",
+    "function": "viewApplicationPreview",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail2.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "key",
+      "e(value)",
+      "e(value)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail3.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "stopped ? __view(V59, [ic('info')]) : ''",
+      "badge(current?.status || 'Pending')",
+      "e(current?.commit || app.commit)",
+      "e(current?.hash || 'f82a17d')",
+      "applicationPreview(app, current)",
+      "badge(current?.status || 'Ready')",
+      "e(sourceDisplay(app))",
+      "e(current?.hash || 'Initial')",
+      "e(current?.duration || '—')",
+      "btn('View deployments', 'app-open-deployments', 'arrowRight', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "__join([['Source', sourceDisplay(app)], ['Framework', app.framework], ['Runtime', runtimeLabel(app)], ['Application root', app.rootFolder], ['Starts with', app.startMethod === 'file' ? __template([\"node \", \"\"], [app.startupFile]) : app.startCommand], ...(app.source === 'github' ? [['Branch', app.branch], ['Auto deploy', !state.github ? 'GitHub disconnected' : app.autoDeploy === false ? 'Disabled' : 'Enabled']] : app.source === 'folder' ? [['Prepared folder', app.serverPath]] : [['Archive', app.archive?.fileName || 'project.zip']]), ['App URL', app.defaultDomain], ['SSL', 'Automatic']].map(([key, value]) => __view(V60, [key, e(value), e(value)])), '')",
+      "ic('docker')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail4.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "deploymentTable(state.deployments.filter(deployment => deployment.app === app.name))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail5.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "e(variable.key)",
+      "index",
+      "e(app.id)",
+      "index",
+      "e(variable.key)",
+      "ic('eye')",
+      "e(app.id)",
+      "index",
+      "e(variable.key)",
+      "ic('trash')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail6.svelte",
+    "function": "appDetail",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail7.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "sectionTitle('Environment variables', app.env.length, btn('Add variable', 'add-env', 'plus', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)])))",
+      "__join(app.env.map((variable, index) => __view(V63, [e(variable.key), index, e(app.id), index, e(variable.key), ic('eye'), e(app.id), index, e(variable.key), ic('trash')])), '') || __view(V64, [])",
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail8.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "ic('globe')",
+      "e(app.defaultDomain)",
+      "e(app.defaultDomain)",
+      "e(app.id)",
+      "e(app.name)",
+      "ic('copy')",
+      "sectionTitle('Connected domains', '', btn('Add domain', 'new-domain', 'plus', '', __template([\"data-app=\\\"\", \"\\\"\"], [e(app.name)])))",
+      "domainTable(state.domains.filter(domain => domain.app === app.name))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail9.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "ui.detailTab === value ? 'active' : ''",
+      "ui.detailTab === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AppDetail10.svelte",
+    "function": "appDetail",
+    "expressions": [
+      "ic('arrowLeft')",
+      "appLogo(app.framework)",
+      "e(app.name)",
+      "e(app.name)",
+      "e(app.domain)",
+      "e(app.domain)",
+      "e(sourceDisplay(app))",
+      "e(app.id)",
+      "ic('terminal')",
+      "btn('Copy URL', 'copy-app', 'copy', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "app.source === 'zip' ? __concat(btn('Redeploy', 'redeploy', 'refresh', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)])), btn('Upload update', 'upload-update', 'upload', 'primary', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))) : btn('Redeploy', 'redeploy', 'refresh', 'primary', __template([\"data-id=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "badge(app.status)",
+      "e(runtimeLabel(app))",
+      "ic('docker')",
+      "runtimeButtons",
+      "__join(tabs.map(([value, label]) => __view(V67, [ui.detailTab === value ? 'active' : '', ui.detailTab === value, value, label])), '')",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbPill.svelte",
+    "function": "dbPill",
+    "expressions": [
+      "role",
+      "e(dbModel.roles[role]?.name || role)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseTabs.svelte",
+    "function": "databaseTabs",
+    "expressions": [
+      "ui.dbTab === value ? 'active' : ''",
+      "ui.dbTab === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseTabs2.svelte",
+    "function": "databaseTabs",
+    "expressions": [
+      "__join([['databases', 'Databases'], ['users', 'Users & privileges'], ['remote', 'Remote access']].map(([value, label]) => __view(V70, [ui.dbTab === value ? 'active' : '', ui.dbTab === value, value, label])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases.svelte",
+    "function": "databases",
+    "expressions": [
+      "ui.dbFilter === value ? 'active' : ''",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases2.svelte",
+    "function": "databases",
+    "expressions": [
+      "ic('layers')",
+      "e(db.app)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases3.svelte",
+    "function": "databases",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases4.svelte",
+    "function": "databases",
+    "expressions": [
+      "e(__concat(__concat(db.database, ' '), db.name).toLowerCase())",
+      "e(db.engine)",
+      "db.engine === 'MySQL' ? 'mysql' : ''",
+      "ic('database')",
+      "e(db.id)",
+      "e(db.database)",
+      "e(db.size)",
+      "badge('Ready')",
+      "e(db.engine)",
+      "ic('users')",
+      "dbUsers(db.id).length",
+      "db.app ? __view(V73, [ic('layers'), e(db.app)]) : __view(V74, [])",
+      "e(db.id)",
+      "ic('arrowRight')",
+      "e(db.id)",
+      "e(db.database)",
+      "ic('link')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases5.svelte",
+    "function": "databases",
+    "expressions": [
+      "__join([['all', 'All databases'], ['MySQL', 'MySQL'], ['PostgreSQL', 'PostgreSQL']].map(([value, label]) => __view(V72, [ui.dbFilter === value ? 'active' : '', value, label])), '')",
+      "ic('search')",
+      "e(ui.dbSearch)",
+      "__join(state.databases.map(db => __view(V75, [e(__concat(__concat(db.database, ' '), db.name).toLowerCase()), e(db.engine), db.engine === 'MySQL' ? 'mysql' : '', ic('database'), e(db.id), e(db.database), e(db.size), badge('Ready'), e(db.engine), ic('users'), dbUsers(db.id).length, db.app ? __view(V73, [ic('layers'), e(db.app)]) : __view(V74, []), e(db.id), ic('arrowRight'), e(db.id), e(db.database), ic('link')])), '')",
+      "ic('shield')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases6.svelte",
+    "function": "databases",
+    "expressions": [
+      "e(dbModel.databaseFor(state, grant.databaseId)?.database || 'Removed database')",
+      "dbPill(grant.role)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases7.svelte",
+    "function": "databases",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases8.svelte",
+    "function": "databases",
+    "expressions": [
+      "ic('user')",
+      "e(user.name)",
+      "e(dbModel.serviceFor(state, user.serviceId).engine)",
+      "__join(user.grants.map(grant => __view(V77, [e(dbModel.databaseFor(state, grant.databaseId)?.database || 'Removed database'), dbPill(grant.role)])), '') || __view(V78, [])",
+      "btn('Manage access', 'db-user-access', 'key', 'small', __template([\"data-id=\\\"\", \"\\\"\"], [e(user.id)]))",
+      "e(user.id)",
+      "e(user.name)",
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases9.svelte",
+    "function": "databases",
+    "expressions": [
+      "sectionTitle('Database users', state.databaseUsers.length)",
+      "__join(state.databaseUsers.map(user => __view(V79, [ic('user'), e(user.name), e(dbModel.serviceFor(state, user.serviceId).engine), __join(user.grants.map(grant => __view(V77, [e(dbModel.databaseFor(state, grant.databaseId)?.database || 'Removed database'), dbPill(grant.role)])), '') || __view(V78, []), btn('Manage access', 'db-user-access', 'key', 'small', __template([\"data-id=\\\"\", \"\\\"\"], [e(user.id)])), e(user.id), e(user.name), ic('lock')])), '')",
+      "ic('info')",
+      "brand.html()"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases10.svelte",
+    "function": "databases",
+    "expressions": [
+      "e(service.engine)",
+      "service.remote.mode === 'direct' ? 'amber' : 'gray'",
+      "service.remote.mode === 'private' ? 'Private only' : service.remote.mode === 'ssh' ? 'SSH tunnel' : 'Restricted direct'",
+      "remoteAccessForm(service)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases11.svelte",
+    "function": "databases",
+    "expressions": [
+      "ic('shield')",
+      "__join(state.databaseServices.map(service => __view(V81, [e(service.engine), service.remote.mode === 'direct' ? 'amber' : 'gray', service.remote.mode === 'private' ? 'Private only' : service.remote.mode === 'ssh' ? 'SSH tunnel' : 'Restricted direct', remoteAccessForm(service)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Databases12.svelte",
+    "function": "databases",
+    "expressions": [
+      "head('Databases', 'Your databases, users and permissions. All in one place.', ui.dbTab === 'users' ? btn('Create user', 'db-new-user', 'user') : ui.dbTab === 'remote' ? '' : btn('Create database', 'new-db', 'database'))",
+      "state.databases.length",
+      "state.databaseUsers.length",
+      "direct ? e(__concat(direct, ' services allow selected external IPs')) : 'No public database ports are configured'",
+      "ic('shield')",
+      "direct ? 'Restricted network access' : 'Private network access'",
+      "databaseTabs()",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseUserTable.svelte",
+    "function": "databaseUserTable",
+    "expressions": [
+      "ic('user')",
+      "e(user.name)",
+      "dbPill(permission.role)",
+      "e(permission.role === 'manager' && db.engine === 'PostgreSQL' ? 'Database owner role' : __join(permission.privileges.map(value => dbModel.definitions[db.engine].find(item => item[0] === value)?.[1]), ', '))",
+      "btn('Edit privileges', 'db-permissions', 'key', 'small', __template([\"data-id=\\\"\", \"\\\" data-database=\\\"\", \"\\\"\"], [e(user.id), e(db.id)]))",
+      "e(user.id)",
+      "e(db.id)",
+      "e(user.name)",
+      "e(db.database)",
+      "ic('close')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseUserTable2.svelte",
+    "function": "databaseUserTable",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseUserTable3.svelte",
+    "function": "databaseUserTable",
+    "expressions": [
+      "__join(dbUsers(db.id).map(user => {\n  const permission = user.grants.find(grant => grant.databaseId === db.id);\n  return __view(V84, [ic('user'), e(user.name), dbPill(permission.role), e(permission.role === 'manager' && db.engine === 'PostgreSQL' ? 'Database owner role' : __join(permission.privileges.map(value => dbModel.definitions[db.engine].find(item => item[0] === value)?.[1]), ', ')), btn('Edit privileges', 'db-permissions', 'key', 'small', __template([\"data-id=\\\"\", \"\\\" data-database=\\\"\", \"\\\"\"], [e(user.id), e(db.id)])), e(user.id), e(db.id), e(user.name), e(db.database), ic('close')]);\n}), '') || __view(V85, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "key",
+      "e(value)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail2.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "badge('Ready')",
+      "__join([['Database', db.database], ['Engine', db.engine], ['Internal host', service.host], ['Port', service.port], ['Storage used', db.size], ['Database users', dbUsers(db.id).length], ['Network', service.remote.mode === 'private' ? 'Private only' : service.remote.mode === 'ssh' ? 'SSH tunnel' : 'Restricted direct access']].map(([key, value]) => __view(V87, [key, e(value)])), '')",
+      "ic('layers')",
+      "db.app ? e(db.app) : 'No application linked yet'",
+      "btn(db.app ? 'Manage connection' : 'Link application', 'db-link-app', 'link', 'primary', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)]))",
+      "ic('info')",
+      "sectionTitle('Users with access', dbUsers(db.id).length, btn('Add user', 'db-assign-user', 'plus', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)])))",
+      "databaseUserTable(db)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail3.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "sectionTitle('Users & privileges', dbUsers(db.id).length, btn('Add user', 'db-assign-user', 'plus', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)])))",
+      "databaseUserTable(db)",
+      "ic('shield')",
+      "db.engine === 'PostgreSQL' ? 'PostgreSQL profiles cover connection, schema, table and sequence permissions. Changing or removing objects requires the owning role.' : 'Privileges apply to this database only. Database managers do not receive MySQL server administrator privileges.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail4.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "connectionPanel(db)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail5.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "remoteAccessForm(service)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail6.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "ui.dbDetailTab === value ? 'active' : ''",
+      "ui.dbDetailTab === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DatabaseDetail7.svelte",
+    "function": "databaseDetail",
+    "expressions": [
+      "ic('arrowLeft')",
+      "db.engine === 'MySQL' ? 'mysql' : ''",
+      "ic('database')",
+      "e(db.database)",
+      "e(db.engine)",
+      "e(db.size)",
+      "btn('Connect', 'db-connect', 'link', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)]))",
+      "btn(db.engine === 'MySQL' ? 'phpMyAdmin' : 'pgAdmin', 'db-admin', 'external', 'primary', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)]))",
+      "__join([['overview', 'Overview'], ['users', 'Users & privileges'], ['connections', 'Connections'], ['remote', 'Remote access']].map(([value, label]) => __view(V92, [ui.dbDetailTab === value ? 'active' : '', ui.dbDetailTab === value, value, label])), '')",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RemoteAccessForm.svelte",
+    "function": "remoteAccessForm",
+    "expressions": [
+      "mode === value ? 'selected' : ''",
+      "value",
+      "mode === value ? 'checked' : ''",
+      "e(service.id)",
+      "ic(icon)",
+      "title",
+      "description"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RemoteAccessForm2.svelte",
+    "function": "remoteAccessForm",
+    "expressions": [
+      "e(service.id)",
+      "e(service.id)",
+      "e(service.engine)",
+      "__join([['private', 'lock', 'Private network only', 'Applications on this VPS connect over the private network.'], ['ssh', 'terminal', 'Via SSH tunnel', 'Reach the database through SSH without a public database port.'], ['direct', 'globe', 'Direct access · Selected IPs', 'Allow external clients from specified IP addresses. TLS is required.']].map(([value, icon, title, description]) => __view(V94, [mode === value ? 'selected' : '', value, mode === value ? 'checked' : '', e(service.id), ic(icon), title, description])), '')",
+      "e(service.id)",
+      "mode === 'direct' ? '' : 'hidden'",
+      "e(service.id)",
+      "e(service.id)",
+      "e(__join(service.remote.allowedSources, '\\n'))",
+      "ic('shield')",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "ic('user')",
+      "btn('Add user', 'db-assign-user', 'plus', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel2.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "e(account.id)",
+      "account.id === user.id ? 'selected' : ''",
+      "e(account.name)",
+      "e(dbModel.roles[account.grants.find(grant => grant.databaseId === db.id).role].name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel3.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "key",
+      "e(value)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel4.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "e(details.ssh)",
+      "e(details.ssh)",
+      "ic('copy')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel5.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "ic('shield')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ConnectionPanel6.svelte",
+    "function": "connectionPanel",
+    "expressions": [
+      "e(db.id)",
+      "__join(users.map(account => __view(V97, [e(account.id), account.id === user.id ? 'selected' : '', e(account.name), e(dbModel.roles[account.grants.find(grant => grant.databaseId === db.id).role].name)])), '')",
+      "e(db.id)",
+      "method === 'internal' ? 'selected' : ''",
+      "method === 'ssh' ? 'selected' : ''",
+      "service.remote.mode === 'private' ? 'disabled' : ''",
+      "method === 'direct' ? 'selected' : ''",
+      "service.remote.mode !== 'direct' ? 'disabled' : ''",
+      "e(details.url)",
+      "e(details.url)",
+      "ic('copy')",
+      "__join([['Host', details.host], ['Port', details.port], ['Database', details.database], ['Username', details.username], ['Access level', dbModel.roles[user.grants.find(grant => grant.databaseId === db.id).role].name], ['Transport', method === 'direct' ? 'TLS required' : method === 'ssh' ? 'Encrypted SSH tunnel' : 'Private network']].map(([key, value]) => __view(V98, [key, e(value)])), '')",
+      "method === 'ssh' ? __view(V99, [e(details.ssh), e(details.ssh), ic('copy')]) : ''",
+      "method === 'direct' ? __view(V100, [ic('shield')]) : ''",
+      "btn('Link to application', 'db-link-app', 'layers', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(db.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt.svelte",
+    "function": "mediaArt",
+    "expressions": [
+      "ic('file')",
+      "e(media.type)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt2.svelte",
+    "function": "mediaArt",
+    "expressions": [
+      "e(media.data)",
+      "e(media.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt3.svelte",
+    "function": "mediaArt",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt4.svelte",
+    "function": "mediaArt",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt5.svelte",
+    "function": "mediaArt",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaArt6.svelte",
+    "function": "mediaArt",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainBadge.svelte",
+    "function": "domainBadge",
+    "expressions": [
+      "status.tone === 'green' ? '' : status.tone || 'gray'",
+      "e(status.label)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainTable.svelte",
+    "function": "domainTable",
+    "expressions": [
+      "ic('globe')",
+      "e(address.name)",
+      "e(address.name)",
+      "kind",
+      "e(target)",
+      "ic(destinationIcon(address))",
+      "e(target)",
+      "domainBadge(status)",
+      "active ? 'domain-secure' : 'muted'",
+      "ic('lock')",
+      "ssl",
+      "e(address.id)",
+      "address.destination?.kind === 'none' ? 'Configure' : 'Manage'",
+      "ic('arrowRight')",
+      "e(address.id)",
+      "e(address.name)",
+      "ic('copy')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainTable2.svelte",
+    "function": "domainTable",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainTable3.svelte",
+    "function": "domainTable",
+    "expressions": [
+      "e(columnLabel)",
+      "__join(list.map(address => {\n  const status = domainModel.routeStatus(state, address),\n    zone = domainModel.zoneFor(state, address.zoneId),\n    primary = address.destination?.kind === 'application' && state.apps.find(app => app.id === address.destination.appId)?.domain === address.name;\n  const kind = address.automatic ? 'Automatic app URL' : primary ? 'Primary app URL' : zone && address.name !== zone.name ? 'Subdomain' : 'Custom domain',\n    target = domainModel.destinationLabel(state, address),\n    active = domainModel.sslActive(address),\n    ssl = active ? 'Active' : address.certificate.state === 'active' ? 'Expired' : 'Pending';\n  return __view(V109, [ic('globe'), e(address.name), e(address.name), kind, e(target), ic(destinationIcon(address)), e(target), domainBadge(status), active ? 'domain-secure' : 'muted', ic('lock'), ssl, e(address.id), address.destination?.kind === 'none' ? 'Configure' : 'Manage', ic('arrowRight'), e(address.id), e(address.name), ic('copy')]);\n}), '') || __view(V110, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains.svelte",
+    "function": "domains",
+    "expressions": [
+      "ui.domainFilter === value ? 'active' : ''",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains2.svelte",
+    "function": "domains",
+    "expressions": [
+      "e(zone.name)",
+      "status.label === 'Connected' ? 'connected' : 'attention'",
+      "e(status.tone || 'gray')",
+      "e(__concat(__concat(zone.name, ': '), status.label))",
+      "ic('globe')",
+      "e(status.label)",
+      "e(zone.id)",
+      "e(zone.name)",
+      "e(zone.name)",
+      "subdomains.length",
+      "subdomains.length === 1 ? 'subdomain' : 'subdomains'",
+      "zone.dnsMode === 'managed' ? brand.label('DNS managed on Portside') : 'Using existing DNS'",
+      "subdomains.length",
+      "subdomains.length === 1 ? 'subdomain' : 'subdomains'",
+      "zone.dnsMode === 'managed' ? brand.label('DNS managed on Portside') : 'Using existing DNS'",
+      "zone.dnsMode === 'managed' ? brand.label('Portside DNS') : 'External DNS'",
+      "e(zone.id)",
+      "e(zone.name)",
+      "e(zone.name)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains3.svelte",
+    "function": "domains",
+    "expressions": [
+      "ic('globe')",
+      "btn('Add your first domain', 'new-domain', 'plus')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains4.svelte",
+    "function": "domains",
+    "expressions": [
+      "sectionTitle('Domains awaiting setup')",
+      "ic('info')",
+      "domainTable(state.domains.filter(route => !route.zoneId && !route.automatic))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains5.svelte",
+    "function": "domains",
+    "expressions": [
+      "__join([['all', 'All domains'], ['attention', 'Needs attention'], ['connected', 'Connected']].map(([value, label]) => __view(V112, [ui.domainFilter === value ? 'active' : '', value, label])), '')",
+      "ic('search')",
+      "e(ui.domainSearch)",
+      "__join(state.domainZones.map(zone => {\n  const status = domainModel.zoneStatus(state, zone),\n    subdomains = zoneRoutes(zone).filter(route => route.name !== zone.name);\n  return __view(V113, [e(zone.name), status.label === 'Connected' ? 'connected' : 'attention', e(status.tone || 'gray'), e(__concat(__concat(zone.name, ': '), status.label)), ic('globe'), e(status.label), e(zone.id), e(zone.name), e(zone.name), subdomains.length, subdomains.length === 1 ? 'subdomain' : 'subdomains', zone.dnsMode === 'managed' ? brand.label('DNS managed on Portside') : 'Using existing DNS', subdomains.length, subdomains.length === 1 ? 'subdomain' : 'subdomains', zone.dnsMode === 'managed' ? brand.label('DNS managed on Portside') : 'Using existing DNS', zone.dnsMode === 'managed' ? brand.label('Portside DNS') : 'External DNS', e(zone.id), e(zone.name), e(zone.name), ic('arrowRight')]);\n}), '') || __view(V114, [ic('globe'), btn('Add your first domain', 'new-domain', 'plus')])",
+      "state.domains.some(route => !route.zoneId && !route.automatic) ? __view(V115, [sectionTitle('Domains awaiting setup'), ic('info'), domainTable(state.domains.filter(route => !route.zoneId && !route.automatic))]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Domains6.svelte",
+    "function": "domains",
+    "expressions": [
+      "head('Domains', 'Connect your domains to websites, APIs and files.', btn('Add domain', 'new-domain', 'plus'))",
+      "ic('globe')",
+      "state.domainZones.length",
+      "ic('layers')",
+      "routes.filter(route => {\n  const zone = domainModel.zoneFor(state, route.zoneId);\n  return zone && route.name !== zone.name;\n}).length",
+      "ic('shield')",
+      "attention ? __concat(attention, ' need attention') : 'Looking good'",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": [
+      "__concat(index, 1)",
+      "e(ns)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions2.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": [
+      "brand.html()",
+      "e(zone.name)",
+      "brand.html()",
+      "btn('Copy both', 'copy-value', 'copy', 'ghost', __template([\"data-value=\\\"\", \"\\\"\"], [e(__join(domainModel.platform.nameservers, '\\n'))]))",
+      "__join(domainModel.platform.nameservers.map((ns, index) => __view(V118, [__concat(index, 1), e(ns)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions3.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": [
+      "e(record.name)",
+      "e(record.value)",
+      "e(record.value)",
+      "e(record.name)",
+      "ic('copy')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions4.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions5.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": [
+      "e(zone.name)",
+      "__join(suggestedDNSRecords(zone).map(record => __view(V120, [e(record.name), e(record.value), e(record.value), e(record.name), ic('copy')])), '') || __view(V121, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSetupInstructions6.svelte",
+    "function": "domainSetupInstructions",
+    "expressions": [
+      "managed ? brand.label('Use your Portside nameservers') : 'Add records at your existing DNS host'",
+      "managed ? __view(V119, [brand.html(), e(zone.name), brand.html(), btn('Copy both', 'copy-value', 'copy', 'ghost', __template([\"data-value=\\\"\", \"\\\"\"], [e(__join(domainModel.platform.nameservers, '\\n'))])), __join(domainModel.platform.nameservers.map((ns, index) => __view(V118, [__concat(index, 1), e(ns)])), '')]) : __view(V122, [e(zone.name), __join(suggestedDNSRecords(zone).map(record => __view(V120, [e(record.name), e(record.value), e(record.value), e(record.name), ic('copy')])), '') || __view(V121, [])])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainSettings.svelte",
+    "function": "domainSettings",
+    "expressions": [
+      "e(zone.id)",
+      "e(zone.name)",
+      "destinationFields(target, 'domain-route')",
+      "target.kind === 'application' ? '' : 'hidden'",
+      "primary ? 'checked' : ''",
+      "www ? __template([\"\", \" opens \", \".\"], [e(www.name), e(domainModel.destinationLabel(state, www))]) : __template([\"Optionally add www.\", \" using the main domain\\u2019s current destination.\"], [e(zone.name)])",
+      "www ? btn('Manage www', 'domain-destination', 'settings', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(www.id)])) : btn('Add www address', 'domain-add-www', 'plus', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))",
+      "e(zone.id)",
+      "brand.html()",
+      "zone.dnsMode === 'managed' ? 'selected' : ''",
+      "brand.html()",
+      "zone.dnsMode === 'external' ? 'selected' : ''",
+      "domainSetupInstructions(zone)",
+      "brand.html()",
+      "btn('Remove domain', 'domain-remove-zone', 'trash', 'danger', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslNameList.svelte",
+    "function": "sslNameList",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslNameList2.svelte",
+    "function": "sslNameList",
+    "expressions": [
+      "e(zone.id)",
+      "e(address.id)",
+      "e(address.name)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslNameList3.svelte",
+    "function": "sslNameList",
+    "expressions": [
+      "e(__concat(__concat(prefix, '-'), address.id))",
+      "e(address.id)",
+      "e(address.certificate.source || 'automatic')",
+      "selectedIds.includes(address.id) ? 'checked' : ''",
+      "e(address.name)",
+      "e(address.name)",
+      "address.name === zone.name ? 'Main domain' : 'Subdomain'",
+      "e(note)",
+      "address.name === zone.name ? 'Main domain' : 'Subdomain'",
+      "e(note)",
+      "domainBadge({\n  label: active ? 'Installed' : expired ? 'Expired' : 'Not issued',\n  tone: active ? 'green' : expired ? 'red' : 'gray'\n})",
+      "details ? __view(V126, [e(zone.id), e(address.id), e(address.name), ic('arrowRight')]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslNameList4.svelte",
+    "function": "sslNameList",
+    "expressions": [
+      "details ? 4 : 3"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslNameList5.svelte",
+    "function": "sslNameList",
+    "expressions": [
+      "details ? 'ssl-with-details' : 'ssl-selection-only'",
+      "details ? __view(V125, []) : ''",
+      "__join(zoneRoutes(zone).map(address => {\n  const status = domainModel.routeStatus(state, address),\n    active = domainModel.sslActive(address),\n    expired = address.certificate.state === 'active' && !active;\n  const note = !status.dnsReady ? 'Needs DNS' : address.destination.kind === 'none' ? 'Connect a destination first' : address.certificate.source === 'custom' ? 'Custom certificate' : active ? 'Automatic SSL' : 'Ready for SSL';\n  return __view(V127, [e(__concat(__concat(prefix, '-'), address.id)), e(address.id), e(address.certificate.source || 'automatic'), selectedIds.includes(address.id) ? 'checked' : '', e(address.name), e(address.name), address.name === zone.name ? 'Main domain' : 'Subdomain', e(note), address.name === zone.name ? 'Main domain' : 'Subdomain', e(note), domainBadge({\n    label: active ? 'Installed' : expired ? 'Expired' : 'Not issued',\n    tone: active ? 'green' : expired ? 'red' : 'gray'\n  }), details ? __view(V126, [e(zone.id), e(address.id), e(address.name), ic('arrowRight')]) : '']);\n}), '') || __view(V128, [details ? 4 : 3])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCertificates.svelte",
+    "function": "sslCertificates",
+    "expressions": [
+      "active.length",
+      "addresses.length"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCertificates2.svelte",
+    "function": "sslCertificates",
+    "expressions": [
+      "e(problem.name)",
+      "e(problem.reason)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCertificates3.svelte",
+    "function": "sslCertificates",
+    "expressions": [
+      "ic('info')",
+      "__join(last.details.slice(0, 3).map(problem => __view(V131, [e(problem.name), e(problem.reason)])), '')",
+      "last.details.length > 3 ? btn('View all issues', 'ssl-activity', 'arrowRight', 'ghost', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)])) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCertificates4.svelte",
+    "function": "sslCertificates",
+    "expressions": [
+      "active.length === addresses.length && active.length ? 'ready' : ''",
+      "ic('shield')",
+      "active.length ? __view(V130, [active.length, addresses.length]) : 'Protect your domain and subdomains with free SSL.'",
+      "btn('Activity', 'ssl-activity', 'clock', 'ghost', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))",
+      "custom.length ? custom.length === active.length ? 'Custom certificate' : 'Automatic + custom' : \"Let’s Encrypt\"",
+      "expiry ? sslDate(expiry) : 'After first request'",
+      "renewLabel",
+      "last?.status === 'blocked' ? __view(V132, [ic('info'), __join(last.details.slice(0, 3).map(problem => __view(V131, [e(problem.name), e(problem.reason)])), ''), last.details.length > 3 ? btn('View all issues', 'ssl-activity', 'arrowRight', 'ghost', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)])) : '']) : ''",
+      "e(zone.id)",
+      "ic('lock')",
+      "config.selectedIds.length",
+      "btn('Select all', 'ssl-select-all', '', 'ghost', 'data-form=\"ssl-request-form\"')",
+      "btn('Clear', 'ssl-clear-selection', '', 'ghost', 'data-form=\"ssl-request-form\"')",
+      "sslNameList(zone, config.selectedIds, 'ssl-auto')",
+      "config.autoRenew ? 'checked' : ''",
+      "config.forceHTTPS ? 'checked' : ''",
+      "replaceCustom ? '' : 'hidden'",
+      "ic('info')",
+      "ic('shield')",
+      "ic('settings')",
+      "btn('Install custom certificate', 'ssl-custom', 'upload', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslDetails.svelte",
+    "function": "sslDetails",
+    "expressions": [
+      "domainBadge({\n  label: active ? 'Installed' : issued ? 'Expired' : 'Not issued',\n  tone: active ? 'green' : issued ? 'red' : 'gray'\n})",
+      "cert.source === 'custom' ? 'Custom certificate' : 'Automatic SSL'",
+      "e(address.name)",
+      "__join((cert.names || [address.name]).map(e), ', ')",
+      "issued ? e(cert.issuer || 'Let’s Encrypt (demo)') : 'Not issued yet'",
+      "cert.issuedAt ? sslDate(cert.issuedAt) : issued ? 'Example certificate' : 'Not issued yet'",
+      "sslDate(cert.expiresAt)",
+      "cert.source === 'custom' ? 'Replace manually' : cert.autoRenew === false ? 'Manual renewal' : 'Automatic'",
+      "address.forceHTTPS ? 'Enabled' : 'Off'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslActivity.svelte",
+    "function": "sslActivity",
+    "expressions": [
+      "e(detail.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslActivity2.svelte",
+    "function": "sslActivity",
+    "expressions": [
+      "detail.name ? __view(V135, [e(detail.name)]) : ''",
+      "e(detail.reason || detail.message)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslActivity3.svelte",
+    "function": "sslActivity",
+    "expressions": [
+      "domainBadge({\n  label: event.status === 'success' ? 'Completed' : 'Needs attention',\n  tone: event.status === 'success' ? 'green' : 'amber'\n})",
+      "new Intl.DateTimeFormat('en-GB', {\n  day: 'numeric',\n  month: 'short',\n  hour: '2-digit',\n  minute: '2-digit',\n  timeZone: 'Africa/Nairobi'\n}).format(new Date(event.at))",
+      "e(event.operation)",
+      "__join(event.names.map(e), ', ')",
+      "__join(event.details.map(detail => __view(V136, [detail.name ? __view(V135, [e(detail.name)]) : '', e(detail.reason || detail.message)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslActivity4.svelte",
+    "function": "sslActivity",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslActivity5.svelte",
+    "function": "sslActivity",
+    "expressions": [
+      "__join((zone.sslEvents || []).map(event => __view(V137, [domainBadge({\n  label: event.status === 'success' ? 'Completed' : 'Needs attention',\n  tone: event.status === 'success' ? 'green' : 'amber'\n}), new Intl.DateTimeFormat('en-GB', {\n  day: 'numeric',\n  month: 'short',\n  hour: '2-digit',\n  minute: '2-digit',\n  timeZone: 'Africa/Nairobi'\n}).format(new Date(event.at)), e(event.operation), __join(event.names.map(e), ', '), __join(event.details.map(detail => __view(V136, [detail.name ? __view(V135, [e(detail.name)]) : '', e(detail.reason || detail.message)])), '')])), '') || __view(V138, [])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCustom.svelte",
+    "function": "sslCustom",
+    "expressions": [
+      "e(zone.id)",
+      "btn('Fill sample certificate', 'ssl-fill-sample', 'file', '')",
+      "config.selectedIds.length",
+      "btn('Select all', 'ssl-select-all', '', 'ghost', 'data-form=\"ssl-custom-form\"')",
+      "btn('Clear', 'ssl-clear-selection', '', 'ghost', 'data-form=\"ssl-custom-form\"')",
+      "sslNameList(zone, config.selectedIds, 'ssl-custom')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SslCustom2.svelte",
+    "function": "sslCustom",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "ready ? 'done' : ''",
+      "ic(ready ? 'check' : 'clock')",
+      "title",
+      "detail"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail2.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "ic('globe')",
+      "btn('View setup instructions', 'domain-instructions', 'arrowRight', 'ghost', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail3.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "btn(root && root.destination.kind !== 'none' ? 'Manage' : 'Connect application', 'domain-zone-tab', 'settings', 'ghost', 'data-value=\"settings\"')",
+      "ic(root ? destinationIcon(root) : 'globe')",
+      "root && root.destination.kind !== 'none' ? e(domainModel.destinationLabel(state, root)) : 'No application connected'",
+      "e(zone.name)",
+      "__join([[dnsReady, 'DNS hosting', dnsReady ? 'Configured for this demo' : 'Review nameservers and the address records'], [destinationReady, 'Destination', destinationReady ? 'Destinations are selected' : 'Connect the domain and subdomains when ready'], [sslReady, 'Automatic SSL', sslReady ? 'Example certificates are active' : 'Provisions after DNS and destination are ready']].map(([ready, title, detail]) => __view(V142, [ready ? 'done' : '', ic(ready ? 'check' : 'clock'), title, detail])), '')",
+      "!dnsReady ? __view(V143, [ic('globe'), btn('View setup instructions', 'domain-instructions', 'arrowRight', 'ghost', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail4.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "sectionTitle('Subdomains', addresses.filter(route => route.name !== zone.name).length, btn('Add subdomain', 'domain-add-subdomain', 'plus', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)])))",
+      "domainTable(addresses.filter(route => route.name !== zone.name), 'SUBDOMAIN')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail5.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "ic('mail')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail6.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "ui.zoneTab === value ? 'active' : ''",
+      "ui.zoneTab === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DomainDetail7.svelte",
+    "function": "domainDetail",
+    "expressions": [
+      "ic('arrowLeft')",
+      "ic('globe')",
+      "e(zone.name)",
+      "e(zone.name)",
+      "zone.dnsMode === 'managed' ? brand.label('DNS managed on Portside') : 'Using existing nameservers'",
+      "addresses.filter(address => address.name !== zone.name).length",
+      "addresses.filter(address => address.name !== zone.name).length === 1 ? 'subdomain' : 'subdomains'",
+      "['ssl', 'email'].includes(ui.zoneTab) ? '' : btn('Run demo check', 'domain-check', 'refresh', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))",
+      "ui.zoneTab === 'email' ? __view(V146, [ic('mail')]) : btn('Add subdomain', 'domain-add-subdomain', 'plus', 'primary', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))",
+      "domainBadge(status)",
+      "status.label === 'Connected' ? 'DNS, destinations and example SSL are ready.' : 'Follow the connection checklist to finish setting up this domain.'",
+      "zone.checkedAt ? __concat('Last demo check: ', new Intl.DateTimeFormat('en-GB', {\n  hour: '2-digit',\n  minute: '2-digit',\n  timeZone: 'Africa/Nairobi'\n}).format(new Date(zone.checkedAt))) : 'Not checked yet'",
+      "__join([['overview', 'Overview'], ['subdomains', 'Subdomains'], ['dns', 'DNS records'], ['ssl', 'SSL & HTTPS'], ['email', 'Email'], ['settings', 'Settings']].map(([value, label]) => __view(V147, [ui.zoneTab === value ? 'active' : '', ui.zoneTab === value, value, label])), '')",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "ic('globe')",
+      "btn('Add domain', 'new-domain', 'plus')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace2.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "ui.dnsType === type ? 'selected' : ''",
+      "type"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace3.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "e(record.id)",
+      "e(record.type)",
+      "e(record.name)",
+      "ic('settings')",
+      "e(record.id)",
+      "e(record.type)",
+      "e(record.name)",
+      "ic('trash')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace4.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace5.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "e(record.type)",
+      "e(__concat(__concat(__concat(__concat(record.name, ' '), domainModel.recordDisplay(record)), ' '), record.type).toLowerCase())",
+      "e(record.type)",
+      "e(record.name)",
+      "e(record.name)",
+      "e(domainModel.recordDisplay(record))",
+      "e(domainModel.recordDisplay(record))",
+      "record.ttl === 3600 ? '1 hour' : record.ttl === 300 ? '5 minutes' : __concat(record.ttl, 's')",
+      "e(domainModel.recordDisplay(record))",
+      "e(record.type)",
+      "e(record.name)",
+      "ic('copy')",
+      "managed && !locked ? __view(V151, [e(record.id), e(record.type), e(record.name), ic('settings'), e(record.id), e(record.type), e(record.name), ic('trash')]) : locked ? __view(V152, [ic('lock')]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace6.svelte",
+    "function": "dnsWorkspace",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsWorkspace7.svelte",
+    "function": "dnsWorkspace",
+    "expressions": [
+      "ic(managed ? 'server' : 'globe')",
+      "managed ? brand.label('DNS managed on Portside') : 'DNS is managed elsewhere'",
+      "managed ? 'Records below form this domain’s demo DNS zone.' : 'Keep your current nameservers and add or update these records at your DNS host.'",
+      "records.length",
+      "__join(domainModel.types.map(type => __view(V150, [ui.dnsType === type ? 'selected' : '', type])), '')",
+      "ic('search')",
+      "e(ui.dnsSearch)",
+      "managed ? btn('Add record', 'dns-add-record', 'plus', 'primary', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)])) : btn('Setup instructions', 'domain-instructions', 'info', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))",
+      "e(zone.name)",
+      "__join(records.map(record => {\n  const locked = record.type === 'NS' && record.name === '@' && record.origin === 'system';\n  return __view(V153, [e(record.type), e(__concat(__concat(__concat(__concat(record.name, ' '), domainModel.recordDisplay(record)), ' '), record.type).toLowerCase()), e(record.type), e(record.name), e(record.name), e(domainModel.recordDisplay(record)), e(domainModel.recordDisplay(record)), record.ttl === 3600 ? '1 hour' : record.ttl === 300 ? '5 minutes' : __concat(record.ttl, 's'), e(domainModel.recordDisplay(record)), e(record.type), e(record.name), ic('copy'), managed && !locked ? __view(V151, [e(record.id), e(record.type), e(record.name), ic('settings'), e(record.id), e(record.type), e(record.name), ic('trash')]) : locked ? __view(V152, [ic('lock')]) : '']);\n}), '') || __view(V154, [])",
+      "managed ? 'Changes update this local demo only. Public DNS answers can remain cached until their previous TTL expires.' : 'Suggested values only. Apply them at the authoritative DNS host to connect a real domain.'",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Deployments.svelte",
+    "function": "deployments",
+    "expressions": [
+      "ui.deploymentFilter === v ? 'active' : ''",
+      "v",
+      "ui.deploymentFilter === v",
+      "l"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Deployments2.svelte",
+    "function": "deployments",
+    "expressions": [
+      "head('Deployments', 'Every push, every build, every release.')",
+      "__join([['all', 'All deployments'], ['Ready', 'Ready'], ['Building', 'Building'], ['Failed', 'Failed']].map(([v, l]) => __view(V156, [ui.deploymentFilter === v ? 'active' : '', v, ui.deploymentFilter === v, l])), '')",
+      "list.length",
+      "deploymentTable(list)",
+      "ic('github')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/HistoryChart.svelte",
+    "function": "historyChart",
+    "expressions": [
+      "l"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/HistoryChart2.svelte",
+    "function": "historyChart",
+    "expressions": [
+      "title",
+      "value",
+      "unit",
+      "title.toLowerCase()",
+      "ui.monitorRange",
+      "points",
+      "color",
+      "points",
+      "color",
+      "__join(labels.map(l => __view(V158, [l])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Monitoring.svelte",
+    "function": "monitoring",
+    "expressions": [
+      "ui.monitorRange === v ? 'active' : ''",
+      "v",
+      "ui.monitorRange === v",
+      "v"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Monitoring2.svelte",
+    "function": "monitoring",
+    "expressions": [
+      "__join(['1h', '24h', '7d'].map(v => __view(V160, [ui.monitorRange === v ? 'active' : '', v, ui.monitorRange === v, v])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Monitoring3.svelte",
+    "function": "monitoring",
+    "expressions": [
+      "ic('docker')",
+      "e(a.name)",
+      "e(a.framework)",
+      "badge(a.status === 'Stopped' ? 'Stopped' : 'Running')",
+      "a.status === 'Stopped' ? 0 : [4, 3, 2][i % 3]",
+      "a.status === 'Stopped' ? 0 : [96, 112, 64][i % 3]"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Monitoring4.svelte",
+    "function": "monitoring",
+    "expressions": [
+      "ic('database')",
+      "e(d.engine)",
+      "e(d.engine)",
+      "badge('Running')",
+      "i % 2 ? 48 : 72"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Monitoring5.svelte",
+    "function": "monitoring",
+    "expressions": [
+      "head('Monitoring', 'A clear view of your server’s health.', '', __view(V161, [__join(['1h', '24h', '7d'].map(v => __view(V160, [ui.monitorRange === v ? 'active' : '', v, ui.monitorRange === v, v])), '')]))",
+      "metricCards()",
+      "historyChart('CPU usage', '12', '%', '#8eac6c', 0)",
+      "historyChart('Memory usage', '482', ' MB', '#b5b288', 1)",
+      "sectionTitle('Containers', __concat(state.apps.length, state.databaseServices.filter(service => state.databases.some(db => db.serviceId === service.id)).length))",
+      "__join(state.apps.map((a, i) => __view(V162, [ic('docker'), e(a.name), e(a.framework), badge(a.status === 'Stopped' ? 'Stopped' : 'Running'), a.status === 'Stopped' ? 0 : [4, 3, 2][i % 3], a.status === 'Stopped' ? 0 : [96, 112, 64][i % 3]])), '')",
+      "__join(state.databaseServices.filter(service => state.databases.some(db => db.serviceId === service.id)).map((d, i) => __view(V163, [ic('database'), e(d.engine), e(d.engine), badge('Running'), i % 2 ? 48 : 72])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings.svelte",
+    "function": "settings",
+    "expressions": [
+      "e(state.workspace.name)",
+      "e(brand.name)",
+      "state.preferences.sidebarCollapsed ? 'on' : ''",
+      "state.preferences.sidebarCollapsed",
+      "btn('Reset demo', 'reset-demo', 'refresh', 'danger')",
+      "e(state.workspace.name.charAt(0).toUpperCase())",
+      "e(state.workspace.name)",
+      "e(state.workspace.name)",
+      "e(state.serverName)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings2.svelte",
+    "function": "settings",
+    "expressions": [
+      "label",
+      "value"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings3.svelte",
+    "function": "settings",
+    "expressions": [
+      "e(state.serverName)",
+      "__join([['Provider', 'Leaseweb'], ['CPU', '1 vCPU'], ['Memory', '1 GB'], ['Storage', '10 GB'], ['Deployment engine', 'Docker']].map(([label, value]) => __view(V166, [label, value])), '')",
+      "workflows.installation.serverSettings()",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings4.svelte",
+    "function": "settings",
+    "expressions": [
+      "event",
+      "state.workspace.webhook.events.includes(event) ? 'checked' : ''",
+      "e(event.replaceAll('.', ' → '))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings5.svelte",
+    "function": "settings",
+    "expressions": [
+      "ic('github')",
+      "domainBadge({\n  label: state.github ? 'Connected' : 'Disconnected',\n  tone: state.github ? 'green' : 'gray'\n})",
+      "btn(state.github ? 'Disconnect GitHub' : 'Connect demo GitHub', 'github-toggle', 'github', state.github ? '' : 'primary')",
+      "state.github ? 'Demo repository access is enabled.' : 'Git-based deployments wait until this connection is restored.'",
+      "state.workspace.webhook.enabled ? 'checked' : ''",
+      "e(state.workspace.webhook.url)",
+      "e(brand.slug)",
+      "__join(platformModel.webhookEvents.map(event => __view(V168, [event, state.workspace.webhook.events.includes(event) ? 'checked' : '', e(event.replaceAll('.', ' → '))])), '')",
+      "btn('Preview payload', 'webhook-preview', 'eye', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings6.svelte",
+    "function": "settings",
+    "expressions": [
+      "e(token.name)",
+      "e(token.name)",
+      "e(token.suffix)",
+      "e(__join(token.scopes, ', '))",
+      "__join(token.scopes.map(scope => e(apiScopeLabels[scope])), ', ')",
+      "sslDate(token.expiresAt)",
+      "domainBadge({\n  label: token.revoked ? 'Revoked' : expired ? 'Expired' : 'Active',\n  tone: token.revoked ? 'gray' : expired ? 'amber' : 'green'\n})",
+      "!token.revoked ? btn('Revoke', 'api-token-revoke', 'key', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(token.id)])) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings7.svelte",
+    "function": "settings",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings8.svelte",
+    "function": "settings",
+    "expressions": [
+      "btn('Create token', 'api-token-new', 'key')",
+      "ic('info')",
+      "__join(state.workspace.apiTokens.map(token => {\n  const expired = new Date(token.expiresAt).getTime() <= Date.now();\n  return __view(V170, [e(token.name), e(token.name), e(token.suffix), e(__join(token.scopes, ', ')), __join(token.scopes.map(scope => e(apiScopeLabels[scope])), ', '), sslDate(token.expiresAt), domainBadge({\n    label: token.revoked ? 'Revoked' : expired ? 'Expired' : 'Active',\n    tone: token.revoked ? 'gray' : expired ? 'amber' : 'green'\n  }), !token.revoked ? btn('Revoke', 'api-token-revoke', 'key', 'ghost', __template([\"data-id=\\\"\", \"\\\"\"], [e(token.id)])) : '']);\n}), '') || __view(V171, [])",
+      "btn('View examples', 'api-reference', 'terminal', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings9.svelte",
+    "function": "settings",
+    "expressions": [
+      "value",
+      "section === value ? 'active' : ''",
+      "section === value",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Settings10.svelte",
+    "function": "settings",
+    "expressions": [
+      "head('Workspace settings', __concat(__concat('Manage ', state.workspace.name), ' and its platform connections.'))",
+      "__join(Object.entries(workspaceSections).map(([value, label]) => __view(V173, [value, section === value ? 'active' : '', section === value, label])), '')",
+      "body"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApiTokenDialog.svelte",
+    "function": "apiTokenDialog",
+    "expressions": [
+      "scope",
+      "scope === 'apps:read' ? 'checked' : ''",
+      "apiScopeLabels[scope]"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApiTokenDialog2.svelte",
+    "function": "apiTokenDialog",
+    "expressions": [
+      "__join(platformModel.apiScopes.map(scope => __view(V175, [scope, scope === 'apps:read' ? 'checked' : '', apiScopeLabels[scope]])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApiTokenDialog3.svelte",
+    "function": "apiTokenDialog",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ShowAPIToken.svelte",
+    "function": "showAPIToken",
+    "expressions": [
+      "e(secret)",
+      "e(secret)",
+      "ic('copy')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/WebhookPreview.svelte",
+    "function": "webhookPreview",
+    "expressions": [
+      "e(JSON.stringify({\n  event: 'deployment.succeeded',\n  workspace: state.workspace.name,\n  application: state.apps[0]?.name || 'example-app',\n  deployment: state.deployments[0]?.hash || 'demo',\n  demo: true\n}, null, 2))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApiReference.svelte",
+    "function": "apiReference",
+    "expressions": [
+      "method",
+      "path",
+      "scope"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApiReference2.svelte",
+    "function": "apiReference",
+    "expressions": [
+      "__join([['GET', '/api/v1/applications', 'apps:read'], ['GET', '/api/v1/applications/:id/logs', 'logs:read'], ['POST', '/api/v1/applications/:id/deployments', 'deployments:write']].map(([method, path, scope]) => __view(V180, [method, path, scope])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Render.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Render2.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Render3.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Render4.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SetModal.svelte",
+    "function": "setModal",
+    "expressions": [
+      "e(brand.text(description))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SetModal2.svelte",
+    "function": "setModal",
+    "expressions": [
+      "footer"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SetModal3.svelte",
+    "function": "setModal",
+    "expressions": [
+      "e(brand.text(title))",
+      "description ? __view(V186, [e(brand.text(description))]) : ''",
+      "ic('close')",
+      "body",
+      "footer ? __view(V187, [footer]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/WizardRows.svelte",
+    "function": "wizardRows",
+    "expressions": [
+      "__concat(i, 1)",
+      "i",
+      "e(v.key)",
+      "__concat(i, 1)",
+      "i",
+      "e(v.value)",
+      "i",
+      "__concat(i, 1)",
+      "ic('trash')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "root === config.rootFolder ? 'selected' : ''",
+      "e(root)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields2.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "prefix",
+      "__join(config.archive.roots.map(root => __view(V190, [root === config.rootFolder ? 'selected' : '', e(root)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields3.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "prefix",
+      "e(config.rootFolder || '.')",
+      "config.source === 'folder' ? __concat(fileSystem.ROOT, '/my-backend') : '. or backend'",
+      "prefix === 'deploy' && config.source === 'folder' ? 'readonly' : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields4.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "config.runtime === 'docker' ? 'Build the Dockerfile in this folder. The image provides its runtime and default startup.' : 'Serve this folder’s index.html and assets using the platform static web server.'",
+      "prefix",
+      "rootControl"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields5.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "config.nodeVersion === version ? 'selected' : ''",
+      "version"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields6.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "e(config.requestedEngine)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RuntimeFields7.svelte",
+    "function": "runtimeFields",
+    "expressions": [
+      "prefix",
+      "prefix",
+      "__join(['24.x', '22.x'].map(version => __view(V194, [config.nodeVersion === version ? 'selected' : '', version])), '')",
+      "config.requestedEngine ? __view(V195, [e(config.requestedEngine)]) : 'Choose the runtime for this application.'",
+      "prefix",
+      "rootControl",
+      "config.source === 'folder' ? 'The prepared application folder in File manager.' : 'The folder that contains package.json.'",
+      "prefix",
+      "prefix",
+      "prefix",
+      "config.startMethod !== 'file' ? 'selected' : ''",
+      "config.startMethod === 'file' ? 'selected' : ''",
+      "prefix",
+      "config.startMethod === 'file' ? 'hidden' : ''",
+      "prefix",
+      "prefix",
+      "e(config.startCommand || 'npm start')",
+      "prefix",
+      "config.startMethod !== 'file' ? 'hidden' : ''",
+      "prefix",
+      "prefix",
+      "e(config.startupFile || '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SourceCards.svelte",
+    "function": "sourceCards",
+    "expressions": [
+      "wizard.source === value ? 'selected' : ''",
+      "value",
+      "wizard.source === value",
+      "wizard.reading ? 'disabled' : ''",
+      "ic(icon)",
+      "title",
+      "description"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/SourceCards2.svelte",
+    "function": "sourceCards",
+    "expressions": [
+      "__join([['github', 'github', 'From GitHub', 'Connect a repository and branch'], ['zip', 'upload', 'Upload ZIP', 'Bring your application files'], ['folder', 'folder', 'Existing server folder', 'Use files in File manager']].map(([value, icon, title, description]) => __view(V197, [wizard.source === value ? 'selected' : '', value, wizard.source === value, wizard.reading ? 'disabled' : '', ic(icon), title, description])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ArchiveSummary.svelte",
+    "function": "archiveSummary",
+    "expressions": [
+      "ic('file')",
+      "e(file)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ArchiveSummary2.svelte",
+    "function": "archiveSummary",
+    "expressions": [
+      "archive.fileCount - 25"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ArchiveSummary3.svelte",
+    "function": "archiveSummary",
+    "expressions": [
+      "ic('folder')",
+      "e(archive.fileName)",
+      "(archive.size / 1024).toFixed(1)",
+      "archive.fileCount",
+      "ic('check')",
+      "ic('node')",
+      "e(wizard.framework)",
+      "ic('folder')",
+      "e(wizard.rootFolder)",
+      "ic('terminal')",
+      "e(wizard.projectReady === false ? 'Deployment configuration needed' : wizard.startMethod === 'file' ? __template([\"node \", \"\"], [wizard.startupFile]) : wizard.startCommand)",
+      "__join(archive.files.slice(0, 25).map(file => __view(V199, [ic('file'), e(file)])), '')",
+      "archive.fileCount > 25 ? __view(V200, [archive.fileCount - 25]) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "ic('refresh')",
+      "e(wizard.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard2.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.repo === r.repo ? 'selected' : ''",
+      "e(r.repo)",
+      "wizard.repo === r.repo",
+      "appLogo(r.framework)",
+      "e(r.repo)",
+      "e(r.description)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard3.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.branch === branch ? 'selected' : ''",
+      "branch"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard4.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "ic('github')",
+      "ic('check')",
+      "ic('search')",
+      "__join(repositories.map(r => __view(V203, [wizard.repo === r.repo ? 'selected' : '', e(r.repo), wizard.repo === r.repo, appLogo(r.framework), e(r.repo), e(r.description)])), '')",
+      "ic('check')",
+      "e(wizard.framework)",
+      "e(wizard.startCommand || 'npm start')",
+      "__join(['main', 'develop', 'staging'].map(branch => __view(V204, [wizard.branch === branch ? 'selected' : '', branch])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard5.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "ic('github')",
+      "btn('Connect demo GitHub', 'wizard-connect', 'github')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard6.svelte",
+    "function": "renderWizard",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard7.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "e(wizard.uploadError)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard8.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "e(root)",
+      "wizard.rootConfirmed && root === wizard.rootFolder ? 'selected' : ''",
+      "e(root)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard9.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.rootConfirmed ? '' : 'selected'",
+      "__join(wizard.archive.roots.map(root => __view(V209, [e(root), wizard.rootConfirmed && root === wizard.rootFolder ? 'selected' : '', e(root)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard10.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.reading ? 'reading' : ''",
+      "wizard.reading ? 'disabled' : ''",
+      "wizard.reading ? __view(V207, []) : ic('upload')",
+      "wizard.reading ? 'Reading your project…' : wizard.archive ? 'Choose a different ZIP' : 'Drop your project ZIP here'",
+      "wizard.reading ? 'Inspecting project files and deployment recipes' : 'or click to browse · ZIP up to 20 MB'",
+      "wizard.uploadError ? __view(V208, [e(wizard.uploadError)]) : ''",
+      "archiveSummary()",
+      "wizard.archive?.roots.length > 1 ? __view(V210, [wizard.rootConfirmed ? '' : 'selected', __join(wizard.archive.roots.map(root => __view(V209, [e(root), wizard.rootConfirmed && root === wizard.rootFolder ? 'selected' : '', e(root)])), '')]) : ''",
+      "wizard.reading ? 'disabled' : ''",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard11.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.buildMode !== 'dockerfile' ? 'selected' : ''",
+      "wizard.buildMode === 'dockerfile' ? 'selected' : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard12.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "e(wizard.name)",
+      "wizard.updateId ? 'readonly' : ''",
+      "wizardRows()",
+      "ic('plus')",
+      "ic('settings')",
+      "e(wizard.framework)",
+      "e(runtimeLabel(wizard))",
+      "wizard.source === 'github' ? __view(V212, [wizard.buildMode !== 'dockerfile' ? 'selected' : '', wizard.buildMode === 'dockerfile' ? 'selected' : '']) : ''",
+      "runtimeFields(wizard)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard13.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.autoDeploy ? 'checked' : ''",
+      "e(wizard.branch)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard14.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "ic(wizard.source === 'folder' ? 'folder' : 'upload')",
+      "wizard.source === 'folder' ? 'Redeploy this application after updating the files in its server folder. Your URL stays the same.' : 'Update this application later by uploading a new ZIP. Your URL stays the same.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard15.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "ic('globe')",
+      "e(wizard.prefix)",
+      "wizard.updateId ? 'readonly' : ''",
+      "APP_BASE_DOMAIN",
+      "APP_BASE_DOMAIN",
+      "ic('lock')",
+      "e(wizard.defaultDomain)",
+      "wizard.customEnabled ? 'checked' : ''",
+      "wizard.customEnabled ? '' : 'hidden'",
+      "e(wizard.customDomain)",
+      "wizard.source === 'github' ? __view(V214, [wizard.autoDeploy ? 'checked' : '', e(wizard.branch)]) : __view(V215, [ic(wizard.source === 'folder' ? 'folder' : 'upload'), wizard.source === 'folder' ? 'Redeploy this application after updating the files in its server folder. Your URL stays the same.' : 'Update this application later by uploading a new ZIP. Your URL stays the same.'])"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard16.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "key",
+      "e(value)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard17.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "wizard.updateId ? 'Your update is ready to deploy.' : 'Everything looks good. Ready to make it yours?'",
+      "__join(rows.map(([key, value]) => __view(V217, [key, e(value)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard18.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "i === wizard.step ? 'current' : i < wizard.step ? 'done' : ''",
+      "i < wizard.step ? ic('check') : __concat(i, 1)",
+      "title"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard19.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "steps"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RenderWizard20.svelte",
+    "function": "renderWizard",
+    "expressions": [
+      "__concat(wizard.step, 1)",
+      "wizard.step > 0 ? btn('Back', 'wizard-back', 'arrowLeft', 'ghost') : btn('Cancel', 'close-modal', '', 'ghost')",
+      "wizard.step === 3 ? btn(wizard.updateId ? 'Deploy update' : 'Deploy application', 'wizard-deploy', 'rocket') : btn('Continue', 'wizard-next', 'arrowRight', 'primary', wizard.reading ? 'disabled' : '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LogLinesHtml.svelte",
+    "function": "logLinesHtml",
+    "expressions": [
+      "index === lines.length - 1 ? 'log-success' : ''",
+      "String(index).padStart(2, '0')",
+      "e(Array.isArray(line) ? line[0] : line)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogHtml.svelte",
+    "function": "applicationLogHtml",
+    "expressions": [
+      "line.level === 'success' ? 'log-success' : line.level === 'muted' ? 'log-muted' : ''",
+      "e(line.time)",
+      "e(line.message)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ApplicationLogHtml2.svelte",
+    "function": "applicationLogHtml",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "index",
+      "ic('clock')",
+      "stage"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment2.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "__join(stages.map((stage, index) => __view(V225, [index, ic('clock'), stage])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment3.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "index === lines.length - 1 || [2, 5, 7, 9].includes(index) ? 'log-success' : ''",
+      "String(index).padStart(2, '0')",
+      "e(text)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment4.svelte",
+    "function": "runDeployment",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment5.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "stageIndex < stage || index === lines.length - 1 ? ic('check') : stageIndex === stage ? __view(V228, []) : ic('clock')",
+      "stageTitle"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment6.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "e(error.message)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RunDeployment7.svelte",
+    "function": "runDeployment",
+    "expressions": [
+      "ic('check')",
+      "target ? 'Fresh code. Same home.' : 'Your application is ready.'",
+      "e(app.name)",
+      "e(app.defaultDomain)",
+      "badge(app.status)",
+      "e(runtimeLabel(app))"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbConnect.svelte",
+    "function": "dbConnect",
+    "expressions": [
+      "e(db.id)",
+      "connectionPanel(db, userId, method)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabase.svelte",
+    "function": "newDatabase",
+    "expressions": [
+      "e(user.id)",
+      "e(user.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabase2.svelte",
+    "function": "newDatabase",
+    "expressions": [
+      "__join(state.databaseUsers.filter(user => user.serviceId === 'mysql').map(user => __view(V233, [e(user.id), e(user.name)])), '')",
+      "passwordField('db-create-password', 'password')",
+      "roleOptions('writer', false)",
+      "'MySQL or PostgreSQL'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabase3.svelte",
+    "function": "newDatabase",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "ic('database')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/RoleOptions.svelte",
+    "function": "roleOptions",
+    "expressions": [
+      "key",
+      "selected === key ? 'selected' : ''",
+      "e(role.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/PasswordField.svelte",
+    "function": "passwordField",
+    "expressions": [
+      "id",
+      "id",
+      "name",
+      "e(value)",
+      "id",
+      "ic('eye')",
+      "id"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabaseUser.svelte",
+    "function": "newDatabaseUser",
+    "expressions": [
+      "engine === value ? 'selected' : ''",
+      "value"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabaseUser2.svelte",
+    "function": "newDatabaseUser",
+    "expressions": [
+      "e(item.id)",
+      "item.id === databaseId ? 'selected' : ''",
+      "e(item.database)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabaseUser3.svelte",
+    "function": "newDatabaseUser",
+    "expressions": [
+      "__join(dbModel.engines.map(value => __view(V238, [engine === value ? 'selected' : '', value])), '')",
+      "passwordField('new-user-password')",
+      "__join(state.databases.filter(item => item.engine === engine).map(item => __view(V239, [e(item.id), item.id === databaseId ? 'selected' : '', e(item.database)])), '')",
+      "roleOptions('writer', false)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDatabaseUser4.svelte",
+    "function": "newDatabaseUser",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/PermissionEditor.svelte",
+    "function": "permissionEditor",
+    "expressions": [
+      "value",
+      "permission.privileges.includes(value) ? 'checked' : ''",
+      "label",
+      "sql"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/PermissionEditor2.svelte",
+    "function": "permissionEditor",
+    "expressions": [
+      "roleOptions(permission.role)",
+      "permission.role === 'custom' ? '' : 'hidden'",
+      "btn('Select all', 'privileges-all', '', 'ghost')",
+      "btn('Clear', 'privileges-clear', '', 'ghost')",
+      "__join(dbModel.definitions[db.engine].map(([value, label, sql]) => __view(V242, [value, permission.privileges.includes(value) ? 'checked' : '', label, sql])), '')",
+      "ic('shield')",
+      "db.engine === 'PostgreSQL' ? 'Read/write profiles include schema access and sequence permissions. Manage database uses a database-scoped owner role for object changes; it is not a PostgreSQL superuser.' : 'These privileges apply only to the selected database. They do not grant MySQL server administration or permission to grant access to other users.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/EditDatabasePermissions.svelte",
+    "function": "editDatabasePermissions",
+    "expressions": [
+      "e(user.id)",
+      "e(db.id)",
+      "permissionEditor(db, permission)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/EditDatabasePermissions2.svelte",
+    "function": "editDatabasePermissions",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignDatabaseUser.svelte",
+    "function": "assignDatabaseUser",
+    "expressions": [
+      "e(user.id)",
+      "e(user.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignDatabaseUser2.svelte",
+    "function": "assignDatabaseUser",
+    "expressions": [
+      "e(db.id)",
+      "__join(users.map(user => __view(V246, [e(user.id), e(user.name)])), '')",
+      "permissionEditor(db)",
+      "e(db.id)",
+      "ic('plus')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignDatabaseUser3.svelte",
+    "function": "assignDatabaseUser",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "users.length ? '' : 'disabled'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageUserAccess.svelte",
+    "function": "manageUserAccess",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageUserAccess2.svelte",
+    "function": "manageUserAccess",
+    "expressions": [
+      "ic('database')",
+      "e(db.database)",
+      "e(db.id)",
+      "e(db.database)",
+      "!permission ? 'selected' : ''",
+      "roleOptions(permission?.role || 'none', false)",
+      "permission?.role === 'custom' ? __view(V249, []) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageUserAccess3.svelte",
+    "function": "manageUserAccess",
+    "expressions": [
+      "e(user.id)",
+      "__join(state.databases.filter(db => db.serviceId === user.serviceId).map(db => {\n  const permission = user.grants.find(item => item.databaseId === db.id);\n  return __view(V250, [ic('database'), e(db.database), e(db.id), e(db.database), !permission ? 'selected' : '', roleOptions(permission?.role || 'none', false), permission?.role === 'custom' ? __view(V249, []) : '']);\n}), '')",
+      "ic('key')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageUserAccess4.svelte",
+    "function": "manageUserAccess",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ResetUserPassword.svelte",
+    "function": "resetUserPassword",
+    "expressions": [
+      "e(user.id)",
+      "passwordField('reset-db-password')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ResetUserPassword2.svelte",
+    "function": "resetUserPassword",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LinkDatabaseApplication.svelte",
+    "function": "linkDatabaseApplication",
+    "expressions": [
+      "e(app.id)",
+      "app.name === db.app ? 'selected' : ''",
+      "e(app.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LinkDatabaseApplication2.svelte",
+    "function": "linkDatabaseApplication",
+    "expressions": [
+      "e(user.id)",
+      "e(user.name)",
+      "e(dbModel.roles[user.grants.find(grant => grant.databaseId === db.id).role].name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LinkDatabaseApplication3.svelte",
+    "function": "linkDatabaseApplication",
+    "expressions": [
+      "e(db.id)",
+      "__join(state.apps.map(app => __view(V255, [e(app.id), app.name === db.app ? 'selected' : '', e(app.name)])), '')",
+      "__join(users.map(user => __view(V256, [e(user.id), e(user.name), e(dbModel.roles[user.grants.find(grant => grant.databaseId === db.id).role].name)])), '')",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/LinkDatabaseApplication4.svelte",
+    "function": "linkDatabaseApplication",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "users.length ? '' : 'disabled'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbAdmin.svelte",
+    "function": "dbAdmin",
+    "expressions": [
+      "t === table ? 'active' : ''",
+      "e(id)",
+      "t",
+      "e(t)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbAdmin2.svelte",
+    "function": "dbAdmin",
+    "expressions": [
+      "c"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbAdmin3.svelte",
+    "function": "dbAdmin",
+    "expressions": [
+      "e(cell)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbAdmin4.svelte",
+    "function": "dbAdmin",
+    "expressions": [
+      "__join(row.map(cell => __view(V261, [e(cell)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DbAdmin5.svelte",
+    "function": "dbAdmin",
+    "expressions": [
+      "__join(Object.keys(samples).map(t => __view(V259, [t === table ? 'active' : '', e(id), t, e(t)])), '')",
+      "e(db.database)",
+      "e(table)",
+      "__join(data.columns.map(c => __view(V260, [c])), '')",
+      "__join(data.rows.map(row => __view(V262, [__join(row.map(cell => __view(V261, [e(cell)])), '')])), '')",
+      "ic('info')",
+      "db.engine === 'MySQL' ? 'phpMyAdmin' : 'pgAdmin'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DestinationFields.svelte",
+    "function": "destinationFields",
+    "expressions": [
+      "e(app.id)",
+      "target.appId === app.id ? 'selected' : ''",
+      "e(app.name)",
+      "e(app.framework)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DestinationFields2.svelte",
+    "function": "destinationFields",
+    "expressions": [
+      "prefix",
+      "prefix",
+      "prefix",
+      "target.kind === 'application' ? 'selected' : ''",
+      "target.kind === 'storage' ? 'selected' : ''",
+      "target.kind === 'redirect' ? 'selected' : ''",
+      "target.kind === 'none' ? 'selected' : ''",
+      "prefix",
+      "target.kind === 'application' ? '' : 'hidden'",
+      "prefix",
+      "prefix",
+      "__join(state.apps.map(app => __view(V264, [e(app.id), target.appId === app.id ? 'selected' : '', e(app.name), e(app.framework)])), '')",
+      "prefix",
+      "target.kind === 'redirect' ? '' : 'hidden'",
+      "prefix",
+      "prefix",
+      "e(target.url || '')",
+      "prefix",
+      "prefix",
+      "target.status !== 302 ? 'selected' : ''",
+      "target.status === 302 ? 'selected' : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDomain.svelte",
+    "function": "newDomain",
+    "expressions": [
+      "app ? 'attach' : 'zone'",
+      "e(app?.id || '')",
+      "app ? 'Domain or subdomain' : 'Domain name'",
+      "app ? 'api.example.com' : 'example.com'",
+      "app ? __template([\"This address will connect to \", \".\"], [e(app.name)]) : 'For example, yourcompany.com. You can connect an application later.'",
+      "app ? 'DNS connection instructions follow after adding the address.' : 'Applications, the www address and DNS hosting are managed in the domain’s Settings.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewDomain2.svelte",
+    "function": "newDomain",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "ic('plus')",
+      "app ? 'Connect domain' : 'Add domain'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewSubdomain.svelte",
+    "function": "newSubdomain",
+    "expressions": [
+      "e(zone.id)",
+      "e(zone.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/NewSubdomain2.svelte",
+    "function": "newSubdomain",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "ic('plus')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageAddress.svelte",
+    "function": "manageAddress",
+    "expressions": [
+      "ic('layers')",
+      "e(domainModel.destinationLabel(state, route))",
+      "e(route.destination.appId)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageAddress2.svelte",
+    "function": "manageAddress",
+    "expressions": [
+      "domainBadge(status)",
+      "e(status.hint)",
+      "e(route.id)",
+      "route.automatic ? __view(V270, [ic('layers'), e(domainModel.destinationLabel(state, route)), e(route.destination.appId)]) : destinationFields(route.destination, 'edit-address')",
+      "route.destination.kind === 'application' ? '' : 'hidden'",
+      "route.destination.kind === 'application' && state.apps.find(app => app.id === route.destination.appId)?.domain === route.name ? 'checked' : ''",
+      "zone ? btn('Manage parent domain', 'domain-open-zone', 'globe', '', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)])) : btn('Add parent domain', 'new-domain', 'plus', '')",
+      "zone?.dnsMode === 'managed' && status.label === 'Needs DNS' ? btn('Use VPS address', 'domain-repair-address', 'refresh', '', __template([\"data-id=\\\"\", \"\\\"\"], [e(route.id)])) : ''",
+      "!route.automatic ? btn('Remove address', 'domain-remove-route', 'trash', 'danger', __template([\"data-id=\\\"\", \"\\\"\"], [e(route.id)])) : ''"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ManageAddress3.svelte",
+    "function": "manageAddress",
+    "expressions": [
+      "btn('Close', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordEditor.svelte",
+    "function": "dnsRecordEditor",
+    "expressions": [
+      "record.type === type ? 'selected' : ''",
+      "type"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordEditor2.svelte",
+    "function": "dnsRecordEditor",
+    "expressions": [
+      "record.tag === tag ? 'selected' : ''",
+      "tag"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordEditor3.svelte",
+    "function": "dnsRecordEditor",
+    "expressions": [
+      "value",
+      "Number(record.ttl) === value ? 'selected' : ''",
+      "label"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordEditor4.svelte",
+    "function": "dnsRecordEditor",
+    "expressions": [
+      "e(zone.id)",
+      "e(recordId)",
+      "__join(domainModel.types.map(type => __view(V273, [record.type === type ? 'selected' : '', type])), '')",
+      "e(record.name)",
+      "record.name === '@' ? e(zone.name) : e(__concat(__concat(record.name, '.'), zone.name))",
+      "dnsHints[record.type][0]",
+      "record.type === 'TXT' ? 'long' : ''",
+      "dnsHints[record.type][1]",
+      "e(record.value)",
+      "dnsHints[record.type][2]",
+      "['MX', 'SRV'].includes(record.type) ? '' : 'hidden'",
+      "record.priority ?? 10",
+      "record.type === 'SRV' ? '' : 'hidden'",
+      "record.weight ?? 0",
+      "record.type === 'SRV' ? '' : 'hidden'",
+      "record.port ?? 443",
+      "record.type === 'CAA' ? '' : 'hidden'",
+      "record.flags ?? 0",
+      "record.type === 'CAA' ? '' : 'hidden'",
+      "__join(['issue', 'issuewild', 'iodef'].map(tag => __view(V274, [record.tag === tag ? 'selected' : '', tag])), '')",
+      "__join([[300, '5 minutes'], [600, '10 minutes'], [1800, '30 minutes'], [3600, '1 hour'], [86400, '1 day'], ...(![300, 600, 1800, 3600, 86400].includes(Number(record.ttl)) ? [[Number(record.ttl), __concat(record.ttl, ' seconds')]] : [])].map(([value, label]) => __view(V275, [value, Number(record.ttl) === value ? 'selected' : '', label])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordEditor5.svelte",
+    "function": "dnsRecordEditor",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ReviewDnsChange.svelte",
+    "function": "reviewDnsChange",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ReviewDnsChange2.svelte",
+    "function": "reviewDnsChange",
+    "expressions": [
+      "old ? dnsRecordSummary(old) : __view(V278, [])",
+      "dnsRecordSummary(record)",
+      "ic('info')",
+      "['MX', 'TXT'].includes(record.type) ? 'This record may affect mail delivery or verification. Review its value.' : ['A', 'AAAA', 'CNAME'].includes(record.type) ? 'Changing an address record can change where visitors are sent.' : 'Review this record’s purpose and value before applying it.'"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/DnsRecordSummary.svelte",
+    "function": "dnsRecordSummary",
+    "expressions": [
+      "e(record.type)",
+      "e(record.name)",
+      "e(domainModel.recordDisplay(record))",
+      "record.ttl"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ReviewDnsRemoval.svelte",
+    "function": "reviewDnsRemoval",
+    "expressions": [
+      "dnsRecordSummary(record)",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/ReviewZoneRemoval.svelte",
+    "function": "reviewZoneRemoval",
+    "expressions": [
+      "zoneRoutes(zone).length"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaLink.svelte",
+    "function": "mediaLink",
+    "expressions": [
+      "e(id)",
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/MediaLink2.svelte",
+    "function": "mediaLink",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')",
+      "ic('key')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignCronApplication.svelte",
+    "function": "assignCronApplication",
+    "expressions": [
+      "e(app.id)",
+      "e(app.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignCronApplication2.svelte",
+    "function": "assignCronApplication",
+    "expressions": [
+      "e(job.id)",
+      "__join(state.apps.map(app => __view(V285, [e(app.id), e(app.name)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/AssignCronApplication3.svelte",
+    "function": "assignCronApplication",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/GlobalSearch.svelte",
+    "function": "globalSearch",
+    "expressions": [
+      "e(i.target)",
+      "ic(i.icon)",
+      "e(i.title)",
+      "e(i.detail)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/GlobalSearch2.svelte",
+    "function": "globalSearch",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/OpenSearch.svelte",
+    "function": "openSearch",
+    "expressions": [
+      "ic('search')",
+      "ic('close')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Help.svelte",
+    "function": "help",
+    "expressions": [
+      "ic('rocket')",
+      "ic('layers')",
+      "ic('database')",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action.svelte",
+    "function": "action",
+    "expressions": [
+      "e(sourceLabel(app))",
+      "e(app.source === 'github' ? app.branch : app.source === 'folder' ? app.serverPath : app.archive?.fileName || 'ZIP upload')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action2.svelte",
+    "function": "action",
+    "expressions": [
+      "e(state.onboarding?.ownerName || 'Server admin')",
+      "e(state.workspace.name)",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action3.svelte",
+    "function": "action",
+    "expressions": [
+      "ic(a.icon)",
+      "e(a.subject)",
+      "e(a.text)",
+      "e(a.detail)",
+      "e(a.time)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action4.svelte",
+    "function": "action",
+    "expressions": [
+      "e(id)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action5.svelte",
+    "function": "action",
+    "expressions": [
+      "btn('Cancel', 'close-modal', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action6.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action7.svelte",
+    "function": "action",
+    "expressions": [
+      "records.length",
+      "__join(records.map(dnsRecordSummary), '') || __view(V297, [])",
+      "dnsRecordSummary({\n  type: 'A',\n  name: domainModel.relative(zone, route.name),\n  value: domainModel.platform.ipv4,\n  ttl: 3600\n})"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action8.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Action9.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "e(user.id)",
+      "e(user.name)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment2.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "__join(state.databaseUsers.filter(user => user.serviceId === serviceId).map(user => __view(V301, [e(user.id), e(user.name)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment3.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "e(db.id)",
+      "e(db.database)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment4.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "__join(state.databases.filter(db => db.engine === target.value).map(db => __view(V303, [e(db.id), e(db.database)])), '')"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment5.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "e(token)",
+      "e(token)",
+      "ic('copy')",
+      "e(token)"
+    ]
+  },
+  {
+    "source": "app.js",
+    "component": "components/app/Fragment6.svelte",
+    "function": "Fragment",
+    "expressions": [
+      "e(link)",
+      "e(link)",
+      "ic('copy')",
+      "e(Number(values.expiry) === 3600 ? '1 hour' : Number(values.expiry) === 86400 ? '24 hours' : '7 days')"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Render.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Render2.svelte",
+    "function": "render",
+    "expressions": [
+      "url(section, id, mode === 'edit' ? 'view' : 'edit')",
+      "ic(mode === 'edit' ? 'eye' : 'file')",
+      "mode === 'edit' ? 'View' : 'Edit'"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Render3.svelte",
+    "function": "render",
+    "expressions": []
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Render4.svelte",
+    "function": "render",
+    "expressions": [
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Render5.svelte",
+    "function": "render",
+    "expressions": [
+      "ic('folder')",
+      "consoleBindings.PlatformBrand.html()",
+      "e(entry.name)",
+      "e(entry.name)",
+      "mode === 'edit' ? 'Editor' : 'Viewer'",
+      "code.isText(entry) ? __view(V308, [url(section, id, mode === 'edit' ? 'view' : 'edit'), ic(mode === 'edit' ? 'eye' : 'file'), mode === 'edit' ? 'View' : 'Edit']) : ''",
+      "ic('download')",
+      "mode === 'edit' ? __view(V309, []) : ''",
+      "e(entry.path)",
+      "e(entry.path)",
+      "section === 'storage' ? 'Protected stored file' : 'Application source file'",
+      "__join(Object.entries(code.modes).map(([value, label]) => __view(V310, [value, label])), '')",
+      "ic('search')",
+      "ic('arrowRight')",
+      "ic('close')",
+      "mode === 'edit' ? 'Changes are saved in this browser. Redeploy to apply source changes.' : 'Read-only file view · Uploaded code is never executed.'"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Mount.svelte",
+    "function": "mount",
+    "expressions": [
+      "imageURL",
+      "e(entry.name)"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Mount2.svelte",
+    "function": "mount",
+    "expressions": [
+      "ic('file')"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Mount3.svelte",
+    "function": "mount",
+    "expressions": [
+      "__concat(e(mode === 'edit' ? 'Edit ' : 'View '), e(entry.name))",
+      "mode === 'view' ? 'readonly' : ''"
+    ]
+  },
+  {
+    "source": "file-editor.js",
+    "component": "components/file-editor/Mount4.svelte",
+    "function": "mount",
+    "expressions": [
+      "ic('info')",
+      "e(error.message)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Command.svelte",
+    "function": "command",
+    "expressions": [
+      "kind",
+      "name",
+      "extra",
+      "icon ? ic(icon) : ''",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/AreaTabs.svelte",
+    "function": "areaTabs",
+    "expressions": [
+      "ui.filesSection === value ? 'active' : ''",
+      "ui.filesSection === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/AreaTabs2.svelte",
+    "function": "areaTabs",
+    "expressions": [
+      "__join([['projects', 'Project files'], ['storage', 'Stored files'], ['home', 'Home']].map(([value, label]) => __view(V317, [ui.filesSection === value ? 'active' : '', ui.filesSection === value, value, label])), '')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome.svelte",
+    "function": "renderHome",
+    "expressions": []
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome2.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "user === home.username ? 'selected' : ''",
+      "e(user)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome3.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "e(entry.path)",
+      "ic('folder')",
+      "e(entry.name)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome4.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "ic('shield')",
+      "e(entry.name)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome5.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "e(entry.keyId)",
+      "ic(entry.kind === 'private' ? 'lock' : 'key')",
+      "e(entry.name)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome6.svelte",
+    "function": "renderHome",
+    "expressions": []
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome7.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "entry.count"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome8.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "e(entry.keyId)",
+      "e(entry.name)",
+      "ic('more')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome9.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "entry.kind === 'folder' ? __view(V321, [e(entry.path), ic('folder'), e(entry.name)]) : entry.kind === 'authorized' ? __view(V322, [ic('shield'), e(entry.name)]) : __view(V323, [e(entry.keyId), ic(entry.kind === 'private' ? 'lock' : 'key'), e(entry.name)])",
+      "entry.kind === 'folder' ? 'Managed folder' : entry.kind === 'private' ? 'Encrypted private export' : entry.kind === 'public' ? 'Public key' : 'Authorisation plan'",
+      "entry.mode",
+      "entry.kind === 'folder' ? __view(V324, []) : entry.kind === 'authorized' ? __view(V325, [entry.count]) : __view(V326, [e(entry.keyId), e(entry.name), ic('more')])"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderHome10.svelte",
+    "function": "renderHome",
+    "expressions": [
+      "ic('shield')",
+      "areaTabs()",
+      "e(home.root)",
+      "inside ? '' : 'disabled'",
+      "ic('arrowLeft')",
+      "e(current)",
+      "ic('pencil')",
+      "ic('copy')",
+      "state().preferences?.fileTreeCollapsed ? 'tree-collapsed' : ''",
+      "ui.fileTreeMobileOpen ? 'tree-mobile-open' : ''",
+      "ui.fileTreeMobileOpen ? __view(V319, []) : ''",
+      "ic('panelCollapse')",
+      "__join([[home.root, home.username], [__concat(home.root, '/.ssh'), '.ssh']].map(([path, label]) => command(label, 'home-folder', 'folder', __template([\"data-path=\\\"\", \"\\\" style=\\\"--depth:\", \"\\\"\"], [e(path), path === home.root ? 0 : 1]), __template([\"explorer-tree-item \", \"\"], [current === path ? 'active' : '']))), '')",
+      "ic('lock')",
+      "ic('panelExpand')",
+      "ic('key')",
+      "__join(users.map(user => __view(V320, [user === home.username ? 'selected' : '', e(user)])), '')",
+      "__join(entries.map(entry => __view(V327, [entry.kind === 'folder' ? __view(V321, [e(entry.path), ic('folder'), e(entry.name)]) : entry.kind === 'authorized' ? __view(V322, [ic('shield'), e(entry.name)]) : __view(V323, [e(entry.keyId), ic(entry.kind === 'private' ? 'lock' : 'key'), e(entry.name)]), entry.kind === 'folder' ? 'Managed folder' : entry.kind === 'private' ? 'Encrypted private export' : entry.kind === 'public' ? 'Public key' : 'Authorisation plan', entry.mode, entry.kind === 'folder' ? __view(V324, []) : entry.kind === 'authorized' ? __view(V325, [entry.count]) : __view(V326, [e(entry.keyId), e(entry.name), ic('more')])])), '')",
+      "entries.length",
+      "entries.length === 1 ? 'item' : 'items'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Row.svelte",
+    "function": "row",
+    "expressions": [
+      "project.ready ? 'ready' : project.archived ? 'archived' : 'attention'",
+      "e(entry.path)",
+      "e(project.status)",
+      "e(project.freshness)",
+      "e(entry.name)",
+      "e(project.status)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Row2.svelte",
+    "function": "row",
+    "expressions": [
+      "ic('lock')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Row3.svelte",
+    "function": "row",
+    "expressions": [
+      "selection.has(entry.id) ? 'selected' : ''",
+      "e(entry.id)",
+      "e(entry.name.toLowerCase())",
+      "e(entry.id)",
+      "e(entry.name)",
+      "selection.has(entry.id) ? 'checked' : ''",
+      "entry.kind === 'folder' ? 'button' : 'a'",
+      "entry.kind === 'folder' ? __template([\"data-action=\\\"explorer\\\" data-command=\\\"open\\\" data-id=\\\"\", \"\\\"\"], [e(entry.id)]) : __template([\"href=\\\"#editor/\", \"/\", \"/view\\\" target=\\\"_blank\\\" rel=\\\"noopener\\\"\"], [ui.filesSection, e(entry.id)])",
+      "e(entry.name)",
+      "entry.kind",
+      "ic(entry.kind === 'folder' ? 'folder' : entry.kind === 'archive' ? 'layers' : /^image\\//.test(entry.mime || '') ? 'image' : 'file')",
+      "e(entry.name)",
+      "entry.kind === 'folder' ? 'button' : 'a'",
+      "project?.kind !== 'unknown' && project ? __view(V329, [project.ready ? 'ready' : project.archived ? 'archived' : 'attention', e(entry.path), e(project.status), e(project.freshness), e(entry.name), e(project.status)]) : ''",
+      "entry.kind === 'folder' ? '—' : fmt(entry.size)",
+      "e(type)",
+      "e(type)",
+      "e(entry.modified)",
+      "new Date(entry.modified).toLocaleDateString(undefined, {\n  month: 'short',\n  day: 'numeric'\n})",
+      "stored ? __view(V330, [ic('lock')]) : ''",
+      "e(entry.id)",
+      "e(entry.name)",
+      "ic('more')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderFiles.svelte",
+    "function": "renderFiles",
+    "expressions": [
+      "e(report.apps[0].id)",
+      "ic('arrowUpRight')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderFiles2.svelte",
+    "function": "renderFiles",
+    "expressions": [
+      "report.ready ? 'ready' : 'attention'",
+      "ic(report.ready ? 'check' : 'info')",
+      "e(report.status)",
+      "e(report.framework)",
+      "e(report.freshness)",
+      "command('Project checks', 'readiness', 'info', __template([\"data-path=\\\"\", \"\\\"\"], [e(current)]), 'small')",
+      "report.apps.length ? __view(V332, [e(report.apps[0].id), ic('arrowUpRight')]) : report.ready ? command('Create application', 'create-app', 'rocket', __template([\"data-path=\\\"\", \"\\\"\"], [e(current)]), 'small primary') : ''"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderFiles3.svelte",
+    "function": "renderFiles",
+    "expressions": []
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderFiles4.svelte",
+    "function": "renderFiles",
+    "expressions": []
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/RenderFiles5.svelte",
+    "function": "renderFiles",
+    "expressions": [
+      "ic('drive')",
+      "areaTabs()",
+      "e(fs.parent(current))",
+      "current === store.root ? 'disabled' : ''",
+      "ic('arrowLeft')",
+      "e(current)",
+      "e(current)",
+      "ic('pencil')",
+      "e(current)",
+      "ic('copy')",
+      "state().preferences?.fileTreeCollapsed ? 'tree-collapsed' : ''",
+      "ui.fileTreeMobileOpen ? 'tree-mobile-open' : ''",
+      "ui.fileTreeMobileOpen ? __view(V334, []) : ''",
+      "stored ? 'Storage' : 'Project'",
+      "stored ? 'STORAGE' : 'PROJECTS'",
+      "ic('panelCollapse')",
+      "__join(tree.map(entry => command(entry.path === store.root ? stored ? 'All stored files' : 'All project files' : entry.name, 'folder', 'folder', __template([\"data-path=\\\"\", \"\\\" title=\\\"\", \"\\\" style=\\\"--depth:\", \"\\\"\"], [e(entry.path), e(entry.path), Math.min(5, entry.path.slice(store.root.length).split('/').filter(Boolean).length)]), __template([\"explorer-tree-item \", \"\"], [entry.path === current ? 'active' : '']))), '')",
+      "ic(stored ? 'lock' : 'folder')",
+      "stored ? 'Private by default' : 'Application source files'",
+      "state().preferences?.fileTreeCollapsed ? 'Expand' : 'Collapse'",
+      "!state().preferences?.fileTreeCollapsed",
+      "ic(state().preferences?.fileTreeCollapsed ? 'panelExpand' : 'panelCollapse')",
+      "command('New folder', 'new-folder', 'plus')",
+      "command('New file', 'new-file', 'file')",
+      "command('Upload files', 'upload', 'upload', '', 'primary')",
+      "!stored && entries.length === 0 ? command('Sample ZIP', 'sample', 'play', '', 'ghost') : ''",
+      "ic('search')",
+      "e(ui.fileSearch || '')",
+      "stored ? command('API access', 'api', 'key') : ''",
+      "command('Refresh', 'refresh', 'refresh', 'aria-label=\"Refresh current folder\"', 'explorer-icon-label')",
+      "projectNote",
+      "stored ? __view(V335, []) : ''",
+      "__join(entries.map(row), '')",
+      "entries.length ? 'hidden' : ''",
+      "ic('folder')",
+      "stored ? 'Keep your files organised.' : 'This folder is ready for your files.'",
+      "stored ? 'Create folders for documents, images or any other files.' : 'Upload files or a ZIP. Project checks will explain when a folder is ready to configure.'",
+      "command('Upload files', 'upload', 'upload', '', 'soft')",
+      "entries.length",
+      "entries.length === 1 ? 'item' : 'items'",
+      "stored ? 'Private documents & media · ' : ''",
+      "content.persistent ? 'Saved in this browser' : 'Temporary browser storage'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/UpdateSelection.svelte",
+    "function": "updateSelection",
+    "expressions": [
+      "ids.length",
+      "command('Download', 'download', 'download')",
+      "command('Copy', 'copy', 'copy')",
+      "command('Move', 'move', 'folder')",
+      "command('Create ZIP', 'compress', 'layers')",
+      "command('Delete', 'delete', 'trash', '', 'explorer-delete')",
+      "command('Clear', 'clear', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ShowMenu.svelte",
+    "function": "showMenu",
+    "expressions": [
+      "encodeURIComponent(entry.path)",
+      "ic('terminal')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ShowMenu2.svelte",
+    "function": "showMenu",
+    "expressions": [
+      "ui.filesSection",
+      "e(entry.id)",
+      "ic(isText(entry) ? 'file' : 'eye')",
+      "isText(entry) ? 'View / Edit' : 'View file'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ShowMenu3.svelte",
+    "function": "showMenu",
+    "expressions": [
+      "name",
+      "e(entry.id)",
+      "e(entry.path)",
+      "name === 'delete' ? 'explorer-delete' : ''",
+      "ic(icon)",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/TabLink.svelte",
+    "function": "tabLink",
+    "expressions": [
+      "ui.filesSection",
+      "e(entry.id)",
+      "mode",
+      "ic('external')",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ViewFile.svelte",
+    "function": "viewFile",
+    "expressions": [
+      "e(text)",
+      "e(entry.path)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ViewFile2.svelte",
+    "function": "viewFile",
+    "expressions": [
+      "tabLink(entry, 'view', 'View in new tab')",
+      "tabLink(entry, 'edit', 'Edit in new tab')",
+      "command('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ViewFile3.svelte",
+    "function": "viewFile",
+    "expressions": [
+      "url",
+      "e(entry.name)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ViewFile4.svelte",
+    "function": "viewFile",
+    "expressions": [
+      "ic('file')",
+      "e(blob.type || 'Binary file')",
+      "fmt(blob.size)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ReadinessDialog.svelte",
+    "function": "readinessDialog",
+    "expressions": [
+      "check.pass === true ? 'passed' : check.pass === null ? 'pending' : check.blocking ? 'blocked' : 'pending'",
+      "ic(check.pass === true ? 'check' : check.pass === null ? 'clock' : check.blocking ? 'info' : 'clock')",
+      "e(check.label)",
+      "e(check.detail)",
+      "check.pass === true ? 'Passed' : check.pass === null ? 'Not verified' : check.blocking ? 'Review' : 'On server'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ReadinessDialog2.svelte",
+    "function": "readinessDialog",
+    "expressions": [
+      "report.ready ? 'ready' : 'attention'",
+      "ic(report.ready ? 'check' : 'info')",
+      "e(report.status)",
+      "e(report.framework)",
+      "report.language !== report.framework ? __concat(' · ', e(report.language)) : ''",
+      "e(report.freshness)",
+      "__join(report.checks.map(check => __view(V346, [check.pass === true ? 'passed' : check.pass === null ? 'pending' : check.blocking ? 'blocked' : 'pending', ic(check.pass === true ? 'check' : check.pass === null ? 'clock' : check.blocking ? 'info' : 'clock'), e(check.label), e(check.detail), check.pass === true ? 'Passed' : check.pass === null ? 'Not verified' : check.blocking ? 'Review' : 'On server'])), '')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/VerifySource.svelte",
+    "function": "verifySource",
+    "expressions": [
+      "ic('info')",
+      "sampleMatch ? 'This folder matches the bundled sample inventory; you can explicitly restore that sample’s source below.' : ''"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog.svelte",
+    "function": "newDialog",
+    "expressions": [
+      "e(folder.path)",
+      "folder.path === pathFor() ? 'selected' : ''",
+      "e(folder.path)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog2.svelte",
+    "function": "newDialog",
+    "expressions": [
+      "__join(folders.map(folder => __view(V349, [e(folder.path), folder.path === pathFor() ? 'selected' : '', e(folder.path)])), '')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog3.svelte",
+    "function": "newDialog",
+    "expressions": [
+      "command('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog4.svelte",
+    "function": "newDialog",
+    "expressions": []
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog5.svelte",
+    "function": "newDialog",
+    "expressions": [
+      "rename ? 'rename' : kind",
+      "kind === 'folder' ? 'Folder' : 'File'",
+      "rename ? e(entry.name) : ''",
+      "kind === 'folder' ? 'my-folder' : 'notes.txt'",
+      "kind === 'file' ? __view(V352, []) : ''"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/NewDialog6.svelte",
+    "function": "newDialog",
+    "expressions": [
+      "command('Cancel', 'close', '', '', 'ghost')",
+      "rename ? 'Rename' : kind === 'folder' ? 'Create folder' : 'Create file'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ConfirmDelete.svelte",
+    "function": "confirmDelete",
+    "expressions": [
+      "ic(item.kind === 'folder' ? 'folder' : 'file')",
+      "e(item.name)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ConfirmDelete2.svelte",
+    "function": "confirmDelete",
+    "expressions": [
+      "__join(items.map(item => __view(V355, [ic(item.kind === 'folder' ? 'folder' : 'file'), e(item.name)])), '')",
+      "count",
+      "count === 1 ? 'item' : 'items'"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ExtractDialog.svelte",
+    "function": "extractDialog",
+    "expressions": [
+      "e(fs.suggestedDestination(storeFor(), entry))",
+      "entry.archive?.files.length || 0"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/ExtractDialog2.svelte",
+    "function": "extractDialog",
+    "expressions": [
+      "command('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Action.svelte",
+    "function": "action",
+    "expressions": [
+      "e(label)",
+      "e(value)"
+    ]
+  },
+  {
+    "source": "file-explorer.js",
+    "component": "components/file-explorer/Action2.svelte",
+    "function": "action",
+    "expressions": [
+      "__join([['Path', entry.path], ['Type', entry.kind], ['Size', fmt(entry.kind === 'folder' ? children.reduce((n, item) => __concat(n, item.size || 0), 0) : entry.size)], ['Modified', new Date(entry.modified).toLocaleString()], ['Contents', entry.kind === 'folder' ? __template([\"\", \" items\"], [children.length]) : entry.sample ? 'Sample illustration' : entry.blobId ? 'Saved in this browser' : 'Upload original to restore contents'], ['Access', ui.filesSection === 'storage' ? 'Private · token / API access in a real installation' : 'Internal application files']].map(([label, value]) => __view(V359, [e(label), e(value)])), '')"
+    ]
+  },
+  {
+    "source": "floating-assistant.js",
+    "component": "components/floating-assistant/Create.svelte",
+    "function": "create",
+    "expressions": [
+      "ic('sparkles')",
+      "ic('sparkles')",
+      "ic('close')",
+      "ic('arrowRight')",
+      "ic('info')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "floating-assistant.js",
+    "component": "components/floating-assistant/Refresh.svelte",
+    "function": "refresh",
+    "expressions": [
+      "e(id)",
+      "ic(id.startsWith('domains') ? 'globe' : id.startsWith('jobs') ? 'clock' : id.startsWith('email') ? 'mail' : 'layers')",
+      "e(fn.name)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Button.svelte",
+    "function": "button",
+    "expressions": [
+      "kind",
+      "command",
+      "extra",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/PasswordField.svelte",
+    "function": "passwordField",
+    "expressions": [
+      "id",
+      "label",
+      "id",
+      "name",
+      "id",
+      "label.toLowerCase()",
+      "ic('eye')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/AddressFields.svelte",
+    "function": "addressFields",
+    "expressions": [
+      "usingDomain ? '' : 'checked'",
+      "e(ipURL())",
+      "usingDomain ? 'checked' : ''",
+      "usingDomain ? '' : 'hidden'",
+      "prefix",
+      "prefix",
+      "e(domain)",
+      "usingDomain ? 'required' : ''",
+      "e(settings.serverIP)"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Body.svelte",
+    "function": "body",
+    "expressions": [
+      "step > index ? 'done' : step === index ? 'current' : ''",
+      "step === index ? 'aria-current=\"step\"' : ''",
+      "step > index ? ic('check') : __concat(index, 1)",
+      "title",
+      "detail"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Body2.svelte",
+    "function": "body",
+    "expressions": []
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Body3.svelte",
+    "function": "body",
+    "expressions": [
+      "ic('key')",
+      "e(error)",
+      "button('Try a new demo link', 'try', '', 'primary')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Body4.svelte",
+    "function": "body",
+    "expressions": [
+      "ic('server')",
+      "consoleBindings.PlatformBrand.html()",
+      "ic('arrowRight')",
+      "complete ? 'Ready for what comes next.' : 'A simple start to your server.'",
+      "__join([['Claim link', 'Printed by the installer'], ['Admin account', 'Your name, email and password'], ['Dashboard address', 'Server IP or a custom domain']].map(([title, detail], index) => __view(V366, [step > index ? 'done' : step === index ? 'current' : '', step === index ? 'aria-current=\"step\"' : '', step > index ? ic('check') : __concat(index, 1), title, detail])), '')",
+      "ic('server')",
+      "e(state().installation.serverIP)",
+      "complete ? done() : stage === 'account' ? account() : stage === 'address' ? address() : stage === 'verifying' ? __view(V367, []) : stage === 'error' ? __view(V368, [ic('key'), e(error), button('Try a new demo link', 'try', '', 'primary')]) : intro()",
+      "ic('info')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Intro.svelte",
+    "function": "intro",
+    "expressions": [
+      "e(__concat(__concat(__concat(__concat('$ ssh root@', state().installation.serverIP), '\\n\\nInstall a verified manager release\\nPrepare the server and automatic HTTPS\\n\\nOpen your one-time claim link:\\n'), ipURL()), '/#<claim-token>'))",
+      "button('Try the claim-link flow', 'try', '', 'primary')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Account.svelte",
+    "function": "account",
+    "expressions": [
+      "ic('check')",
+      "ic('help')",
+      "e(state().onboarding.ownerName || '')",
+      "e(state().onboarding.ownerEmail || '')",
+      "passwordField('installation-password', 'Password', 'password')",
+      "passwordField('installation-confirm', 'Confirm password', 'confirmPassword')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Address.svelte",
+    "function": "address",
+    "expressions": [
+      "addressFields('installation')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Done.svelte",
+    "function": "done",
+    "expressions": [
+      "e(domain)"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Done2.svelte",
+    "function": "done",
+    "expressions": [
+      "ic('check')",
+      "e(state().onboarding.ownerName)",
+      "e(ipURL())",
+      "domain ? __view(V373, [e(domain)]) : ''",
+      "ic('arrowRight')",
+      "ic('arrowRight')",
+      "button('Restart preview', 'try', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/ServerSettings.svelte",
+    "function": "serverSettings",
+    "expressions": [
+      "ic('clock')",
+      "e(settings.requestedDomain)"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/ServerSettings2.svelte",
+    "function": "serverSettings",
+    "expressions": [
+      "e(ipURL())",
+      "button('Copy', 'copy-address', '', 'small ghost')",
+      "addressFields('server-access')",
+      "settings.requestedDomain ? __view(V375, [ic('clock'), e(settings.requestedDomain)]) : ''"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Security.svelte",
+    "function": "security",
+    "expressions": [
+      "e(state().onboarding.ownerName || 'Server admin')",
+      "e(state().onboarding.ownerEmail || 'Set during installation')",
+      "button('Set up MFA', 'mfa', '', 'primary')",
+      "ic('arrowRight')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Action.svelte",
+    "function": "action",
+    "expressions": [
+      "__concat(i, 1)",
+      "title",
+      "description"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Action2.svelte",
+    "function": "action",
+    "expressions": [
+      "__join([['Connect your authenticator', 'Scan the server-generated code with your authenticator app.'], ['Verify your code', 'Confirm a current six-digit code before MFA becomes active.'], ['Save recovery codes', 'Download one-time recovery codes and keep them somewhere safe.']].map(([title, description], i) => __view(V378, [__concat(i, 1), title, description])), '')"
+    ]
+  },
+  {
+    "source": "installation-ui.js",
+    "component": "components/installation-ui/Action3.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Button.svelte",
+    "function": "button",
+    "expressions": [
+      "kind",
+      "command",
+      "extra",
+      "icon ? ic(icon) : ''",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Link.svelte",
+    "function": "link",
+    "expressions": [
+      "hash",
+      "kind",
+      "icon ? ic(icon) : ''",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Tag.svelte",
+    "function": "tag",
+    "expressions": [
+      "kind",
+      "e(text)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Banner.svelte",
+    "function": "banner",
+    "expressions": [
+      "ic('rocket')",
+      "link('Continue setup', 'setup', 'arrowRight', 'small')",
+      "ic('close')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Cron.svelte",
+    "function": "cron",
+    "expressions": [
+      "jobFilter === value ? 'active' : ''",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Cron2.svelte",
+    "function": "cron",
+    "expressions": [
+      "job.enabled ? '' : 'paused'",
+      "ic('clock')",
+      "e(job.id)",
+      "e(job.command)",
+      "e(job.name)",
+      "e(job.app || 'Unassigned')",
+      "e(job.app || 'Unassigned')",
+      "e(scheduleInfo)",
+      "e(__concat(__concat(job.label || 'Schedule not configured', '. '), scheduleInfo))",
+      "e(job.id)",
+      "e((job.label || 'Schedule not configured').replace(/ UTC$/, ''))",
+      "job.result === 'Success' ? 'success' : job.result === 'Failed' ? 'failed' : ''",
+      "e(resultInfo)",
+      "e(resultInfo)",
+      "e(job.id)",
+      "job.enabled ? 'on' : ''",
+      "e(job.id)",
+      "job.enabled",
+      "job.enabled ? 'Pause' : 'Enable'",
+      "e(job.name)",
+      "e(job.id)",
+      "e(job.name)",
+      "ic('more')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Cron3.svelte",
+    "function": "cron",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Cron4.svelte",
+    "function": "cron",
+    "expressions": [
+      "head('Cron jobs', 'Routine work, on your schedule.', button('Create task', 'new-job', 'plus', '', 'primary'))",
+      "active",
+      "state().jobs.length - active",
+      "__join([['all', 'All tasks'], ['active', 'Active'], ['paused', 'Paused']].map(([value, label]) => __view(V385, [jobFilter === value ? 'active' : '', value, label])), '')",
+      "ic('search')",
+      "e(jobSearch)",
+      "__join(jobs.map(job => {\n  const runs = job.enabled && job.app ? upcoming(job) : [],\n    scheduleInfo = __template([\"\", \"\\n\", \"\\n\", \"\"], [job.timezone, job.schedule || 'No expression', runs.length ? __concat('Next: ', __join(runs.map(run => time(run, job.timezone)), ' · ')) : job.enabled ? 'No next run' : 'Schedule paused']),\n    resultInfo = __template([\"Last result: \", \"\\n\", \"\"], [job.result || 'Not run', job.last || 'Not run yet']);\n  return __view(V386, [job.enabled ? '' : 'paused', ic('clock'), e(job.id), e(job.command), e(job.name), e(job.app || 'Unassigned'), e(job.app || 'Unassigned'), e(scheduleInfo), e(__concat(__concat(job.label || 'Schedule not configured', '. '), scheduleInfo)), e(job.id), e((job.label || 'Schedule not configured').replace(/ UTC$/, '')), job.result === 'Success' ? 'success' : job.result === 'Failed' ? 'failed' : '', e(resultInfo), e(resultInfo), e(job.id), job.enabled ? 'on' : '', e(job.id), job.enabled, job.enabled ? 'Pause' : 'Enable', e(job.name), e(job.id), e(job.name), ic('more')]);\n}), '') || __view(V387, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "e(app.id)",
+      "app.id === values.appId || app.name === values.app ? 'selected' : ''",
+      "e(app.name)",
+      "e(app.framework)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog2.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "value",
+      "(values.frequency || 'custom') === value ? 'selected' : ''",
+      "label"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog3.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "values.timezone === zone ? 'selected' : ''",
+      "zone"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog4.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "i",
+      "Number(values.weekday) === i ? 'selected' : ''",
+      "day"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog5.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "n",
+      "Number(values.interval) === n ? 'selected' : ''",
+      "n"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog6.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "values.retries === n ? 'selected' : ''",
+      "n"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog7.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "e(jobId)",
+      "e(values.name)",
+      "__join(state().apps.map(app => __view(V389, [e(app.id), app.id === values.appId || app.name === values.app ? 'selected' : '', e(app.name), e(app.framework)])), '')",
+      "e(values.command)",
+      "__join([['daily', 'Every day'], ['weekly', 'Every week'], ['monthly', 'Every month'], ['hourly', 'Every hour'], ['interval', 'Every few minutes'], ['custom', 'Custom expression']].map(([value, label]) => __view(V390, [value, (values.frequency || 'custom') === value ? 'selected' : '', label])), '')",
+      "__join(model.timezones.map(zone => __view(V391, [values.timezone === zone ? 'selected' : '', zone])), '')",
+      "e(values.time || '02:00')",
+      "e(values.minute || 0)",
+      "__join(['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((day, i) => __view(V392, [i, Number(values.weekday) === i ? 'selected' : '', day])), '')",
+      "e(values.day || 1)",
+      "__join([5, 10, 15, 30].map(n => __view(V393, [n, Number(values.interval) === n ? 'selected' : '', n])), '')",
+      "e(values.schedule)",
+      "ic('settings')",
+      "values.timeoutSeconds",
+      "__join([0, 1, 2, 3].map(n => __view(V394, [values.retries === n ? 'selected' : '', n])), '')",
+      "values.notifyOnFailure ? 'checked' : ''"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDialog8.svelte",
+    "function": "jobDialog",
+    "expressions": [
+      "job ? button('Delete', 'delete-job', 'trash', __template([\"data-id=\\\"\", \"\\\"\"], [e(job.id)]), 'danger') : ''",
+      "button('Cancel', 'close', '', '', 'ghost')",
+      "job ? 'Save task' : 'Create task'"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/RefreshJobPreview.svelte",
+    "function": "refreshJobPreview",
+    "expressions": [
+      "ic('clock')",
+      "e(time(run, config.timezone))"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/RefreshJobPreview2.svelte",
+    "function": "refreshJobPreview",
+    "expressions": [
+      "e(config.label)",
+      "e(config.timezone)",
+      "e(config.schedule)",
+      "__join(runs.map(run => __view(V397, [ic('clock'), e(time(run, config.timezone))])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/RefreshJobPreview3.svelte",
+    "function": "refreshJobPreview",
+    "expressions": [
+      "e(error.message)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDetails.svelte",
+    "function": "jobDetails",
+    "expressions": [
+      "tag(run.result, run.result === 'Success' ? 'green' : '')",
+      "e(time(run.at, job.timezone))",
+      "e(run.output)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDetails2.svelte",
+    "function": "jobDetails",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/JobDetails3.svelte",
+    "function": "jobDetails",
+    "expressions": [
+      "e(job.app || 'Unassigned')",
+      "e(job.command)",
+      "__join((job.runs || []).map(run => __view(V400, [tag(run.result, run.result === 'Success' ? 'green' : ''), e(time(run.at, job.timezone)), e(run.output)])), '') || __view(V401, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/PasswordField.svelte",
+    "function": "passwordField",
+    "expressions": [
+      "e(fieldId)",
+      "e(label)",
+      "e(fieldId)",
+      "e(name)",
+      "e(value)",
+      "e(fieldId)",
+      "e(label.toLowerCase())",
+      "ic('eye')",
+      "e(fieldId)",
+      "e(label.toLowerCase())",
+      "ic('copy')",
+      "e(fieldId)",
+      "ic('refresh')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxTable.svelte",
+    "function": "mailboxTable",
+    "expressions": [
+      "e(zone.id)",
+      "e(box.id)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxTable2.svelte",
+    "function": "mailboxTable",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxTable3.svelte",
+    "function": "mailboxTable",
+    "expressions": [
+      "selected === box.id ? 'selected-mailbox' : ''",
+      "ic('mail')",
+      "e(box.address)",
+      "e(embedded ? box.local : box.address)",
+      "e(zone?.name || 'Domain removed')",
+      "e(zone?.name || 'Domain removed')",
+      "box.quotaMB",
+      "tag(!box.enabled ? 'Paused' : zone ? 'Demo mailbox' : 'Domain missing')",
+      "e(box.id)",
+      "ic('external')",
+      "zone ? __view(V404, [e(zone.id), e(box.id), ic('arrowRight')]) : __view(V405, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxTable4.svelte",
+    "function": "mailboxTable",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxTable5.svelte",
+    "function": "mailboxTable",
+    "expressions": [
+      "__join(boxes.map(box => {\n  const zone = state().domainZones.find(zone => zone.id === box.zoneId);\n  return __view(V406, [selected === box.id ? 'selected-mailbox' : '', ic('mail'), e(box.address), e(embedded ? box.local : box.address), e(zone?.name || 'Domain removed'), e(zone?.name || 'Domain removed'), box.quotaMB, tag(!box.enabled ? 'Paused' : zone ? 'Demo mailbox' : 'Domain missing'), e(box.id), ic('external'), zone ? __view(V404, [e(zone.id), e(box.id), ic('arrowRight')]) : __view(V405, [])]);\n}), '') || __view(V407, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email.svelte",
+    "function": "email",
+    "expressions": [
+      "e(zone.id)",
+      "ic('arrowLeft')",
+      "e(zone.name)",
+      "mailboxManager(box)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email2.svelte",
+    "function": "email",
+    "expressions": [
+      "button('Create mailbox', 'mailbox-new', 'plus', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zoneId)]), 'small')",
+      "body",
+      "ic('shield')",
+      "e(zone.name)",
+      "button('Delivery setup', 'email-dns', 'arrowRight', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zoneId)]), 'small')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email3.svelte",
+    "function": "email",
+    "expressions": [
+      "e(state().mail.mailboxes.find(box => box.id === rule.mailboxId)?.address || 'Mailbox removed')",
+      "e(rule.to)",
+      "e(rule.to)",
+      "rule.keepCopy ? 'Keep in mailbox' : 'Forward only'",
+      "tag(rule.enabled ? 'Planned' : 'Paused')",
+      "e(rule.id)",
+      "ic('more')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email4.svelte",
+    "function": "email",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email5.svelte",
+    "function": "email",
+    "expressions": [
+      "button('Add forwarder', 'forwarder-new', 'plus', '', 'small')",
+      "__join(state().mail.forwarders.map(rule => __view(V411, [e(state().mail.mailboxes.find(box => box.id === rule.mailboxId)?.address || 'Mailbox removed'), e(rule.to), e(rule.to), rule.keepCopy ? 'Keep in mailbox' : 'Forward only', tag(rule.enabled ? 'Planned' : 'Paused'), e(rule.id), ic('more')])), '') || __view(V412, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email6.svelte",
+    "function": "email",
+    "expressions": [
+      "value",
+      "policy.engine === value ? 'selected' : ''",
+      "label"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email7.svelte",
+    "function": "email",
+    "expressions": [
+      "policy.sensitivity === value ? 'selected' : ''",
+      "value"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email8.svelte",
+    "function": "email",
+    "expressions": [
+      "tag('Agent required')",
+      "policy.enabled ? 'checked' : ''",
+      "__join([['spamassassin', 'SpamAssassin'], ['rspamd', 'Rspamd']].map(([value, label]) => __view(V414, [value, policy.engine === value ? 'selected' : '', label])), '')",
+      "__join(['relaxed', 'balanced', 'strict'].map(value => __view(V415, [policy.sensitivity === value ? 'selected' : '', value])), '')",
+      "policy.quarantine ? 'checked' : ''",
+      "e(__join(policy.allow, '\\n'))",
+      "e(__join(policy.block, '\\n'))"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email9.svelte",
+    "function": "email",
+    "expressions": [
+      "ic('mail')",
+      "e(title)",
+      "e(detail)",
+      "tag(title === 'Custom webmail' ? 'UI preview' : 'Agent required')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email10.svelte",
+    "function": "email",
+    "expressions": [
+      "__join([['Mail transport', 'Postfix · SMTP reception and authenticated submission'], ['Mailbox access', 'Dovecot · IMAP and per-mailbox authentication'], ['Custom webmail', __concat(consoleBindings.PlatformBrand.name, ' mail · UI preview available')], ['Spam filtering', state().mail.spam.engine === 'spamassassin' ? 'SpamAssassin · policy planned' : 'Rspamd · policy planned'], ['Signing and deliverability', 'Per-domain DKIM, SPF, DMARC and queue checks']].map(([title, detail]) => __view(V417, [ic('mail'), e(title), e(detail), tag(title === 'Custom webmail' ? 'UI preview' : 'Agent required')])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email11.svelte",
+    "function": "email",
+    "expressions": [
+      "current === value ? 'active' : ''",
+      "current === value",
+      "value",
+      "label"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email12.svelte",
+    "function": "email",
+    "expressions": [
+      "__join(tabs.map(([value, label]) => __view(V419, [current === value ? 'active' : '', current === value, value, label])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Email13.svelte",
+    "function": "email",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxDialog.svelte",
+    "function": "mailboxDialog",
+    "expressions": [
+      "e(zoneId)",
+      "e(state().domainZones.find(zone => zone.id === zoneId)?.name || '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxDialog2.svelte",
+    "function": "mailboxDialog",
+    "expressions": [
+      "e(zone.id)",
+      "e(zone.name)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxDialog3.svelte",
+    "function": "mailboxDialog",
+    "expressions": [
+      "__join(state().domainZones.map(zone => __view(V423, [e(zone.id), e(zone.name)])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxDialog4.svelte",
+    "function": "mailboxDialog",
+    "expressions": [
+      "zoneId ? __view(V422, [e(zoneId), e(state().domainZones.find(zone => zone.id === zoneId)?.name || '')]) : __view(V424, [__join(state().domainZones.map(zone => __view(V423, [e(zone.id), e(zone.name)])), '')])",
+      "passwordField('ops-mailbox-password')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxDialog5.svelte",
+    "function": "mailboxDialog",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxManager.svelte",
+    "function": "mailboxManager",
+    "expressions": [
+      "e(box.address)",
+      "e(box.id)",
+      "ic('external')",
+      "e(box.id)",
+      "ic('more')",
+      "e(box.id)",
+      "box.quotaMB",
+      "button('Change password', 'mailbox-password', 'key', __template([\"data-id=\\\"\", \"\\\"\"], [e(box.id)]), 'small')",
+      "button('Add forwarding', 'forwarder-new', 'arrowRight', __template([\"data-id=\\\"\", \"\\\"\"], [e(box.id)]), 'small')",
+      "box.enabled ? 'Mailbox enabled in demo' : 'Mailbox paused'"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxPassword.svelte",
+    "function": "mailboxPassword",
+    "expressions": [
+      "e(id)",
+      "passwordField('mailbox-new-password')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/MailboxPassword2.svelte",
+    "function": "mailboxPassword",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/ForwarderDialog.svelte",
+    "function": "forwarderDialog",
+    "expressions": [
+      "e(box.id)",
+      "box.id === (rule?.mailboxId || mailboxId) ? 'selected' : ''",
+      "e(box.address)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/ForwarderDialog2.svelte",
+    "function": "forwarderDialog",
+    "expressions": [
+      "e(ruleId)",
+      "__join(state().mail.mailboxes.map(box => __view(V430, [e(box.id), box.id === (rule?.mailboxId || mailboxId) ? 'selected' : '', e(box.address)])), '')",
+      "e(rule?.to || '')",
+      "rule?.keepCopy === false ? '' : 'checked'"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/ForwarderDialog3.svelte",
+    "function": "forwarderDialog",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')",
+      "rule ? 'Save forwarder' : 'Add forwarder'"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Delivery.svelte",
+    "function": "delivery",
+    "expressions": [
+      "e(record.type)",
+      "e(record.name)",
+      "e(record.value)",
+      "e(record.value)",
+      "e(record.note)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Delivery2.svelte",
+    "function": "delivery",
+    "expressions": [
+      "ic('clock')",
+      "name",
+      "detail",
+      "tag('Agent required')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Delivery3.svelte",
+    "function": "delivery",
+    "expressions": [
+      "ic('shield')",
+      "__join(records.map(record => __view(V433, [e(record.type), e(record.name), e(record.value), e(record.value), e(record.note)])), '')",
+      "__join([['PTR / reverse DNS', 'Set through the provider controlling the sending IP; verify matching forward DNS.'], ['TLS & authentication', 'Require protected mailbox login and authenticated submission. Keep unauthorised relaying disabled.'], ['Delivery & abuse controls', 'Verify SMTP connectivity, signing, rate limits, queue health, bounce handling and spam filtering.'], ['Capacity & recovery', 'Measure memory/storage use and test mailbox backup and restore before enabling mail.']].map(([name, detail]) => __view(V434, [ic('clock'), name, detail, tag('Agent required')])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail.svelte",
+    "function": "webmail",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail2.svelte",
+    "function": "webmail",
+    "expressions": [
+      "mailFolder === value ? 'active' : ''",
+      "value",
+      "ic(icon)",
+      "label",
+      "state().mail.messages.filter(message => message.mailboxId === box.id && message.folder === value).length || ''"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail3.svelte",
+    "function": "webmail",
+    "expressions": [
+      "item.id === message?.id ? 'active' : ''",
+      "e(item.id)",
+      "e(item.folder === 'drafts' ? __concat('Draft · ', item.to || 'No recipient') : item.from)",
+      "e(item.subject || '(No subject)')",
+      "e(item.body.slice(0, 85))",
+      "e(time(item.createdAt))"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail4.svelte",
+    "function": "webmail",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail5.svelte",
+    "function": "webmail",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail6.svelte",
+    "function": "webmail",
+    "expressions": [
+      "button('Archive', 'mail-move', 'folder', __template([\"data-id=\\\"\", \"\\\" data-value=\\\"archive\\\"\"], [e(message.id)]), 'ghost small')",
+      "button('Move to trash', 'mail-move', 'trash', __template([\"data-id=\\\"\", \"\\\" data-value=\\\"trash\\\"\"], [e(message.id)]), 'ghost small')",
+      "e(message.subject || '(No subject)')",
+      "e(message.from)",
+      "e(message.to || 'Not set')",
+      "e(time(message.createdAt))",
+      "e(message.body)",
+      "message.folder === 'drafts' ? __view(V440, []) : ''"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail7.svelte",
+    "function": "webmail",
+    "expressions": [
+      "ic('mail')",
+      "button('Compose a draft', 'compose', 'plus', __template([\"data-id=\\\"\", \"\\\"\"], [e(box.id)]), 'soft')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Webmail8.svelte",
+    "function": "webmail",
+    "expressions": [
+      "ic('mail')",
+      "consoleBindings.PlatformBrand.html()",
+      "e(box.address)",
+      "tag('Not connected · Demo')",
+      "button('Compose', 'compose', 'plus', __template([\"data-id=\\\"\", \"\\\"\"], [e(box.id)]), 'primary small')",
+      "__join([['inbox', 'Inbox', 'mail'], ['drafts', 'Drafts', 'file'], ['sent', 'Sent', 'arrowUpRight'], ['archive', 'Archive', 'folder'], ['trash', 'Trash', 'trash']].map(([value, label, icon]) => __view(V437, [mailFolder === value ? 'active' : '', value, ic(icon), label, state().mail.messages.filter(message => message.mailboxId === box.id && message.folder === value).length || ''])), '')",
+      "e(__concat(mailFolder[0].toUpperCase(), mailFolder.slice(1)))",
+      "messages.length",
+      "__join(messages.map(item => __view(V438, [item.id === message?.id ? 'active' : '', e(item.id), e(item.folder === 'drafts' ? __concat('Draft · ', item.to || 'No recipient') : item.from), e(item.subject || '(No subject)'), e(item.body.slice(0, 85)), e(time(item.createdAt))])), '') || __view(V439, [])",
+      "message ? __view(V441, [button('Archive', 'mail-move', 'folder', __template([\"data-id=\\\"\", \"\\\" data-value=\\\"archive\\\"\"], [e(message.id)]), 'ghost small'), button('Move to trash', 'mail-move', 'trash', __template([\"data-id=\\\"\", \"\\\" data-value=\\\"trash\\\"\"], [e(message.id)]), 'ghost small'), e(message.subject || '(No subject)'), e(message.from), e(message.to || 'Not set'), e(time(message.createdAt)), e(message.body), message.folder === 'drafts' ? __view(V440, []) : '']) : __view(V442, [ic('mail'), button('Compose a draft', 'compose', 'plus', __template([\"data-id=\\\"\", \"\\\"\"], [e(box.id)]), 'soft')])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Compose.svelte",
+    "function": "compose",
+    "expressions": [
+      "e(box.id)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Compose2.svelte",
+    "function": "compose",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access.svelte",
+    "function": "access",
+    "expressions": [
+      "e(line)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access2.svelte",
+    "function": "access",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access3.svelte",
+    "function": "access",
+    "expressions": [
+      "link('Application logs', __concat(__concat('applications/', app.id), '/logs'), 'terminal')",
+      "button('Restart application', 'terminal-restart', 'refresh', __template([\"data-app=\\\"\", \"\\\"\"], [e(app.id)]))",
+      "link('Application settings', __concat(__concat('applications/', app.id), '/settings'), 'settings')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access4.svelte",
+    "function": "access",
+    "expressions": [
+      "ic('terminal')",
+      "e(app ? __concat('Application · ', app.name) : 'Workspace terminal')",
+      "tag('Simulated · No SSH connection')",
+      "active ? button('End session', 'session-close', 'stop', __template([\"data-id=\\\"\", \"\\\"\"], [e(active.id)]), 'small') : button('Start demo session', 'session-new', 'play', __template([\"data-app=\\\"\", \"\\\" data-path=\\\"\", \"\\\"\"], [e(app?.id || ''), e(ui.terminalPath || '')]), 'primary small')",
+      "e(active?.username || 'deploy')",
+      "e(active?.path || ui.terminalPath || '/app')",
+      "active ? __concat('Expires ', e(time(active.expiresAt))) : 'Session closed'",
+      "__join(terminalLines.map(line => __view(V446, [e(line)])), '') || __view(V447, [])",
+      "active ? '' : 'disabled'",
+      "active ? '' : 'disabled'",
+      "app ? __view(V448, [link('Application logs', __concat(__concat('applications/', app.id), '/logs'), 'terminal'), button('Restart application', 'terminal-restart', 'refresh', __template([\"data-app=\\\"\", \"\\\"\"], [e(app.id)])), link('Application settings', __concat(__concat('applications/', app.id), '/settings'), 'settings')]) : ''"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access5.svelte",
+    "function": "access",
+    "expressions": [
+      "e(item.username)",
+      "e(time(item.openedAt))",
+      "e(state().apps.find(app => app.id === item.appId)?.name || 'Workspace')",
+      "e(time(item.expiresAt))",
+      "tag(open ? 'Demo session open' : item.closed ? 'Closed' : 'Expired', open ? 'green' : '')",
+      "open ? button('End session', 'session-close', 'stop', __template([\"data-id=\\\"\", \"\\\"\"], [e(item.id)]), 'small') : ''"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access6.svelte",
+    "function": "access",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access7.svelte",
+    "function": "access",
+    "expressions": [
+      "__join(state().access.sessions.map(item => {\n  const open = !item.closed && new Date(item.expiresAt) > new Date();\n  return __view(V450, [e(item.username), e(time(item.openedAt)), e(state().apps.find(app => app.id === item.appId)?.name || 'Workspace'), e(time(item.expiresAt)), tag(open ? 'Demo session open' : item.closed ? 'Closed' : 'Expired', open ? 'green' : ''), open ? button('End session', 'session-close', 'stop', __template([\"data-id=\\\"\", \"\\\"\"], [e(item.id)]), 'small') : '']);\n}), '') || __view(V451, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access8.svelte",
+    "function": "access",
+    "expressions": [
+      "value === current ? 'active' : ''",
+      "value === current",
+      "value",
+      "value === 'terminal' && context ? __concat('/', e(context)) : ''",
+      "label"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Access9.svelte",
+    "function": "access",
+    "expressions": [
+      "head('Access', 'Public keys, scoped terminal sessions and server authorisation.')",
+      "__join(tabs.map(([value, label]) => __view(V453, [value === current ? 'active' : '', value === current, value, value === 'terminal' && context ? __concat('/', e(context)) : '', label])), '')",
+      "body"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Assistant.svelte",
+    "function": "assistant",
+    "expressions": [
+      "fn.id",
+      "ic(fn.id.startsWith('domains') ? 'globe' : fn.id.startsWith('jobs') ? 'clock' : 'folder')",
+      "e(fn.name)",
+      "e(fn.description)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Assistant2.svelte",
+    "function": "assistant",
+    "expressions": [
+      "fn.id"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Assistant3.svelte",
+    "function": "assistant",
+    "expressions": [
+      "head('Assistant', 'Specific functions, clear previews and actions you control.')",
+      "ic('sparkles')",
+      "tag('No AI model connected')",
+      "__join(model.functions.map(fn => __view(V455, [fn.id, ic(fn.id.startsWith('domains') ? 'globe' : fn.id.startsWith('jobs') ? 'clock' : 'folder'), e(fn.name), e(fn.description), ic('arrowRight')])), '')",
+      "__join(model.functions.map(fn => __view(V456, [fn.id])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction.svelte",
+    "function": "assistantFunction",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction2.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction3.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "e(zone.id)",
+      "e(zone.name)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction4.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "__join(state().domainZones.map(zone => __view(V460, [e(zone.id), e(zone.name)])), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction5.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "button('Cancel', 'close', '', '', 'ghost')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction6.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "__join(state().apps.map(app => link(app.name, __concat(__concat('applications/', app.id), '/logs'), 'terminal')), '')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction7.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "e(zone.id)",
+      "ic('globe')",
+      "e(zone.name)",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction8.svelte",
+    "function": "assistantFunction",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction9.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "__join(state().domainZones.map(zone => __view(V464, [e(zone.id), ic('globe'), e(zone.name), ic('arrowRight')])), '') || __view(V465, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction10.svelte",
+    "function": "assistantFunction",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction11.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "__join(state().databases.map(db => link(db.database, __concat('databases/', db.id), 'database')), '') || __view(V467, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction12.svelte",
+    "function": "assistantFunction",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction13.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "__join(state().domainZones.map(zone => button(zone.name, 'email-dns', 'mail', __template([\"data-zone=\\\"\", \"\\\"\"], [e(zone.id)]))), '') || __view(V469, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/AssistantFunction14.svelte",
+    "function": "assistantFunction",
+    "expressions": [
+      "link('Open File manager', 'files', 'folder', 'primary')"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Activity.svelte",
+    "function": "activity",
+    "expressions": [
+      "e(time(event.at))",
+      "e(event.action)",
+      "e(event.detail)",
+      "e(event.target)",
+      "e(event.actor)"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Activity2.svelte",
+    "function": "activity",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Activity3.svelte",
+    "function": "activity",
+    "expressions": [
+      "head('Activity', 'A record of changes made in this prototype.')",
+      "__join(state().audit.map(event => __view(V472, [e(time(event.at)), e(event.action), e(event.detail), e(event.target), e(event.actor)])), '') || __view(V473, [])"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Action.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Action2.svelte",
+    "function": "action",
+    "expressions": [
+      "box.quotaMB"
+    ]
+  },
+  {
+    "source": "operations-ui.js",
+    "component": "components/operations-ui/Submit.svelte",
+    "function": "submit",
+    "expressions": [
+      "e(assistantPlan.name)",
+      "e(assistantPlan.workspace)",
+      "e(assistantPlan.summary)"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Command.svelte",
+    "function": "command",
+    "expressions": [
+      "kind",
+      "name",
+      "extra",
+      "e(label)"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/View.svelte",
+    "function": "view",
+    "expressions": [
+      "id === tab",
+      "id === tab ? 'active' : ''",
+      "id",
+      "label"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/View2.svelte",
+    "function": "view",
+    "expressions": [
+      "selected.size",
+      "command('Authorize', 'authorize', 'data-bulk=\"true\"', 'small ghost')",
+      "command('Delete', 'delete', 'data-bulk=\"true\"', 'small ghost')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/View3.svelte",
+    "function": "view",
+    "expressions": [
+      "e(key.id)",
+      "e(key.keyId)",
+      "selected.has(key.id) ? 'checked' : ''",
+      "e(key.id)",
+      "e(__concat(__concat(key.username, ' · '), key.state))",
+      "ic(tab === 'private' ? 'lock' : 'key')",
+      "e(key.keyId)",
+      "e(key.comment)",
+      "e(key.comment || '—')",
+      "e(key.fingerprint)",
+      "e(key.fingerprint)",
+      "keyType(key)",
+      "key.size || '—'",
+      "e(key.id)",
+      "e(key.keyId)",
+      "ic('more')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/View4.svelte",
+    "function": "view",
+    "expressions": [
+      "tab === 'private' ? 'No private keys created or imported.' : tab === 'authorized' ? 'No keys requested for authorisation.' : 'No SSH keys yet.'"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/View5.svelte",
+    "function": "view",
+    "expressions": [
+      "__join([['public', 'Public keys'], ['private', 'Private keys'], ['authorized', 'Authorized keys']].map(([id, label]) => __view(V479, [id === tab, id === tab ? 'active' : '', id, label])), '')",
+      "command('Create key', 'new', 'data-mode=\"create\"', 'primary')",
+      "command('Upload', 'new', 'data-mode=\"upload\"')",
+      "command('Paste', 'new', 'data-mode=\"paste\"')",
+      "all.length",
+      "all.length === 1 ? 'key' : 'keys'",
+      "tab === 'private' ? 'Private exports · current tab only' : tab === 'authorized' ? 'Authorisation requests · agent pending' : 'Linux user keys'",
+      "selected.size ? __view(V480, [selected.size, command('Authorize', 'authorize', 'data-bulk=\"true\"', 'small ghost'), command('Delete', 'delete', 'data-bulk=\"true\"', 'small ghost')]) : ''",
+      "keys.length && keys.every(key => selected.has(key.id)) ? 'checked' : ''",
+      "__join(keys.map(key => __view(V481, [e(key.id), e(key.keyId), selected.has(key.id) ? 'checked' : '', e(key.id), e(__concat(__concat(key.username, ' · '), key.state)), ic(tab === 'private' ? 'lock' : 'key'), e(key.keyId), e(key.comment), e(key.comment || '—'), e(key.fingerprint), e(key.fingerprint), keyType(key), key.size || '—', e(key.id), e(key.keyId), ic('more')])), '') || __view(V482, [tab === 'private' ? 'No private keys created or imported.' : tab === 'authorized' ? 'No keys requested for authorisation.' : 'No SSH keys yet.'])",
+      "ic('shield')",
+      "ic('arrowRight')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog.svelte",
+    "function": "dialog",
+    "expressions": [
+      "passwordField('ssh-protection', 'Private key passphrase', 'protection')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog2.svelte",
+    "function": "dialog",
+    "expressions": []
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog3.svelte",
+    "function": "dialog",
+    "expressions": []
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog4.svelte",
+    "function": "dialog",
+    "expressions": [
+      "existing ? '' : 'selected'",
+      "existing ? 'selected' : ''",
+      "mode === 'upload' ? __view(V485, []) : __view(V486, [])",
+      "ic('eye')",
+      "passwordField('ssh-protection', 'New export passphrase', 'protection')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog5.svelte",
+    "function": "dialog",
+    "expressions": [
+      "__join([['create', 'Create'], ['upload', 'Upload'], ['paste', 'Paste']].map(([value, label]) => command(label, 'new', __template([\"data-mode=\\\"\", \"\\\"\"], [value]), mode === value ? 'active' : '')), '')",
+      "mode",
+      "e(existing?.keyId || (mode === 'create' ? 'id_rsa' : ''))",
+      "e(existing?.username || 'deploy')",
+      "e(existing?.comment || '')",
+      "mode === 'create' ? __view(V484, [passwordField('ssh-protection', 'Private key passphrase', 'protection')]) : __view(V487, [existing ? '' : 'selected', existing ? 'selected' : '', mode === 'upload' ? __view(V485, []) : __view(V486, []), ic('eye'), passwordField('ssh-protection', 'New export passphrase', 'protection')])",
+      "existing ? existing.authorizationRequested && !existing.revoked ? 'checked' : '' : 'checked'"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Dialog6.svelte",
+    "function": "dialog",
+    "expressions": [
+      "command('Cancel', 'close', '', 'ghost')",
+      "mode === 'create' ? 'Generate key pair' : 'Import key'"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Details.svelte",
+    "function": "details",
+    "expressions": [
+      "e(oncePassphrase)",
+      "ic('eye')",
+      "ic('copy')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Details2.svelte",
+    "function": "details",
+    "expressions": [
+      "command('Copy encrypted key', 'copy', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small')",
+      "command('Download private key', 'download', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small')",
+      "command('Forget private export', 'forget', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small ghost')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Details3.svelte",
+    "function": "details",
+    "expressions": [
+      "command('Import your private key', 'restore', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small')"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Details4.svelte",
+    "function": "details",
+    "expressions": [
+      "material ? command('Reveal', 'reveal', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small') : ''",
+      "material ? __view(V491, [command('Copy encrypted key', 'copy', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small'), command('Download private key', 'download', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small'), command('Forget private export', 'forget', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small ghost')]) : __view(V492, [command('Import your private key', 'restore', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small')])"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Details5.svelte",
+    "function": "details",
+    "expressions": [
+      "oncePassphrase ? __view(V490, [e(oncePassphrase), ic('eye'), ic('copy')]) : ''",
+      "e(key.comment || 'No comment')",
+      "e(key.state)",
+      "e(key.fingerprint)",
+      "e(publicText(key))",
+      "command('Copy public key', 'copy', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"public\\\"\"], [e(id)]), 'small')",
+      "command('Download .pub', 'download', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"public\\\"\"], [e(id)]), 'small')",
+      "key.hasPrivateKey ? __view(V493, [material ? command('Reveal', 'reveal', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small') : '', material ? __view(V491, [command('Copy encrypted key', 'copy', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small'), command('Download private key', 'download', __template([\"data-id=\\\"\", \"\\\" data-part=\\\"private\\\"\"], [e(id)]), 'small'), command('Forget private export', 'forget', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small ghost')]) : __view(V492, [command('Import your private key', 'restore', __template([\"data-id=\\\"\", \"\\\"\"], [e(id)]), 'small')])]) : ''",
+      "ic('folder')",
+      "e(key.username)",
+      "e(key.username)"
+    ]
+  },
+  {
+    "source": "ssh-manager.js",
+    "component": "components/ssh-manager/Action.svelte",
+    "function": "action",
+    "expressions": []
+  },
+  {
+    "source": "ui-surfaces.js",
+    "component": "components/ui-surfaces/Open.svelte",
+    "function": "open",
+    "expressions": [
+      "e(item.href)",
+      "item.blank ? 'target=\"_blank\" rel=\"noopener\"' : ''",
+      "ic(item.icon || 'arrowRight')",
+      "e(item.label)"
+    ]
+  },
+  {
+    "source": "ui-surfaces.js",
+    "component": "components/ui-surfaces/Open2.svelte",
+    "function": "open",
+    "expressions": [
+      "e(item.action || 'ops')",
+      "e(item.command || '')",
+      "e(item.id || '')",
+      "item.extra || ''",
+      "item.disabled ? 'disabled' : ''",
+      "item.danger ? 'danger-text' : ''",
+      "ic(item.icon || 'settings')",
+      "e(item.label)"
+    ]
+  }
+]

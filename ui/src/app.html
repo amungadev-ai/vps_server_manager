@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#163e35">
+  <meta name="description" content="A simpler home for your applications and your VPS. An interactive management console prototype.">
+  <title>Your VPS, simplified</title>
+%sveltekit.head%
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163e35'/%3E%3Cpath d='M17 40V23l15-8 15 8v17l-15 9-15-9Zm0-17 15 9 15-9M32 32v17' fill='none' stroke='%23c9f493' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(()=>{const h=location.hash;const raw=/^#claim(?:=|\/|$)/.test(h)||/^#[A-Za-z0-9._~-]{32,2048}$/.test(h);if(raw){Object.defineProperty(globalThis,Symbol.for('console.claim'),{value:h,writable:true,configurable:true});history.replaceState(null,'',location.pathname+location.search+'#/setup/claim');}else if(h&&!h.startsWith('#/'))history.replaceState(null,'',location.pathname+location.search+'#/'+h.slice(1));})();
+</script></head><body data-sveltekit-preload-data="hover"><div style="display:contents">%sveltekit.body%</div></body></html>

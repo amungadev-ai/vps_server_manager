@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<section class="panel"><div class="settings-section"><div class="section-heading"><div><h3>Workspace API tokens</h3><p class="settings-supporting-copy">Scoped credentials for applications, logs and deployments.</p></div><View value={p[0]} /></div><div class="info-strip neutral"><View value={p[1]} />These are demo tokens. They do not authenticate requests. The API endpoints shown below are design previews.</div></div><!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard focus exposes a tooltip or horizontal scroll region.) --><div class="table-wrap" tabindex="0" role="region" aria-label="Workspace API tokens"><table class="data-table workspace-api-table"><thead><tr><th>NAME</th><th>PERMISSIONS</th><th>EXPIRES</th><th>STATUS</th><th></th></tr></thead><tbody><View value={p[2]} /></tbody></table></div><div class="settings-section"><div class="section-heading"><h3>API reference preview</h3><View value={p[3]} /></div><p class="settings-supporting-copy">Application read access, log retrieval and deployment requests will share one workspace API.</p></div></section>

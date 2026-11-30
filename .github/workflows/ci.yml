@@ -1,0 +1,41 @@
+name: portside-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ui-frozen-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: ui/package-lock.json }
+      - name: UI fingerprint (frozen-asset gate)
+        run: sh scripts/ui-fingerprint.sh --check
+      - name: Install
+        working-directory: ui
+        run: npm ci --no-audit --no-fund
+      - name: Prototype + credentials + Svelte + parity suites (hard gate)
+        working-directory: ui
+        run: |
+          npx svelte-kit sync
+          npm test
+  control-plane:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Syntax check + tests (setup contract e2e)
+        run: |
+          for f in control/src/*.mjs agent/src/*.mjs; do node --check "$f"; done
+          cd control && npm test
+  installer-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax of installer scripts
+        run: |
+          sh -n installer/preflight.sh && sh -n installer/install.sh

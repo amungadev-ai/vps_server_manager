@@ -1,0 +1,10 @@
+# Build ignore
+node_modules/
+.svelte-kit/
+build/ui/build/
+control/data/
+*.log
+__pycache__/
+.env
+.vps-credentials
+.github-token

@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<div class="dashboard-address-choices"><label class="dashboard-address-choice"><input type="radio" name="addressMode" value="ip" {...attrs(p[0])}><span><strong>Use the server IP</strong><small><View value={p[1]} /></small></span><span class="address-default">Default</span></label><label class="dashboard-address-choice"><input type="radio" name="addressMode" value="domain" {...attrs(p[2])}><span><strong>Use a custom domain</strong><small>An address such as panel.example.com.</small></span></label></div><div class="setup-custom-domain" {...attrs(p[3])}><div class="field"><label for="{decodeText(p[4])}-domain">Dashboard domain</label><input id="{decodeText(p[5])}-domain" name="domain" value="{decodeText(p[6])}" placeholder="panel.example.com" autocomplete="off" spellcheck="false" {...attrs(p[7])}><small>Add an A record for this address pointing to <code><View value={p[8]} /></code>.</small></div><p class="mini-note">The server will verify DNS and install HTTPS before switching to this domain. Your IP access stays available while the domain is being connected.</p></div>

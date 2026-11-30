@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<a href={routeHref("#applications")} class="back-link"><View value={p[0]} />All applications</a><div class="page-header app-detail-header"><div class="detail-heading"><View value={p[1]} /><div><h1 title="{decodeText(p[2])}"><View value={p[3]} /></h1><p class="app-detail-subtitle"><span class="app-detail-domain" title="{decodeText(p[4])}"><View value={p[5]} /></span><span class="footer-dot">·</span><span class="app-detail-source"><View value={p[6]} /> deployment</span></p></div></div><div class="page-header-actions"><a class="button" href={routeHref("#access/terminal/"+decodeText(p[7]))} title="Open application terminal"><View value={p[8]} />Terminal</a><View value={p[9]} /><View value={p[10]} /></div></div><div class="app-runtime-bar"><div class="app-runtime-summary"><View value={p[11]} /><span><View value={p[12]} /></span><span class="runtime-separator">·</span><span><View value={p[13]} />Docker</span></div><div class="app-runtime-controls"><View value={p[14]} /></div></div><div class="tabs" role="tablist"><View value={p[15]} /></div><View value={p[16]} />

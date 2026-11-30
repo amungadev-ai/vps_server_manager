@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<div class="application-log-page"><div class="log-view-heading"><div><h2>Logs</h2><p>Runtime output and deployment history in one place.</p></div><div class="pills" role="group" aria-label="Log source"><button class="pill {decodeText(p[0])}" data-action="log-source" data-source="runtime" data-id="{decodeText(p[1])}">Runtime</button><button class="pill {decodeText(p[2])}" data-action="log-source" data-source="deployment" data-id="{decodeText(p[3])}">Deployment</button></div></div><div class="central-log-controls"><View value={p[4]} /><div class="field log-search-field"><label for="log-search">Search logs</label><input id="log-search" type="search" value="{decodeText(p[5])}" data-app="{decodeText(p[6])}" placeholder="Find output or an error…"></div><div class="log-action-group"><View value={p[7]} /><View value={p[8]} /></div></div><div class="central-log-meta"><span><View value={p[9]} /></span><span id="central-log-count"><View value={p[10]} /> lines</span><div><View value={p[11]} /></div></div><View value={p[12]} /><p class="mini-note log-view-note"><View value={p[13]} /> This is sample output; no server log stream is connected.</p></div>

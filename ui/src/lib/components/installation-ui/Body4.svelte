@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<div class="installation-page"><header class="installation-topbar"><a href={routeHref("#overview")} class="installation-brand"><View value={p[0]} /><strong><View value={p[1]} /></strong></a><div><span class="ops-tag">Installation preview</span><a href={routeHref("#overview")} class="text-button">Back to dashboard <View value={p[2]} /></a></div></header><div class="installation-layout"><aside class="installation-aside"><span class="installation-eyebrow">YOUR SERVER. YOUR WORKSPACE.</span><h1><View value={p[3]} /></h1><p>Claim the server, create your admin account and choose how to open your dashboard.</p><ol class="installation-progress" aria-label="Installation progress"><View value={p[4]} /></ol><div class="installation-server"><span><View value={p[5]} />Leaseweb VPS</span><code><View value={p[6]} /></code><small>1 vCPU · 1 GB RAM · 10 GB target</small></div></aside><section class="panel installation-main"><View value={p[7]} /><div class="installation-preview-note"><View value={p[8]} />Interactive preview. No VPS installation or real administrator login is created; passwords are not retained.</div></section></div></div>

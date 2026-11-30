@@ -1,0 +1,6 @@
+<script>
+import View from '$lib/components/Value.svelte';
+import { text as decodeText, attrs, routeHref } from '$lib/runtime/view.js';
+export let p = [];
+</script>
+<p class="wizard-intro">Your project settings are ready. Give your application a name and add any variables it needs.</p><div class="field"><label for="deploy-name">Application name</label><input id="deploy-name" value="{decodeText(p[0])}" maxlength="63" spellcheck="false" {...attrs(p[1])}><small>Used to suggest your initial application URL.</small></div><div class="section-heading" style="margin:22px 0 8px"><h3 style="font-size:15px">Environment variables</h3><span class="mini-note">Optional</span></div><div class="env-editor-heading"><span>NAME</span><span>VALUE</span><span></span></div><div id="wizard-env-rows"><View value={p[2]} /></div><button class="text-button" data-action="wizard-add-env"><View value={p[3]} />Add variable</button><details class="advanced-settings" id="advanced-deployment-settings"><summary><View value={p[4]} />Advanced settings <span>Override detected defaults</span></summary><div class="advanced-settings-body"><div class="field"><span class="field-label">Detected project</span><div class="review-box"><View value={p[5]} /> · <View value={p[6]} /></div><small>Detected from this project’s files.</small></div><View value={p[7]} /><View value={p[8]} /></div></details>

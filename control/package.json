@@ -1,0 +1,14 @@
+{
+  "name": "portside-control",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Portside control plane: setup contract, configuration API, audit. Zero runtime dependencies (node:sqlite).",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
