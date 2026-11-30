@@ -73,16 +73,16 @@ if [ -f /etc/bind/zones/server.billucsolutions.co.ke.db ]; then
     say "legacy zone import skipped (may already exist)"
 fi
 
-# provision the base zone (idempotent)
+# provision the base zone (idempotent; pdnsutil needs absolute record names)
 pdnsutil list-zone "$BASE" >/dev/null 2>&1 || pdnsutil create-zone "$BASE" ns1.$BASE >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" '@' 3600 A "$IP" >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" '@' 3600 NS "ns1.$BASE." >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" '@' 3600 NS "ns2.$BASE." >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" "ns1.$BASE" 3600 A "$IP" >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" "ns2.$BASE" 3600 A "$IP" >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" "dashboard.$BASE" 3600 A "$IP" >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" "server.$BASE" 3600 A "$IP" >>"$LOG" 2>&1
-pdnsutil replace-rrset "$BASE" '*.apps' 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "$BASE." 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "$BASE." 3600 NS "ns1.$BASE." >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "$BASE." 3600 NS "ns2.$BASE." >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "ns1.$BASE." 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "ns2.$BASE." 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "dashboard.$BASE." 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "server.$BASE." 3600 A "$IP" >>"$LOG" 2>&1
+pdnsutil replace-rrset "$BASE" "*.apps.$BASE." 3600 A "$IP" >>"$LOG" 2>&1
 say "base zone provisioned (NS glue, dashboard/server A, *.apps wildcard)"
 
 # DNS must answer publicly for delegation to work
