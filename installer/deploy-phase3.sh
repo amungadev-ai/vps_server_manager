@@ -36,7 +36,7 @@ cp -r "$MONO/control" "$ROOT/build-context/control"
 rm -rf "$ROOT/build-context/control/data"
 cp -r "$MONO/ui/build" "$ROOT/build-context/ui/build"
 cp -r "$MONO/installer/proxy" "$ROOT/build-context/proxy"
-cp -r "$MONO/installer/pdns" "$ROOT/build-context/pdns"
+cp "$MONO/installer/pdns/Dockerfile" "$MONO/installer/pdns/pdns.conf" "$ROOT/build-context/pdns/"
 SCHEMA=$(ls /usr/share/doc/pdns-backend-sqlite3/examples/schema.sqlite3.sql \
              /usr/share/doc/pdns-backend-sqlite3/schema.sqlite3.sql 2>/dev/null | head -1)
 [ -n "$SCHEMA" ] && cp "$SCHEMA" "$ROOT/build-context/pdns/schema/schema.sqlite3.sql"
