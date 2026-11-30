@@ -37,12 +37,44 @@
     return true;
   }
 
+  // A state snapshot is only trusted when it looks like a real console state:
+  // written by this bridge (marker) and carrying the models' core arrays. A
+  // hand-made test payload once poisoned the mirror and hung the console boot
+  // (spinner forever), so anything doubtful falls back to native storage and
+  // the console re-seeds its own defaults.
+  var native = null;
+  try { native = window.localStorage; } catch (e) { /* storage disabled */ }
+
+  var MARKER = 'portside-live-1';
+  function healthyState(s) {
+    if (!s || typeof s !== 'object') return false;
+    var keys = Object.keys(s);
+    if (keys.length < 8) return false;
+    var arrays = ['apps', 'domains', 'databases', 'audit'];
+    for (var i = 0; i < arrays.length; i++) {
+      if (arrays[i] in s && !Array.isArray(s[arrays[i]])) return false;
+    }
+    if (!('apps' in s) || !Array.isArray(s.apps)) return false;
+    return true;
+  }
+
   // Preload the server mirror if an authenticated session exists.
   try {
+    // Heal a browser whose seam was poisoned by a foreign payload.
+    try {
+      var existing = native ? native.getItem(KEY) : null;
+      if (existing && !healthyState(JSON.parse(existing))) {
+        native.removeItem(KEY);
+        console.warn('[portside-live] removed unusable stored state; console will re-seed');
+      }
+    } catch (e) {
+      try { native.removeItem(KEY); } catch (e2) { /* storage off */ }
+    }
     var r = xhr('GET', '/api/v1/state', null);
     if (r.status === 200) {
       var j = JSON.parse(r.text);
-      if (j && j.ok && j.snapshot && j.snapshot.version === 1) {
+      if (j && j.ok && j.snapshot && j.snapshot.version === 1 &&
+          j.snapshot.mirror === MARKER && healthyState(j.snapshot)) {
         mem[KEY] = JSON.stringify(j.snapshot);
         live = true;
         csrf = readCookie('ps_csrf');
@@ -53,8 +85,13 @@
   function push() {
     dirty = false;
     if (!live || mem[KEY] === undefined) return;
-    var r = xhr('PUT', '/api/v1/state', JSON.stringify({ snapshot: JSON.parse(mem[KEY]) }));
-    if (r.status !== 200) console.warn('[portside-live] state push failed', r.status);
+    try {
+      var s = JSON.parse(mem[KEY]);
+      if (!healthyState(s)) return; // never mirror a doubtful state
+      s.mirror = MARKER;
+      var r = xhr('PUT', '/api/v1/state', JSON.stringify({ snapshot: s }));
+      if (r.status !== 200) console.warn('[portside-live] state push failed', r.status);
+    } catch (e) { console.warn('[portside-live] push skipped', e); }
   }
   function schedule() {
     dirty = true;
@@ -63,9 +100,6 @@
   }
   window.addEventListener('pagehide', function () { if (dirty) push(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && dirty) push(); });
-
-  var native = null;
-  try { native = window.localStorage; } catch (e) { /* storage disabled */ }
 
   var shim = {
     getItem: function (k) {

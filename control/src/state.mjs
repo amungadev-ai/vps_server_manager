@@ -8,6 +8,21 @@ import { ApiError } from './setup.mjs';
 const MAX_SNAPSHOT = 2 * 1024 * 1024;
 const SECRET_KEYS = new Set(['password', 'secret', 'token', 'dkimKey']);
 
+// A stored snapshot must look like a real console state. Hand-made payloads
+// (verification batteries) once overwrote the mirror with a 4-key object and
+// hung the console boot on load ("b.domains is not iterable"). Anything that
+// fails this check is discarded on read and replaced with the empty seed.
+function usableSnapshot(value) {
+  if (!value || typeof value !== 'object') return false;
+  const keys = Object.keys(value);
+  if (keys.length < 8) return false;
+  if (!Array.isArray(value.apps)) return false;
+  for (const k of ['domains', 'databases', 'audit']) {
+    if (k in value && !Array.isArray(value[k])) return false;
+  }
+  return true;
+}
+
 function stripSecrets(value, depth = 0) {
   if (depth > 12 || value === null || typeof value !== 'object') return value;
   if (Array.isArray(value)) return value.map((v) => stripSecrets(v, depth + 1));
@@ -98,7 +113,17 @@ export function stateRoutes(env) {
       method: 'GET', path: '/api/v1/state', auth: 'session',
       handler(ctx) {
         const row = ctx.db.prepare('SELECT snapshot FROM state_store WHERE id = 1').get();
-        let snapshot = row ? JSON.parse(row.snapshot) : JSON.parse(JSON.stringify(EMPTY_SNAPSHOT));
+        let snapshot = JSON.parse(JSON.stringify(EMPTY_SNAPSHOT));
+        if (row) {
+          try {
+            const stored = JSON.parse(row.snapshot);
+            if (usableSnapshot(stored)) snapshot = stored;
+            else {
+              ctx.db.prepare('DELETE FROM state_store WHERE id = 1').run();
+              audit(ctx.db, 'http', 'state.discarded', 'unusable snapshot shape', {}, ctx.requestId);
+            }
+          } catch { ctx.db.prepare('DELETE FROM state_store WHERE id = 1').run(); }
+        }
         snapshot = mergeServerTruth(ctx.db, snapshot);
         const inst = ctx.db.prepare('SELECT server_ip, dashboard_mode, dashboard_domain, dashboard_active_url FROM instances WHERE id = 1').get();
         snapshot.installation = { ...(snapshot.installation || {}), serverIP: inst.server_ip, addressMode: inst.dashboard_mode || 'ip', requestedDomain: inst.dashboard_domain, activeURL: inst.dashboard_active_url };
@@ -113,6 +138,7 @@ export function stateRoutes(env) {
         let parsed;
         try { parsed = JSON.parse(raw); } catch { throw new ApiError(400, 'invalid_json', 'snapshot must be JSON'); }
         if (parsed.version !== 1) throw new ApiError(400, 'invalid_request', 'snapshot version must be 1');
+        if (!usableSnapshot(parsed)) throw new ApiError(422, 'invalid_snapshot', 'snapshot does not match the console state shape');
         const clean = stripSecrets(parsed);
         ctx.db.prepare(`INSERT INTO state_store (id, snapshot, updated_at) VALUES (1, ?, strftime('%Y-%m-%dT%H:%M:%fZ','now'))
           ON CONFLICT(id) DO UPDATE SET snapshot = excluded.snapshot, updated_at = excluded.updated_at`).run(JSON.stringify(clean));
