@@ -84,7 +84,10 @@ export function pdnsClient({ base, key }) {
       headers: { 'X-API-Key': key, 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
-    if (!res.ok && res.status !== 204) throw new ApiError(502, 'pdns_error', `PowerDNS ${method} ${path} -> ${res.status}`);
+    if (!res.ok && res.status !== 204) {
+      const errBody = await res.text().catch(() => '');
+      throw new ApiError(502, 'pdns_error', `PowerDNS ${method} ${path} -> ${res.status}: ${errBody.slice(0, 300)}`);
+    }
     return res.status === 204 ? null : res.json().catch(() => null);
   };
   return {
