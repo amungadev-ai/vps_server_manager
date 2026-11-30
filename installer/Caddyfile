@@ -17,7 +17,8 @@
 		handle_path /phpmyadmin/* {
 			reverse_proxy phpmyadmin:80
 		}
-		handle_path /pgadmin/* {
+		handle /pgadmin/* {
+			# pgAdmin keeps the /pgadmin prefix: SCRIPT_NAME=/pgadmin rejects stripped paths
 			reverse_proxy pgadmin:80
 		}
 	}
