@@ -116,10 +116,11 @@ services:
     image: dpage/pgadmin4:9
     restart: unless-stopped
     environment:
-      - PGADMIN_DEFAULT_EMAIL_FILE=/run/secrets/pgadmin_email
-      - PGADMIN_DEFAULT_PASSWORD_FILE=/run/secrets/pgadmin_password
+      # pgAdmin runs as uid 5050 and cannot read 0600 root-owned secret files;
+      # values come from the 0600 /opt/portside/.env via compose interpolation.
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD}
       - SCRIPT_NAME=/pgadmin
-    secrets: [pgadmin_email, pgadmin_password]
     depends_on: [postgres]
     deploy:
       resources:
@@ -131,10 +132,6 @@ secrets:
     file: /opt/portside/secrets/mariadb_root
   postgres_root:
     file: /opt/portside/secrets/postgres_root
-  pgadmin_email:
-    file: /opt/portside/secrets/pgadmin_email
-  pgadmin_password:
-    file: /opt/portside/secrets/pgadmin_password
 
 volumes:
   control_data:

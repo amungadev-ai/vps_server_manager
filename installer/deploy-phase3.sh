@@ -52,9 +52,11 @@ cp "$HERE/Caddyfile" "$ROOT/Caddyfile"
 PDNS_KEY=$(cat "$ROOT/secrets/pdns_api_key")
 TOOLS_PW=$(cat "$ROOT/secrets/tools_password")
 {
-  grep -vE '^(PORTSIDE_PDNS_KEY|TOOLS_HTPASSWD)=' "$ROOT/.env" 2>/dev/null || true
+  grep -vE '^(PORTSIDE_PDNS_KEY|TOOLS_HTPASSWD|PGADMIN_EMAIL|PGADMIN_PASSWORD)=' "$ROOT/.env" 2>/dev/null || true
   echo "PORTSIDE_PDNS_KEY=$PDNS_KEY"
   printf 'TOOLS_HTPASSWD=%s\n' "$(htpasswd -bnBC 10 "" "$TOOLS_PW" | tr -d ':\n' | sed 's/\$/\$\$/g')"
+  echo "PGADMIN_EMAIL=$(cat "$ROOT/secrets/pgadmin_email")"
+  echo "PGADMIN_PASSWORD=$(cat "$ROOT/secrets/pgadmin_password")"
 } > "$ROOT/.env.new"
 chmod 600 "$ROOT/.env.new"
 mv "$ROOT/.env.new" "$ROOT/.env"
