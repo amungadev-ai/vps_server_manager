@@ -208,3 +208,43 @@ fixed live (SCRIPT_NAME keeps /pgadmin prefix) — 200.
 
 Tests: control npm test = 3/3 suites green (phase3, phase4, setup).
 Battery: build/scripts/verify-phase4.sh — 10 PASS / 4 FAIL (see above).
+
+## Phase 5 — executed 2026-11-30 (partial; two items remain)
+
+- [x] Gate leftovers from Phase 4 CLOSED: mail amavis misfire fixed (ENABLE_AMAVIS=0,
+      Rspamd-only live, container healthy); SSH cycle verified live end-to-end —
+      install -> ssh auth as deploy -> revoke -> REVOKED-BLOCKS, modes 700/700/600
+      (agent bugs fixed: set-e grep abort, quoted-username tilde expansion,
+      root-owned home chown, revocation by pubkey not fingerprint)
+- [x] P0 "blank UI" report: reproduced/verified the live console renders fully
+      (headless browser via SSH tunnel; screenshot download/console-live-
+      verified.png). Advice given: hard-refresh; likely hit during a deploy restart.
+- [x] Capacity benchmark (raw: download/portside-bench-raw.txt): PROD 4GB/6vCPU —
+      control API p50 10.3ms / p95 20.9ms / p99 48.8ms @ 25-way load; RSS: control
+      40MiB, mailserver 237MiB, mariadb 95MiB, postgres 43MiB, pdns 50MiB, proxy
+      25MiB; 2 concurrent container builds 2.23s; SMTP 20/20 = 8.9 msg/s; OOM 0.
+      BASELINE EMULATION (1GB/1vCPU core stack): ~180MiB total under load, no OOM.
+      Derived defaults committed: installer/profiles/baseline.yml (core only,
+      no mail/tools) + production.yml — fed back into setup.
+- [x] Backups: engine-consistent dumps (mariadb-dump/pg_dumpall reading vault
+      secret FILES), sha256 MANIFEST per run, rotation (7 gen), timer active.
+- [x] RESTORE DRILL 4/4 PASS (download/portside-drill-result.txt): manifest
+      integrity; mariadb + postgres rows recovered from archives into THROWAWAY
+      containers after wiping live artifacts; file tree recovered. Local-disk
+      target only.
+- [x] Recovery path: claim guard covered by setup-guards suite (claim-once);
+      invalid token rejected 400 live.
+- [x] Security sweep: secrets dir 0600 files only; audit_log 5867 rows; control
+      container runs as root (Phase 1 gap — noted, unchanged).
+- [ ] Update channel: pinning + opt-in auto-update + staged point update +
+      rollback REHEARSAL — NOT DONE THIS TURN (time); design noted here:
+      VERSION file in /opt/portside, updater compares pinned channel, opt-in
+      via PORTSIDE_AUTO_UPDATE=1, rollback = previous bundle re-up + db-safe
+      (migrations additive).
+- [ ] Sign-off package as a single document (docx) — evidence files already in
+      download/ (bench raw, drill result, console screenshot); assemble +
+      acceptance table next session.
+- MVP SIGN-OFF: **BLOCKED-WAITING-ON-OWNER** — (1) off-machine backup target
+  (S3-compatible bucket or SSH second server) — the tested-restore drill against
+  an independent target cannot pass until provided; (2) owner confirms tela-host
+  mail replacement + registrar delegation (carried from Phase 4).
