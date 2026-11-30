@@ -45,15 +45,19 @@ gsqlite3-database=$DB
 api=yes
 api-key=$API_KEY
 webserver=yes
-webserver-address=127.0.0.1
+webserver-address=172.17.0.1
 webserver-port=8081
-local-address=0.0.0.0,::
+local-address=$IP,::
 local-port=53
 daemon=no
 guardian=no
 loglevel=4
 EOF
 chmod 640 /etc/powerdns/pdns.conf
+# the packaged bind-backend fragment would double-load zones alongside sqlite
+mv /etc/powerdns/pdns.d/bind.conf /etc/powerdns/pdns.d/bind.conf.disabled 2>/dev/null || true
+# NOTE: local-address binds the public IP explicitly because systemd-resolved's
+# loopback stubs (127.0.0.53/54) make a wildcard 0.0.0.0:53 bind impossible.
 
 # retire BIND (backup tarball already preserves its config)
 systemctl stop named 2>/dev/null || true
