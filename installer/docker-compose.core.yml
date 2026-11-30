@@ -60,8 +60,9 @@ services:
       - ./build-context/pdns/schema:/schema:ro
     command: >-
       sh -c 'if [ ! -s /data/pdns.sqlite3 ]; then sqlite3 /data/pdns.sqlite3 < /schema/schema.sqlite3.sql; fi;
+      mkdir -p /tmp/cfg && cp /etc/powerdns/pdns.conf /tmp/cfg/pdns.conf && echo "api-key=$$PDNS_API_KEY" >> /tmp/cfg/pdns.conf;
       socat TCP-LISTEN:8082,bind=0.0.0.0,fork,reuseaddr TCP:127.0.0.1:8081 &
-      exec pdns_server --config-dir=/etc/powerdns --daemon=no'
+      exec pdns_server --config-dir=/tmp/cfg --daemon=no'
     networks: [portside]
 
   # Phase 3: both engines are managed services (plan 5.3: MySQL/MariaDB + PostgreSQL).
