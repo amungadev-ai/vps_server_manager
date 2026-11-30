@@ -25,16 +25,26 @@ gen "$ROOT/secrets/pgadmin_email"
 [ -s "$ROOT/secrets/pgadmin_email" ] || echo "portside@billucsolutions.co.ke" > "$ROOT/secrets/pgadmin_email"
 gen "$ROOT/secrets/tools_password"
 
-# PowerDNS first (installs packages, retires BIND, provisions zones).
+# PowerDNS provisioning on the host (packages + sqlite + zones) — the SAME DB
+# is then served by the containerized pdns on the compose network.
 sh "$HERE/pdns-setup.sh" "$SERVER_IP"
 
-# 2. Stage build context (control image incl. frozen UI + proxy with pdns DNS-01).
+# 2. Stage build context (control image incl. frozen UI, proxy, pdns image).
 rm -rf "$ROOT/build-context"
-mkdir -p "$ROOT/build-context/ui"
+mkdir -p "$ROOT/build-context/ui" "$ROOT/build-context/pdns/schema"
 cp -r "$MONO/control" "$ROOT/build-context/control"
 rm -rf "$ROOT/build-context/control/data"
 cp -r "$MONO/ui/build" "$ROOT/build-context/ui/build"
 cp -r "$MONO/installer/proxy" "$ROOT/build-context/proxy"
+cp -r "$MONO/installer/pdns" "$ROOT/build-context/pdns"
+SCHEMA=$(ls /usr/share/doc/pdns-backend-sqlite3/examples/schema.sqlite3.sql \
+             /usr/share/doc/pdns-backend-sqlite3/schema.sqlite3.sql 2>/dev/null | head -1)
+[ -n "$SCHEMA" ] && cp "$SCHEMA" "$ROOT/build-context/pdns/schema/schema.sqlite3.sql"
+# container pdns runs as uid 999; the sqlite dir must be writable by it
+chown -R 999:999 /var/lib/powerdns
+# hand port 53 over to the container
+systemctl stop pdns 2>/dev/null || true
+systemctl disable pdns 2>/dev/null || true
 
 # 3. Compose + Caddyfile + env
 cp "$HERE/docker-compose.core.yml" "$ROOT/docker-compose.yml"

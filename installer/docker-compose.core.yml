@@ -12,7 +12,7 @@ services:
       - PORT=8080
       - PORTSIDE_DB=/data/control.db
       - PORTSIDE_VAULT_KEY=/data/secrets/vault.key
-      - PORTSIDE_PDNS_API=http://host.docker.internal:8081/api/v1/servers/localhost
+      - PORTSIDE_PDNS_API=http://pdns:8081/api/v1/servers/localhost
       - PORTSIDE_PDNS_KEY=${PORTSIDE_PDNS_KEY}
       - SERVER_IP=${SERVER_IP}
       - BRAND_NAME=${BRAND_NAME:-Portside}
@@ -40,6 +40,27 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+    networks: [portside]
+
+  # Managed DNS (Phase 3): PowerDNS authoritative on the portside network;
+  # port 53 is published on the public IP only (systemd-resolved owns loopback stubs).
+  pdns:
+    build:
+      context: ./build-context
+      dockerfile: pdns/Dockerfile
+    image: portside/pdns:0.1.0
+    restart: unless-stopped
+    environment:
+      - PDNS_API_KEY=${PORTSIDE_PDNS_KEY}
+    ports:
+      - "${SERVER_IP}:53:53/udp"
+      - "${SERVER_IP}:53:53/tcp"
+    volumes:
+      - /var/lib/powerdns:/data
+      - ./build-context/pdns/schema:/schema:ro
+    command: >-
+      sh -c 'if [ ! -s /data/pdns.sqlite3 ]; then sqlite3 /data/pdns.sqlite3 < /schema/schema.sqlite3.sql; fi;
+      exec pdns_server --config-dir=/etc/powerdns --daemon=no'
     networks: [portside]
 
   # Phase 3: both engines are managed services (plan 5.3: MySQL/MariaDB + PostgreSQL).
