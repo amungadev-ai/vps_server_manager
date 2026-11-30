@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 function fail(status, code, message) { throw new ApiError(status, code, message); }
 
 const MANAGED_USERS = /^(deploy|portside|[a-z][a-z0-9_-]{1,31})$/;
-const SSH_KEY_RE = /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp256) [A-Za-z0-9+/=]{40,700}( [^\s]+@[^\s]+)?$/;
+const SSH_KEY_RE = /^(ssh-ed25519|ssh-rsa|ecdsa-sha2-nistp256) [A-Za-z0-9+/=]{40,700}( [^\s]{0,80})?$/;
 
 export function fingerprint(pubkey) {
   const b64 = String(pubkey).trim().split(/\s+/)[1];
