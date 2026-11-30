@@ -133,6 +133,69 @@ const MIGRATIONS = [
       CREATE INDEX idx_audit_action ON audit_log(action);
     `,
   },
+  {
+    id: '0002_databases_dns_agent',
+    sql: `
+      CREATE TABLE agent_credentials (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        pubkey TEXT,
+        token_hash TEXT UNIQUE NOT NULL,
+        enrolled_at TEXT,
+        revoked_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE TABLE vault (
+        key TEXT PRIMARY KEY,
+        value BLOB NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE TABLE database_users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        engine TEXT NOT NULL CHECK (engine IN ('mysql','postgresql')),
+        name TEXT NOT NULL,
+        password_ref TEXT NOT NULL,
+        profile TEXT NOT NULL DEFAULT 'writer'
+          CHECK (profile IN ('reader','writer','manager','owner')),
+        grants_json TEXT,
+        revoked_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        UNIQUE (engine, name)
+      );
+
+      CREATE TABLE database_grants (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL REFERENCES database_users(id) ON DELETE CASCADE,
+        database_id INTEGER NOT NULL REFERENCES databases(id) ON DELETE CASCADE,
+        matrix_json TEXT,
+        UNIQUE (user_id, database_id)
+      );
+
+      CREATE TABLE remote_policies (
+        database_id INTEGER PRIMARY KEY REFERENCES databases(id) ON DELETE CASCADE,
+        mode TEXT NOT NULL DEFAULT 'private'
+          CHECK (mode IN ('private','tunnel','direct')),
+        cidrs_json TEXT,
+        tls_required INTEGER NOT NULL DEFAULT 1,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE TABLE state_store (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        snapshot TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE INDEX idx_databases_app ON databases(app_id);
+    `,
+  },
+  {
+    id: '0003_app_env_flag',
+    sql: `ALTER TABLE applications ADD COLUMN env_needs_redeploy INTEGER NOT NULL DEFAULT 0;`,
+  },
 ];
 
 export function openDb(path) {

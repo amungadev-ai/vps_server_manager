@@ -11,14 +11,23 @@ services:
       - HOST=0.0.0.0
       - PORT=8080
       - PORTSIDE_DB=/data/control.db
+      - PORTSIDE_VAULT_KEY=/data/secrets/vault.key
+      - PORTSIDE_PDNS_API=http://host.docker.internal:8081/api/v1
+      - PORTSIDE_PDNS_KEY=${PORTSIDE_PDNS_KEY}
       - SERVER_IP=${SERVER_IP}
       - BRAND_NAME=${BRAND_NAME:-Portside}
+    extra_hosts: ["host.docker.internal:host-gateway"]
     volumes:
       - control_data:/data
+    ports:
+      - "127.0.0.1:8090:8080" # host-loopback for the agent channel only
     networks: [portside]
 
   proxy:
-    image: caddy:2-alpine
+    build:
+      context: ./build-context
+      dockerfile: proxy/Dockerfile
+    image: portside/proxy:0.1.0
     restart: unless-stopped
     depends_on: [control]
     ports:
@@ -26,14 +35,14 @@ services:
       - "443:443"
     environment:
       - SERVER_IP=${SERVER_IP}
+      - TOOLS_HTPASSWD=${TOOLS_HTPASSWD}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     networks: [portside]
 
-  # Core profile ships ONE database engine (owner decision: architecture floor is one engine).
-  # The second engine and per-app wiring arrive in Phase 3 behind the agent.
+  # Phase 3: both engines are managed services (plan 5.3: MySQL/MariaDB + PostgreSQL).
   mariadb:
     image: mariadb:11
     restart: unless-stopped
@@ -42,17 +51,76 @@ services:
     secrets: [mariadb_root]
     volumes:
       - mariadb_data:/var/lib/mysql
+    deploy:
+      resources:
+        limits: { memory: 1024M }
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    networks: [portside]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_PASSWORD_FILE=/run/secrets/postgres_root
+    secrets: [postgres_root]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits: { memory: 768M }
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+    networks: [portside]
+
+  phpmyadmin:
+    image: phpmyadmin:5.2-apache
+    restart: unless-stopped
+    environment:
+      - PMA_HOST=mariadb
+      - PMA_ABSOLUTE_URI=/phpmyadmin/
+    depends_on: [mariadb]
+    deploy:
+      resources:
+        limits: { memory: 256M }
+    networks: [portside]
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    restart: unless-stopped
+    environment:
+      - PGADMIN_DEFAULT_EMAIL_FILE=/run/secrets/pgadmin_email
+      - PGADMIN_DEFAULT_PASSWORD_FILE=/run/secrets/pgadmin_password
+      - SCRIPT_NAME=/pgadmin
+    secrets: [pgadmin_email, pgadmin_password]
+    depends_on: [postgres]
+    deploy:
+      resources:
+        limits: { memory: 384M }
     networks: [portside]
 
 secrets:
   mariadb_root:
     file: /opt/portside/secrets/mariadb_root
+  postgres_root:
+    file: /opt/portside/secrets/postgres_root
+  pgadmin_email:
+    file: /opt/portside/secrets/pgadmin_email
+  pgadmin_password:
+    file: /opt/portside/secrets/pgadmin_password
 
 volumes:
   control_data:
   caddy_data:
   caddy_config:
   mariadb_data:
+  postgres_data:
 
 networks:
   portside:

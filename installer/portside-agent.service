@@ -1,0 +1,20 @@
+[Unit]
+Description=Portside host agent
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/node /opt/portside/agent/src/agent.mjs
+EnvironmentFile=/opt/portside/agent.env
+Restart=always
+RestartSec=5
+# least privilege: needs docker CLI + secret files only
+User=root
+NoNewPrivileges=true
+ProtectHome=read-only
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

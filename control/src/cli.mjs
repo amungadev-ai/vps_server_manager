@@ -3,6 +3,7 @@
 import crypto from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { openDb, audit } from './db.mjs';
+import { enrollJoinToken } from './agentapi.mjs';
 
 const DB_PATH = process.env.PORTSIDE_DB || new URL('../../data/control.db', import.meta.url).pathname;
 const db = openDb(DB_PATH);
@@ -37,10 +38,12 @@ if (isMain) {
     console.log(token);
   } else if (cmd === 'claim-revoke') {
     console.log(`revoked ${revokeClaims(db)} unclaimed claim(s)`);
+  } else if (cmd === 'agent-join-token') {
+    console.log(enrollJoinToken(db, { name: process.argv[3] || 'host-agent' }));
   } else if (cmd === 'state') {
     console.log(JSON.stringify(db.prepare('SELECT state, server_ip, dashboard_mode, dashboard_domain, dashboard_active_url FROM instances WHERE id = 1').get(), null, 2));
   } else {
-    console.error('usage: node src/cli.mjs <claim-mint|claim-revoke|state>');
+    console.error('usage: node src/cli.mjs <claim-mint|claim-revoke|agent-join-token|state>');
     process.exit(2);
   }
 }

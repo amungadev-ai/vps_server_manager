@@ -1,12 +1,47 @@
-# Portside proxy — Phase 1 core profile.
-# IP access today (TLS arrives with the dashboard/server hostnames once the
-# billucsolutions.co.ke delegation is verified in Phase 3):
-#   - dashboard.billucsolutions.co.ke  (canonical dashboard origin)
-#   - server.billucsolutions.co.ke     (equivalent alias, owner decision)
-#   - *.apps.billucsolutions.co.ke     (automatic application URLs, Phase 2)
+# Portside proxy — Phase 3.
+# IP access today (TLS activates after the delegation check passes):
+#   - dashboard.billucsolutions.co.ke + server.billucsolutions.co.ke (one cert, SAN)
+#   - *.apps.billucsolutions.co.ke (DNS-01 wildcard via the bundled PowerDNS provider)
 # NOTE (verified on Caddy 2.11): the site address must be the bare `:80` —
 # `*:80` does not match request hosts and yields Caddy's empty-200 fallback.
 :80 {
 	encode zstd gzip
-	reverse_proxy control:8080
+
+	# Managed database tools — prototype behaviour: normal links opening
+	# dedicated tabs, behind proxy authentication (owner invariants).
+	@tools path /phpmyadmin* /pgadmin*
+	handle @tools {
+		basic_auth {
+			portside {$TOOLS_HTPASSWD}
+		}
+		handle_path /phpmyadmin/* {
+			reverse_proxy phpmyadmin:80
+		}
+		handle_path /pgadmin/* {
+			reverse_proxy pgadmin:80
+		}
+	}
+
+	handle {
+		reverse_proxy control:8080
+	}
 }
+# --- TLS templates (control plane activates these only after
+# /api/v1/dns/delegation-check reports ready-for-tls) ---
+# dashboard.billucsolutions.co.ke, server.billucsolutions.co.ke {
+# 	tls {
+# 		dns pdns {
+# 			api_url http://host.docker.internal:8081/api/v1
+# 			api_key {$PORTSIDE_PDNS_KEY}
+# 		}
+# 	}
+# 	reverse_proxy control:8080
+# }
+# *.apps.billucsolutions.co.ke {
+# 	tls {
+# 		dns pdns {
+# 			api_url http://host.docker.internal:8081/api/v1
+# 			api_key {$PORTSIDE_PDNS_KEY}
+# 		}
+# 	}
+# }

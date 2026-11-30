@@ -56,5 +56,9 @@ export function requireCsrf(req, session) {
 export function cookieHeader(session, secure) {
   const flags = [`${COOKIE_NAME}=${session.token}`, 'Path=/', 'HttpOnly', 'SameSite=Lax', `Max-Age=${SESSION_TTL_MS / 1000}`];
   if (secure) flags.push('Secure');
-  return flags.join('; ');
+  // JS-readable CSRF companion cookie: the live bridge reads it and echoes it
+  // in X-CSRF-Token; the server compares it with the stored session csrf.
+  const csrfFlags = [`ps_csrf=${session.csrf_token}`, 'Path=/', 'SameSite=Strict', `Max-Age=${SESSION_TTL_MS / 1000}`];
+  if (secure) csrfFlags.push('Secure');
+  return [flags.join('; '), csrfFlags.join('; ')];
 }

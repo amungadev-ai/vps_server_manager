@@ -1,7 +1,7 @@
 // setup.mjs — the setup contract from contracts/setup.openapi.json, plus settings, config and health.
 // Every handler returns via the helpers below; mutations are audited.
 import { audit } from './db.mjs';
-import { createSession, readSession, requireCsrf, cookieHeader, hashToken, hashPassword } from './session.mjs';
+import { createSession, readSession, requireCsrf, cookieHeader, hashToken, hashPassword, verifyPassword, COOKIE_NAME } from './session.mjs';
 import { publicConfig, brandName } from './config.mjs';
 
 export class ApiError extends Error {
@@ -157,6 +157,34 @@ export const routes = [
   {
     method: 'GET', path: '/api/health', auth: 'none',
     handler(ctx) { return { ok: true, brand: brandName(ctx.db, ctx.env), state: instance(ctx.db).state }; },
+  },
+
+  // ---- owner login/logout (returning sessions; the setup claim issued the first) ----
+  {
+    method: 'POST', path: '/api/auth/login', auth: 'none',
+    handler(ctx) {
+      const body = exactKeys(ctx.body, { email: { required: true, max: 254 }, password: { required: true, min: 12, max: 128 } });
+      const user = ctx.db.prepare('SELECT * FROM users WHERE email = ?').get(String(body.email).toLowerCase());
+      if (!user || !verifyPassword(body.password, user.password_hash)) {
+        throw new ApiError(401, 'invalid_credentials', 'email or password is wrong');
+      }
+      const session = createSession(ctx.db, user.id);
+      setCookieHeader(ctx, session, ctx.secure);
+      audit(ctx.db, user.display_name, 'auth.login', `user/${user.id}`, null, ctx.requestId);
+      return { ok: true, displayName: user.display_name, csrfToken: session.csrf };
+    },
+  },
+  {
+    method: 'POST', path: '/api/auth/logout', auth: 'session',
+    handler(ctx) {
+      if (ctx.session) {
+        ctx.db.prepare('DELETE FROM sessions WHERE id = ?').run(ctx.session.id);
+        audit(ctx.db, 'owner', 'auth.logout', `session/${ctx.session.id}`, null, ctx.requestId);
+      }
+      ctx.resHeaders.push(['Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`]);
+      ctx.resHeaders.push(['Set-Cookie', 'ps_csrf=; Path=/; SameSite=Strict; Max-Age=0']);
+      return { ok: true };
+    },
   },
 ];
 
