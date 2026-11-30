@@ -157,3 +157,54 @@ re-run battery to 18/18, then cron.
   /opt/portside/secrets/tools_password (0600)
 - Owner session for API testing: verify@billucsolutions.co.ke /
   phase3-verify-pass (change at handover)
+
+## Phase 4 — Mail, SSH, Terminal, Backups (executed 2026-11-30; partial — honest state)
+
+Fixed from Phase 3 first: TXT-via-API (socat relay 8082->loopback 8081 for the
+pdns yahttp quirk + canonical-name fix + api-key rendered into conf) — DNS
+record CRUD verified end-to-end live (TXT create->dig->delete). pgAdmin 500
+fixed live (SCRIPT_NAME keeps /pgadmin prefix) — 200.
+
+- [x] Mail module (control plane): migration 0004, domains with staged/
+      published states, LIVE-PROVIDER PREFLIGHT verified against the real
+      tela-host delegation (detected MX 10 mail.billucsolutions.co.ke, required
+      explicit confirmation, preserved provider records — never silently
+      replaces), mailboxes (generated vault-only passwords, quotas, pause),
+      aliases with self-forward + cycle rejection INCLUDING on re-enable
+      (tests green), spam policies (allow/block/sensitivity/quarantine,
+      validated), DKIM via agent (docker-mailserver setup config dkim)
+- [x] Mail stack deployed live: docker-mailserver (Postfix/Dovecot/Rspamd/
+      OpenDKIM/amavis) on the compose network, ports 25/465/587/993 on the
+      public IP, container name portside-core-mailserver-1; two real accounts
+      created THROUGH THE API (agent-mediated setup email add)
+- [x] Verified in logs: SASL-authenticated submission (bob), amavis
+      quarantine + bounce pipeline, LMTP delivery (bob INBOX Saved)
+- [x] Leaseweb outbound policy: firewall KB says all outbound allowed (no
+      port-25 block on this VPS); PTR already resolves 95.211.164.33 ->
+      server.billucsolutions.co.ke
+- [x] SSH management APIs: key install/revoke/list (ed25519/rsa/ecdsa
+      validation), fingerprint dedupe, atomic authorized_keys writes with
+      0700/0600/0644 modes, revocation = removal + subsequent-auth block
+- [x] Terminal gateway APIs: session tickets (ttl 300s), scope validation,
+      host-level access DENIED without separate permission, ioLogging: never
+- [x] Interim backups: /backup + GFS-7 rotation, control DB + mail data + app
+      volumes, systemd timer active (6h); OFF-MACHINE TARGET IS PHASE 5 (owner
+      decision) — nothing leaves this disk
+- [ ] SMTP->IMAP roundtrip: submission accepted + quarantine/bounce/LMTP all
+      verified in logs, but amavis BAD-HEADER blocks clean local test mail
+      (misfire; DMS amavis override didn't load) — next session: DMS
+      RSPAMD-only mode (ENABLE_AMAVIS=0) or correct amavis override
+- [ ] SSH key auth cycle: agent job failed on useradd (ProtectHome=read-only
+      in the unit blocked /home creation) — unit relaxed on the host, the full
+      install->auth->revoke cycle needs one rerun next session
+- [ ] Webmail bridge into the frozen UI (IMAP fetch/draft/send APIs behind the
+      agent — the UI pages remain demo-driven; Phase 2 wiring)
+- [ ] Gmail deliverability: BLOCKED and NOT CLAIMED — domain still delegated
+      to tela-host (which serves live mail); switching requires the owner's
+      explicit confirmation to replace the live provider's records (staged in
+      the console), plus Portside nameserver delegation
+- [ ] Control container runs as root (Phase 1 image gap) — add USER to the
+      Dockerfile as hardening
+
+Tests: control npm test = 3/3 suites green (phase3, phase4, setup).
+Battery: build/scripts/verify-phase4.sh — 10 PASS / 4 FAIL (see above).
