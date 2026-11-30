@@ -32,6 +32,9 @@ if [ ! -s "$DB" ]; then
   esac
   say "sqlite schema created ($SCHEMA)"
 fi
+# pdns runs as the pdns user — the DB (and WAL/SHM sidecars) must be writable by it
+chown -R pdns:pdns /var/lib/powerdns
+chmod 640 /var/lib/powerdns/pdns.sqlite3 2>/dev/null || true
 
 # API key
 mkdir -p "$SECRETS"; chmod 700 "$SECRETS"
@@ -84,7 +87,7 @@ API=http://127.0.0.1:8081/api/v1/servers/localhost
 pget() { curl -sS -m 5 "$API/zones/$BASE." -H "X-API-Key: $API_KEY"; }
 ppatch() { curl -sS -m 5 -X PATCH "$API/zones/$BASE." -H "X-API-Key: $API_KEY" -H 'Content-Type: application/json' -d "$1" >>"$LOG" 2>&1; }
 
-ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"SOA\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"ns1.$BASE hostmaster.$BASE 2026113001 10800 3600 604800 3600\",\"disabled\":false}]}]}"
+ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"SOA\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"ns1.$BASE. hostmaster.$BASE. 2026113001 10800 3600 604800 3600\",\"disabled\":false}]}]}"
 ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"A\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"$IP\",\"disabled\":false}]}]}"
 ppatch "{\"rrsets\":[{\"name\":\"$BASE.\",\"type\":\"NS\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"ns1.$BASE.\",\"disabled\":false},{\"content\":\"ns2.$BASE.\",\"disabled\":false}]}]}"
 ppatch "{\"rrsets\":[{\"name\":\"ns1.$BASE.\",\"type\":\"A\",\"ttl\":3600,\"changetype\":\"REPLACE\",\"records\":[{\"content\":\"$IP\",\"disabled\":false}]}]}"
