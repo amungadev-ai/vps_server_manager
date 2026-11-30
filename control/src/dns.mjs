@@ -99,7 +99,10 @@ export function pdnsClient({ base, key }) {
   };
 }
 
-const pdnsName = (zone, name) => (name === '@' ? zone + '.' : name.endsWith('.') ? name : `${name}.${zone}`);
+const pdnsName = (zone, name) => {
+  const z = zone.replace(/\.$/, '');
+  return (name === '@' || name === z) ? z + '.' : name.endsWith('.') ? name : `${name}.${z}.`;
+};
 const pdnsContent = (record) => {
   let content = record.value.endsWith('.') || record.type === 'TXT' || record.type === 'A' || record.type === 'AAAA' || record.type === 'CAA' ? record.value : record.value + '.';
   if (record.type === 'CAA') content = `${record.flags ?? 0} ${record.tag} "${record.value}"`;
