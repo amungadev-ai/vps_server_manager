@@ -132,17 +132,17 @@ async function execute(job) {
       if (p.op === 'install' || p.op === 'revoke') {
         const script = [
           'set -e',
-          'id ' + JSON.stringify(p.username) + ' >/dev/null 2>&1 || useradd -m -s /bin/bash ' + JSON.stringify(p.username),
-          'mkdir -p ~' + JSON.stringify(p.username) + '/.ssh',
-          'chmod 700 ~' + JSON.stringify(p.username) + '/.ssh',
-          'touch ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys',
+          'id ' + p.username + ' >/dev/null 2>&1 || useradd -m -s /bin/bash ' + p.username,
+          'mkdir -p ~' + p.username + '/.ssh',
+          'chmod 700 ~' + p.username + '/.ssh',
+          'touch ~' + p.username + '/.ssh/authorized_keys',
           p.op === 'install'
-            ? 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null > ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp || true; printf "%s\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp'
-            : 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null > ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp || true',
-          'chmod 600 ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp',
-          'mv ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys',
-          'chmod 644 ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.public 2>/dev/null || true',
-          'chown -R ' + JSON.stringify(p.username + ':' + p.username) + ' ~' + JSON.stringify(p.username) + '/.ssh',
+            ? 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null > ~' + p.username + '/.ssh/authorized_keys.new.tmp || true; printf "%s\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + p.username + '/.ssh/authorized_keys.new.tmp'
+            : 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + p.username + '/.ssh/authorized_keys 2>/dev/null > ~' + p.username + '/.ssh/authorized_keys.new.tmp || true',
+          'chmod 600 ~' + p.username + '/.ssh/authorized_keys.new.tmp',
+          'mv ~' + p.username + '/.ssh/authorized_keys.new.tmp ~' + p.username + '/.ssh/authorized_keys',
+          'chmod 644 ~' + p.username + '/.ssh/authorized_keys.public 2>/dev/null || true',
+          'chown -R ' + JSON.stringify(p.username + ':' + p.username) + ' ~' + p.username + '/.ssh',
         ].join('\n');
         const r = sh('bash', ['-c', script]);
         return { ok: r.ok, err: r.err || undefined };
@@ -151,11 +151,11 @@ async function execute(job) {
     }
     case 'ssh.list': {
       const script = [
-        'if id ' + JSON.stringify(p.username) + ' >/dev/null 2>&1; then',
-        '  stat -c "%a" ~' + JSON.stringify(p.username) + ' 2>/dev/null;',
-        '  stat -c "%a" ~' + JSON.stringify(p.username) + '/.ssh 2>/dev/null;',
-        '  stat -c "%a" ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null;',
-        '  cat ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null || true',
+        'if id ' + p.username + ' >/dev/null 2>&1; then',
+        '  stat -c "%a" ~' + p.username + ' 2>/dev/null;',
+        '  stat -c "%a" ~' + p.username + '/.ssh 2>/dev/null;',
+        '  stat -c "%a" ~' + p.username + '/.ssh/authorized_keys 2>/dev/null;',
+        '  cat ~' + p.username + '/.ssh/authorized_keys 2>/dev/null || true',
         'else echo no-user; fi',
       ].join('\n');
       const r = sh('bash', ['-c', script]);
