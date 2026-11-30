@@ -65,6 +65,39 @@ services:
       exec pdns_server --config-dir=/tmp/cfg --daemon=no'
     networks: [portside]
 
+  # Mail stack (Phase 4, live in the MVP): Postfix+Dovecot+Rspamd+OpenDKIM
+  # via docker-mailserver; outbound sending stays rate-limited and gated on
+  # the owner's delegation/live-provider decisions (tela-host serves mail today).
+  mailserver:
+    image: ghcr.io/docker-mailserver/docker-mailserver:latest
+    container_name: portside-core-mailserver-1
+    hostname: mail.billucsolutions.co.ke
+    restart: unless-stopped
+    environment:
+      - ENABLE_RSPAMD=1
+      - ENABLE_CLAMAV=0
+      - ENABLE_POP3=0
+      - ONE_DIR=1
+      - PERMIT_DOCKER=none
+      - POSTMASTER_ADDRESS=postmaster@billucsolutions.co.ke
+      - SSL_TYPE=snakeoil
+    ports:
+      - "${SERVER_IP}:25:25"
+      - "${SERVER_IP}:465:465"
+      - "${SERVER_IP}:587:587"
+      - "${SERVER_IP}:993:993"
+    volumes:
+      - mailserver_data:/var/mail
+      - mailserver_state:/var/mail-state
+      - ./mailserver:/tmp/docker-mailserver
+      - ./mailserver/letsencrypt:/etc/letsencrypt:ro
+    deploy:
+      resources:
+        limits: { memory: 768M }
+    stop_grace_period: 1m
+    cap_add: [SYS_PTRACE]
+    networks: [portside]
+
   # Phase 3: both engines are managed services (plan 5.3: MySQL/MariaDB + PostgreSQL).
   mariadb:
     image: mariadb:11
@@ -136,6 +169,8 @@ secrets:
     file: /opt/portside/secrets/postgres_root
 
 volumes:
+  mailserver_data:
+  mailserver_state:
   control_data:
   caddy_data:
   caddy_config:

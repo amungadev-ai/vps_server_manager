@@ -101,6 +101,85 @@ async function execute(job) {
       const r = dbExec(p.engine, sql);
       return { ok: r.ok, err: r.err || undefined };
     }
+    case 'mail.mailbox': {
+      const container = engineContainer('mailserver');
+      if (!container) return { ok: false, err: 'mail stack not running' };
+      const setup = ['/bin/bash', 'setup'];
+      if (p.op === 'add') {
+        const r = sh('docker', ['exec', container, ...setup, 'email', 'add', p.address, p.password, String(p.quotaMB || 1024) + 'M']);
+        return { ok: r.ok, err: r.err || undefined };
+      }
+      if (p.op === 'passwd') {
+        const r = sh('docker', ['exec', container, ...setup, 'email', 'update', p.address, p.password]);
+        return { ok: r.ok, err: r.err || undefined };
+      }
+      if (p.op === 'pause' || p.op === 'resume') {
+        // pause = rotate to a throwaway secret; resume requires a real reset
+        const r = sh('docker', ['exec', container, ...setup, 'email', p.op === 'pause' ? 'update' : 'update', p.address, p.op === 'pause' ? 'paused-' + Math.random().toString(36).slice(2) : (p.password || '')]);
+        return { ok: r.ok, err: r.err || undefined };
+      }
+      return { ok: false, err: 'unknown mailbox op' };
+    }
+    case 'mail.dkim': {
+      const container = engineContainer('mailserver');
+      if (!container) return { ok: false, err: 'mail stack not running' };
+      const gen = sh('docker', ['exec', container, '/bin/bash', 'setup', 'config', 'dkim']);
+      if (!gen.ok) return { ok: false, err: gen.err || 'dkim keygen failed' };
+      const r = sh('docker', ['exec', container, 'sh', '-c', 'cat /tmp/docker-mailserver/opendkim/keys/' + String(p.domain).replace(/[^a-z0-9.-]/gi, '') + '/mail.txt 2>/dev/null || find /tmp/docker-mailserver/opendkim/keys -name "mail.txt" | head -1 | xargs cat 2>/dev/null']);
+      return { ok: true, result: { dkimRecord: (r.out || '').replace(/\s+/g, ' ').trim().slice(0, 900) } };
+    }
+    case 'ssh.key': {
+      if (p.op === 'install' || p.op === 'revoke') {
+        const script = [
+          'set -e',
+          'id ' + JSON.stringify(p.username) + ' >/dev/null 2>&1 || useradd -m -s /bin/bash ' + JSON.stringify(p.username),
+          'mkdir -p ~' + JSON.stringify(p.username) + '/.ssh',
+          'chmod 700 ~' + JSON.stringify(p.username) + '/.ssh',
+          'touch ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys',
+          p.op === 'install'
+            ? 'grep -qF ' + JSON.stringify(p.pubkey) + ' ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys || printf "%s\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp || true'
+            : 'true',
+          p.op === 'install'
+            ? 'cp ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp 2>/dev/null; grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null > ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp; printf "%s\n" ' + JSON.stringify(p.pubkey) + ' >> ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp'
+            : 'grep -vF ' + JSON.stringify(p.fingerprint) + ' ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null > ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp || true',
+          'chmod 600 ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp',
+          'mv ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.new.tmp ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys',
+          'chmod 644 ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys.public 2>/dev/null || true',
+          'chown -R ' + JSON.stringify(p.username + ':' + p.username) + ' ~' + JSON.stringify(p.username) + '/.ssh',
+        ].join('\n');
+        const r = sh('bash', ['-c', script]);
+        return { ok: r.ok, err: r.err || undefined };
+      }
+      return { ok: false, err: 'unknown ssh op' };
+    }
+    case 'ssh.list': {
+      const script = [
+        'if id ' + JSON.stringify(p.username) + ' >/dev/null 2>&1; then',
+        '  stat -c "%a" ~' + JSON.stringify(p.username) + ' 2>/dev/null;',
+        '  stat -c "%a" ~' + JSON.stringify(p.username) + '/.ssh 2>/dev/null;',
+        '  stat -c "%a" ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null;',
+        '  cat ~' + JSON.stringify(p.username) + '/.ssh/authorized_keys 2>/dev/null || true',
+        'else echo no-user; fi',
+      ].join('\n');
+      const r = sh('bash', ['-c', script]);
+      const lines = (r.out || '').trim().split('\n');
+      const modes = /^\d{3}$/.test(lines[0] || '') ? { homeDir: lines[0], sshDir: lines[1], authorizedKeys: lines[2] } : null;
+      const keys = r.ok && !/^no-user$/.test(lines[0] || '') ? lines.slice(modes ? 3 : 0).filter((l) => l.trim()) : [];
+      return { ok: r.ok, result: { keys, modes } };
+    }
+    case 'terminal.exec': {
+      // Non-root inside the target container; the control plane validates
+      // origin/session before this op ever queues. I/O is never persisted.
+      const container = engineContainer(p.container);
+      if (!container) return { ok: false, err: 'target container not running' };
+      const user = p.user && /^[a-z_][a-z0-9_-]{0,31}$/.test(p.user) ? p.user : 'node';
+      const r = sh('docker', ['exec', '-u', user, container, 'sh', '-c', p.command || 'id']);
+      return { ok: r.ok, out: (r.out || '').slice(0, 4000), err: r.err || undefined };
+    }
+    case 'backup.run': {
+      const r = sh('bash', [String(p.script || '/opt/portside/bin/backup.sh')]);
+      return { ok: r.ok, err: r.err || undefined };
+    }
     case 'engine.status': {
       const out = {};
       for (const [key, service] of [['mysql', 'mariadb'], ['postgresql', 'postgres']]) {

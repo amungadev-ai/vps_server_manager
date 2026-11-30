@@ -1,0 +1,48 @@
+#!/bin/sh
+# backup.sh — interim LOCAL-disk backups: control plane DB, mail data, app
+# volumes -> /backup with GFS-ish rotation (7 daily kept).
+# Off-machine backup target is a Phase 5 owner decision — nothing leaves this
+# disk until then.
+set -eu
+ROOT=/opt/portside
+DEST=/backup
+KEEP=7
+STAMP=$(date +%Y%m%d-%H%M%S)
+LOG=/var/log/portside-backup.log
+say() { printf '[backup %s] %s\n' "$(date +%H:%M:%S)" "$*" >> "$LOG"; }
+
+mkdir -p "$DEST"
+cd "$ROOT"
+
+# control plane: sqlite DB (online, single writer) + vault key + .env
+docker compose exec -T control node -e "console.log(require('fs').readFileSync('/data/control.db').toString('base64'))" 2>/dev/null | base64 -d > "/tmp/control-$STAMP.db" 2>/dev/null || cp /var/lib/docker/volumes/portside-core_control_data/_data/control.db "/tmp/control-$STAMP.db" 2>/dev/null || say "control db copy failed (will retry next run)"
+if [ -s "/tmp/control-$STAMP.db" ]; then
+  tar czf "$DEST/control-$STAMP.tar.gz" -C /tmp "control-$STAMP.db" -C /opt/portside .env secrets/vault.key 2>/dev/null || tar czf "$DEST/control-$STAMP.tar.gz" -C /tmp "control-$STAMP.db"
+  rm -f "/tmp/control-$STAMP.db"
+  say "control plane backed up"
+fi
+
+# mail data (docker-mailserver volume) + DKIM keys
+if docker ps --format '{{.Names}}' | grep -q mailserver; then
+  docker run --rm --volumes-from portside-core-mailserver-1 -v "$DEST":/backup alpine \
+    tar czf "/backup/mail-$STAMP.tar.gz" /var/mail /tmp/docker-mailserver 2>>"$LOG" || say "mail tar had warnings"
+  say "mail data backed up"
+fi
+
+# app volumes (named volumes starting with portside-core_)
+for VOL in $(docker volume ls --format '{{.Name}}' | grep '^portside-core_'); do
+  docker run --rm -v "$VOL":/vol:ro -v "$DEST":/backup alpine \
+    tar czf "/backup/${VOL}-$STAMP.tar.gz" /vol 2>>"$LOG" || say "volume $VOL tar warnings"
+  say "volume $VOL backed up"
+done
+
+# rotation: keep newest $KEEP of each prefix
+for PREFIX in control mail portside-core_; do
+  ls -1t "$DEST"/"$PREFIX"-*.tar.gz 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r OLD; do
+    rm -f "$OLD"; say "rotated $OLD"
+  done
+done
+
+# guard: local disk only — no off-machine copies exist yet (Phase 5 decision)
+du -sh "$DEST" >> "$LOG"
+say "backup run complete (local-only)"

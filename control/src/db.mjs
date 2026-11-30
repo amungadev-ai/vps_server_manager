@@ -196,6 +196,77 @@ const MIGRATIONS = [
     id: '0003_app_env_flag',
     sql: `ALTER TABLE applications ADD COLUMN env_needs_redeploy INTEGER NOT NULL DEFAULT 0;`,
   },
+  {
+    id: '0004_mail_ssh_terminal',
+    sql: `
+      CREATE TABLE mail_domains (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        domain TEXT UNIQUE NOT NULL,
+        state TEXT NOT NULL DEFAULT 'staged'
+          CHECK (state IN ('staged','published','disabled')),
+        published_json TEXT,
+        provider_json TEXT,
+        confirmed_by TEXT,
+        confirmed_at TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE TABLE mailboxes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        mail_domain_id INTEGER NOT NULL REFERENCES mail_domains(id) ON DELETE CASCADE,
+        local TEXT NOT NULL,
+        password_ref TEXT NOT NULL,
+        quota_mb INTEGER NOT NULL DEFAULT 1024,
+        paused INTEGER NOT NULL DEFAULT 0,
+        password_policy TEXT NOT NULL DEFAULT 'generated',
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        UNIQUE (mail_domain_id, local)
+      );
+
+      CREATE TABLE mail_aliases (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        mail_domain_id INTEGER NOT NULL REFERENCES mail_domains(id) ON DELETE CASCADE,
+        source_local TEXT NOT NULL,
+        target TEXT NOT NULL,
+        enabled INTEGER NOT NULL DEFAULT 1,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        UNIQUE (mail_domain_id, source_local, target)
+      );
+
+      CREATE TABLE mail_policies (
+        mail_domain_id INTEGER PRIMARY KEY REFERENCES mail_domains(id) ON DELETE CASCADE,
+        sensitivity TEXT NOT NULL DEFAULT 'balanced'
+          CHECK (sensitivity IN ('lenient','balanced','strict')),
+        allow_json TEXT NOT NULL DEFAULT '[]',
+        block_json TEXT NOT NULL DEFAULT '[]',
+        quarantine_retention_days INTEGER NOT NULL DEFAULT 14,
+        updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      );
+
+      CREATE TABLE ssh_keys (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL,
+        label TEXT NOT NULL,
+        pubkey TEXT NOT NULL,
+        fingerprint TEXT NOT NULL,
+        state TEXT NOT NULL DEFAULT 'active' CHECK (state IN ('active','revoked')),
+        added_by TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        revoked_at TEXT
+      );
+
+      CREATE TABLE terminal_sessions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        target TEXT NOT NULL,
+        scope TEXT NOT NULL CHECK (scope IN ('app-container','host')),
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+        closed_at TEXT
+      );
+
+      CREATE INDEX idx_mailboxes_domain ON mailboxes(mail_domain_id);
+      CREATE INDEX idx_ssh_keys_user ON ssh_keys(username);
+    `,
+  },
 ];
 
 export function openDb(path) {

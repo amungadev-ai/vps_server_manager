@@ -10,6 +10,8 @@ import { databaseRoutes, makeExecutor } from './databases.mjs';
 import { dnsRoutes, pdnsClient } from './dns.mjs';
 import { agentRoutes } from './agentapi.mjs';
 import { stateRoutes } from './state.mjs';
+import { mailRoutes } from './mail.mjs';
+import { accessRoutes } from './access.mjs';
 import { openVault } from './vault.mjs';
 import { hashToken } from './session.mjs';
 import { readFile } from 'node:fs/promises';
@@ -43,6 +45,8 @@ const allRoutes = [
   ...dnsRoutes(env, pdns),
   ...agentRoutes(env),
   ...stateRoutes(env),
+  ...mailRoutes(env, executor),
+  ...accessRoutes(env, executor),
 ];
 
 const TYPES = {
