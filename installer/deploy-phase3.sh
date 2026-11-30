@@ -44,7 +44,7 @@ TOOLS_PW=$(cat "$ROOT/secrets/tools_password")
 {
   grep -vE '^(PORTSIDE_PDNS_KEY|TOOLS_HTPASSWD)=' "$ROOT/.env" 2>/dev/null || true
   echo "PORTSIDE_PDNS_KEY=$PDNS_KEY"
-  printf 'TOOLS_HTPASSWD=%s\n' "$(htpasswd -bnBC 10 "" "$TOOLS_PW" | tr -d ':\n')"
+  printf 'TOOLS_HTPASSWD=%s\n' "$(htpasswd -bnBC 10 "" "$TOOLS_PW" | tr -d ':\n' | sed 's/\$/\$\$/g')"
 } > "$ROOT/.env.new"
 chmod 600 "$ROOT/.env.new"
 mv "$ROOT/.env.new" "$ROOT/.env"

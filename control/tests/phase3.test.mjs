@@ -104,7 +104,7 @@ test('phase 3: databases, dns, agent channel, state mirror, auth', async () => {
     SERVER_IP: '95.211.164.33',
     BRAND_NAME: 'Portside',
     PORTSIDE_INLINE_AGENT: '1',
-    PORTSIDE_PDNS_API: `http://127.0.0.1:${pdns.port}/api/v1`,
+    PORTSIDE_PDNS_API: `http://127.0.0.1:${pdns.port}/api/v1/servers/localhost`,
     PORTSIDE_PDNS_KEY: 'test-key',
     PORTSIDE_DOH_RESOLVER: `http://127.0.0.1:${doh.port}/dns-query`,
     PORTSIDE_VAULT_KEY: join(dir, 'vault.key'),
