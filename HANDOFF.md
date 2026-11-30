@@ -248,3 +248,20 @@ Battery: build/scripts/verify-phase4.sh — 10 PASS / 4 FAIL (see above).
   (S3-compatible bucket or SSH second server) — the tested-restore drill against
   an independent target cannot pass until provided; (2) owner confirms tela-host
   mail replacement + registrar delegation (carried from Phase 4).
+
+## P0 follow-up 2026-11-30 (later): live console "blank/spinner" — ROOT-CAUSED + FIXED
+- Real symptom (owner screenshot): sidebar renders, main stuck on spinner.
+- Root cause: the phase-3 battery's state-mirror test PUT a hand-made 4-key
+  snapshot {version,apps,audit,note} into state_store; on an authenticated
+  load the live bridge injected it into the UI seam and the boot chain threw
+  ("b.domains is not iterable") -> workspace.ready never set -> spinner.
+  Unauthenticated loads looked fine, which masked it.
+- Fix shipped + verified live: (1) bridge (portside-live.js) now validates
+  snapshot shape (>=8 keys, apps/domains/databases/audit arrays), requires a
+  bridge-written marker before activating, and HEALS a poisoned browser seam
+  by removing the bad key; (2) control GET /api/v1/state discards unusable
+  stored snapshots (auto-delete + audit) and PUT rejects them with 422;
+  (3) poisoned row deleted; battery + suite payloads made realistic.
+- Verified: poisoned browser renders after heal (zero console errors on
+  clean reload; download/console-poison-fix-verified.png), fresh load fine,
+  bad PUT -> 422. Tests 3 pass / 0 fail. Committed + pushed.
