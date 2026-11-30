@@ -1,0 +1,28 @@
+# Portside production profile — matches the Leaseweb host measured in Phase 5
+# (4 GB RAM / 6 vCPU / 100 GB). Ship every module including live mail.
+# Measured steady-state: control 40 MiB, mailserver 237 MiB, mariadb 95 MiB,
+# postgres 43 MiB, pdns 50 MiB, proxy 25 MiB, pgadmin 254 MiB, pma 33 MiB —
+# ~770 MiB of 3.9 GiB available at idle; limits below leave load headroom.
+services:
+  control:
+    mem_limit: 512m
+    cpus: 1.0
+  pdns:
+    mem_limit: 256m
+    cpus: 0.5
+  mariadb:
+    mem_limit: 1g
+    cpus: 1.5
+  postgres:
+    mem_limit: 768m
+    cpus: 1.0
+  proxy:
+    mem_limit: 256m
+    cpus: 0.5
+  mailserver:
+    mem_limit: 768m
+    cpus: 1.5
+  pgadmin:
+    mem_limit: 384m
+  phpmyadmin:
+    mem_limit: 256m

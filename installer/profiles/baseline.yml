@@ -1,0 +1,26 @@
+# Portside install profiles — derived from the measured Phase 5 benchmark
+# (see download/portside-phase5-signoff.docx, benchmark section).
+# The baseline is the product's design floor (1 GB RAM / 1 vCPU / 10 GB disk);
+# the full core stack measured ~180 MiB under load with zero OOM, so the floor
+# is safe with the limits below. MAIL IS NOT part of the baseline: the mail
+# stack measured at 237 MiB steady-state and needs the production profile.
+services:
+  control:
+    mem_limit: 200m
+    cpus: 0.35
+  pdns:
+    mem_limit: 150m
+    cpus: 0.15
+  mariadb:
+    mem_limit: 300m
+    cpus: 0.25
+  postgres:
+    mem_limit: 250m
+    cpus: 0.25
+  proxy:
+    mem_limit: 64m
+    cpus: 0.10
+  tools:
+    enabled: false          # phpMyAdmin/pgAdmin omitted on the 1 GB floor
+  mailserver:
+    enabled: false          # optional module; enable on >= 2 GB hosts
