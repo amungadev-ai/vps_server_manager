@@ -265,3 +265,30 @@ Battery: build/scripts/verify-phase4.sh — 10 PASS / 4 FAIL (see above).
 - Verified: poisoned browser renders after heal (zero console errors on
   clean reload; download/console-poison-fix-verified.png), fresh load fine,
   bad PUT -> 422. Tests 3 pass / 0 fail. Committed + pushed.
+
+## P0 follow-up 2 (2026-12-01): full setup reset + 3 more live bugs fixed
+- Owner request: start over (claim -> admin -> address -> login). Instance reset
+  to unclaimed (sessions/users/claims/state_store wiped), then REAL setup done
+  via API: owner admin@billucsolutions.co.ke, dashboard mode ip, state=ready.
+  NOTE: the frozen UI claim page is a DEMO-ONLY preview by design ("Try a new
+  demo link"); real tokens cannot be redeemed there — operator API path only.
+- Bug A: static HTML served WITHOUT Cache-Control -> heuristically cached stale
+  documents kept old bundle+bridge after "hard refresh". Fix: no-store on HTML,
+  immutable 1y on hashed chunks. (server.mjs serveStatic)
+- Bug B: live activation required bridge marker in stored snapshot -> deadlock
+  on a freshly-setup server (mirror fills only after a live push). Fix: activate
+  on any healthy, server-guarded snapshot; marker still stamped on pushes.
+- Bug C (ROOT of "csrf_invalid"): createSession returns {csrf} but cookieHeader
+  read session.csrf_token -> cookie literally "ps_csrf=undefined" -> EVERY
+  bridge state push 403 since forever; mirror only ever had curl-written rows.
+  Fix: normalize session.csrf ?? session.csrf_token. Verified: real browser
+  login -> push -> state_store row with marker (27 keys).
+- Bridge now also renders a sign-in pill (bottom-right) for ready instances
+  with no session -> real login path in the page (frozen UI has no login form).
+- Server seed: EMPTY_SNAPSHOT was an invented shape ("access:{}" etc.) that hung
+  hydrate ("q.access.keys is not iterable"). Replaced with the canonical state
+  captured from a live first-run boot + a READY_SNAPSHOT (setup dismissed,
+  ownerName "BillU Admin") served when instance state=ready.
+- E2E verified in headless browser (poisoned-storage simulation): heal -> pill
+  -> sign-in -> live dashboard, ZERO console errors. Screenshots in
+  download/setup-step1..4*.png. Credentials handed to owner in chat.
