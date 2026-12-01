@@ -58,7 +58,11 @@ export function cookieHeader(session, secure) {
   if (secure) flags.push('Secure');
   // JS-readable CSRF companion cookie: the live bridge reads it and echoes it
   // in X-CSRF-Token; the server compares it with the stored session csrf.
-  const csrfFlags = [`ps_csrf=${session.csrf_token}`, 'Path=/', 'SameSite=Strict', `Max-Age=${SESSION_TTL_MS / 1000}`];
+  // createSession returns `csrf` while session rows carry `csrf_token` — accept
+  // both, otherwise the cookie is literally "ps_csrf=undefined" and every
+  // bridge push fails CSRF validation.
+  const csrf = session.csrf ?? session.csrf_token;
+  const csrfFlags = [`ps_csrf=${csrf}`, 'Path=/', 'SameSite=Strict', `Max-Age=${SESSION_TTL_MS / 1000}`];
   if (secure) csrfFlags.push('Secure');
   return [flags.join('; '), csrfFlags.join('; ')];
 }
