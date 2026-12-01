@@ -74,8 +74,12 @@
     var r = xhr('GET', '/api/v1/state', null);
     if (r.status === 200) {
       var j = JSON.parse(r.text);
-      if (j && j.ok && j.snapshot && j.snapshot.version === 1 &&
-          j.snapshot.mirror === MARKER && healthyState(j.snapshot)) {
+      // A 200 means an authenticated session. The server discards unusable
+      // snapshots itself (shape guard) and merges server truth into the seed,
+      // so any healthy response activates the live console. Requiring a
+      // marker here would deadlock a freshly-set-up server: the mirror only
+      // fills after the first live push, and pushes require live mode.
+      if (j && j.ok && j.snapshot && healthyState(j.snapshot)) {
         mem[KEY] = JSON.stringify(j.snapshot);
         live = true;
         csrf = readCookie('ps_csrf');
@@ -145,4 +149,49 @@
     },
     logout: function () { xhr('POST', '/api/auth/logout', '{}'); window.location.reload(); },
   };
+
+  // Sign-in pill: the frozen prototype has no real login surface, so the
+  // bridge provides one when the instance is set up but the visitor has no
+  // session. It uses the same live login helper; the page reloads on success.
+  function signInPill() {
+    if (document.getElementById('ps-live-signin')) return;
+    var box = document.createElement('div');
+    box.id = 'ps-live-signin';
+    box.setAttribute('style', [
+      'position:fixed', 'right:16px', 'bottom:52px', 'z-index:9999',
+      'background:#0e2a20', 'color:#e8f3ec', 'border:1px solid #2e5c47',
+      'border-radius:10px', 'padding:12px 14px', 'font:13px/1.4 system-ui,sans-serif',
+      'box-shadow:0 8px 24px rgba(0,0,0,.35)', 'max-width:300px',
+    ].join(';'));
+    box.innerHTML =
+      '<div style="font-weight:600;margin-bottom:8px">Sign in to your console</div>' +
+      '<input id="ps-live-email" type="email" placeholder="email" autocomplete="username" style="width:100%;box-sizing:border-box;margin-bottom:6px;padding:6px 8px;border-radius:6px;border:1px solid #2e5c47;background:#0a1f17;color:#e8f3ec">' +
+      '<input id="ps-live-pass" type="password" placeholder="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;margin-bottom:8px;padding:6px 8px;border-radius:6px;border:1px solid #2e5c47;background:#0a1f17;color:#e8f3ec">' +
+      '<button id="ps-live-go" style="width:100%;padding:7px 8px;border-radius:6px;border:0;background:#4ade80;color:#052e16;font-weight:600;cursor:pointer">Sign in</button>' +
+      '<div id="ps-live-err" style="color:#fca5a5;margin-top:6px;display:none"></div>';
+    document.body.appendChild(box);
+    box.querySelector('#ps-live-go').addEventListener('click', function () {
+      var email = box.querySelector('#ps-live-email').value.trim();
+      var pass = box.querySelector('#ps-live-pass').value;
+      var err = box.querySelector('#ps-live-err');
+      if (!email || !pass) { err.textContent = 'Enter email and password.'; err.style.display = 'block'; return; }
+      var res = window.__PORTSIDE_LIVE__.login(email, pass);
+      if (res && res.status !== 200) { err.textContent = 'Sign-in failed (' + res.status + '). Check your credentials.'; err.style.display = 'block'; }
+    });
+    box.querySelector('#ps-live-pass').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') box.querySelector('#ps-live-go').click();
+    });
+  }
+  if (!live) {
+    try {
+      var st = xhr('GET', '/api/setup/status', null);
+      if (st.status === 200) {
+        var sj = JSON.parse(st.text);
+        if (sj && sj.ok && sj.state === 'ready') {
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', signInPill);
+          else signInPill();
+        }
+      }
+    } catch (e) { /* status unavailable */ }
+  }
 })();
