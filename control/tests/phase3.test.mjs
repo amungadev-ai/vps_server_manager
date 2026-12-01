@@ -272,7 +272,7 @@ test('phase 3: databases, dns, agent channel, state mirror, auth', async () => {
 
   // --- state mirror ---
   const put = await request(srv.port, 'PUT', '/api/v1/state', {
-    body: { snapshot: { version: 1, apps: [], domains: [], databases: [], audit: [], files: [], sshKeys: [], settings: {} } }, cookie, csrf,
+    body: { snapshot: { version: 1, apps: [], domains: [], databases: [], audit: [], access: { keys: [], sessions: [] }, mail: { enabled: false }, preferences: { sidebarCollapsed: false } } }, cookie, csrf,
   });
   assert.equal(put.status, 200);
   const got = await request(srv.port, 'GET', '/api/v1/state', { cookie });

@@ -83,7 +83,7 @@ echo "$DE" | j "d['delegated']" | grep -q False && ok "delegation-check reports 
 # The payload must match the real console state shape (the server rejects
 # hand-made 4-key snapshots: they poison the mirror and hang the console boot).
 SM=$(curl -s -X PUT "$C/api/v1/state" -H "Content-Type: application/json" -H "Cookie: $COOKIE" -H "X-CSRF-Token: $CSRF" \
-  -d '{"snapshot":{"version":1,"apps":[],"domains":[],"databases":[],"audit":[],"files":[],"sshKeys":[],"settings":{"theme":"dark"},"note":"phase3 battery"}}')
+  -d '{"snapshot":{"version":1,"apps":[],"domains":[],"databases":[],"audit":[],"access":{"keys":[],"sessions":[]},"mail":{"enabled":false},"preferences":{"sidebarCollapsed":false},"note":"phase3 battery"}}')
 echo "$SM" | grep -q '"ok":true' && ok "state mirror PUT" || bad "state PUT: $SM"
 SG=$(curl -s "$C/api/v1/state" -H "Cookie: $COOKIE")
 echo "$SG" | j "len([x for x in d['snapshot']['databases'] if x.get('live')])" | grep -q 2 && ok "state mirror projects live databases" || bad "state GET: $SG"
