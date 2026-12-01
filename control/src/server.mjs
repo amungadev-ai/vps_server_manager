@@ -82,7 +82,16 @@ async function serveStatic(urlPath) {
         const idx = data.lastIndexOf(Buffer.from('</head>'));
         if (idx >= 0) data = Buffer.concat([data.subarray(0, idx), tag, data.subarray(idx)]);
       }
-      return { status: f.endsWith('404.html') ? 404 : 200, data, type: TYPES[extname(f)] || 'application/octet-stream' };
+      return {
+        status: f.endsWith('404.html') ? 404 : 200, data,
+        type: TYPES[extname(f)] || 'application/octet-stream',
+        // HTML must never be heuristically cached: it bootstraps the chunk set
+        // and the live bridge, and a stale document hangs the console on a
+        // rebuilt bundle. Content-hashed chunks are immutable and cache forever.
+        cache: f.endsWith('.html')
+          ? 'no-store'
+          : (urlPath.startsWith('/_app/immutable/') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'),
+      };
     } catch { /* next */ }
   }
   return null;
@@ -153,7 +162,7 @@ async function handle(req, res) {
     if (url.pathname.startsWith('/api/')) throw new ApiError(404, 'not_found', 'unknown API route');
     const static_ = await serveStatic(url.pathname);
     if (static_) {
-      res.writeHead(static_.status, { 'Content-Type': static_.type, 'X-Request-Id': requestId });
+      res.writeHead(static_.status, { 'Content-Type': static_.type, 'Cache-Control': static_.cache, 'X-Request-Id': requestId });
       res.end(static_.data);
       return;
     }

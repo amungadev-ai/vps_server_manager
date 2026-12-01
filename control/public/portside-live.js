@@ -50,11 +50,12 @@
     if (!s || typeof s !== 'object') return false;
     var keys = Object.keys(s);
     if (keys.length < 8) return false;
+    // The boot models iterate these unconditionally, so each must EXIST as an
+    // array — an old-schema state that merely omits them still hangs the boot.
     var arrays = ['apps', 'domains', 'databases', 'audit'];
     for (var i = 0; i < arrays.length; i++) {
-      if (arrays[i] in s && !Array.isArray(s[arrays[i]])) return false;
+      if (!Array.isArray(s[arrays[i]])) return false;
     }
-    if (!('apps' in s) || !Array.isArray(s.apps)) return false;
     return true;
   }
 
