@@ -187,7 +187,8 @@
       var st = xhr('GET', '/api/setup/status', null);
       if (st.status === 200) {
         var sj = JSON.parse(st.text);
-        if (sj && sj.ok && sj.state === 'ready') {
+        // /api/setup/status returns the payload directly (no ok wrapper).
+        if (sj && sj.state === 'ready') {
           if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', signInPill);
           else signInPill();
         }
